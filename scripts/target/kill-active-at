@@ -1,0 +1,11 @@
+#!/bin/sh
+# kill-active-at <tick>: wait until armd reaches <tick>, then kill -9 the policyd that produced the newest chunk
+# (the pid armd reports on /dev/robot/arm0). Runs on the QNX target, so the kill lands on the exact tick.
+n=${1:?usage: kill-active-at <tick>}
+while :; do
+  t=$(sed -n 's/.* tick \([0-9]*\) .*/\1/p' /dev/robot/arm0)
+  [ "${t:-0}" -ge "$n" ] && break
+  sleep 0.25   # poll gently: a tight loop here steals CPU from the policy
+done
+p=$(sed -n 's/.*producer pid \([0-9]*\).*/\1/p' /dev/robot/arm0)
+kill -9 "$p" && echo "tick $t: kill -9 $p (the active policyd)"

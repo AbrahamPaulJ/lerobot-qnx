@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeRobot on QNX: recorded runs</title>
+<meta name="description" content="A Hugging Face LeRobot policy driving a simulated robot arm from QNX 8, with a real-time controller that keeps the arm safe when the policy is slow, late or killed. Real recorded runs and every measured result.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f5f5f2; --surface-1: #ffffff; --surface-2: #f0f0ec; --border: #e2e2dc;
+  --text-primary: #17181a; --text-secondary: #5f6166; --text-faint: #8b8d92; --grid: #ececea;
+  --series-1: #2272d9; --series-1-soft: #e6effb; --host: #9fb6d6;
+  --good: #0f9d2c; --warning: #e9a400; --serious: #ef7d45; --critical: #d63a3b; --neutral: #b4b4ae;
+  --event: #6a4ce2; --shadow: 0 1px 2px rgba(20,20,30,.05), 0 6px 20px rgba(20,20,30,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #0f1012; --surface-1: #17181b; --surface-2: #1e2024; --border: #2a2c31;
+    --text-primary: #eeeff1; --text-secondary: #a3a6ad; --text-faint: #767a82; --grid: #24262a;
+    --series-1: #4b9af0; --series-1-soft: #172638; --host: #3e5677; --neutral: #55575c; --event: #9c8bf2;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+a { color: var(--series-1); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font: 0.92em ui-monospace, "SF Mono", Consolas, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface-0) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.top .wrap { display: flex; align-items: center; gap: 22px; height: 54px; }
+.brand { font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); display: flex; align-items: center; gap: 9px; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--series-1); display: grid; place-items: center; }
+.brand-mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--surface-1); }
+.top nav { display: flex; gap: 18px; font-size: 14px; }
+.top nav a { color: var(--text-secondary); }
+.top nav a:hover { color: var(--text-primary); text-decoration: none; }
+.top .ext { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 12px;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+.btn:hover { text-decoration: none; border-color: var(--text-faint); }
+@media (max-width: 720px) { .top nav { display: none; } }
+
+/* hero */
+.hero { padding-top: 54px; padding-bottom: 30px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--series-1); letter-spacing: .02em; margin: 0 0 12px; }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 880px; }
+.lede { font-size: 17px; color: var(--text-secondary); max-width: 760px; margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+.stat .v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat .v small { font-size: 17px; color: var(--text-faint); font-weight: 600; }
+.stat .k { font-size: 13.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4; }
+
+/* sections */
+section { padding: 34px 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0; }
+.sec-sub { color: var(--text-secondary); margin: 6px 0 0; max-width: 780px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+
+/* architecture */
+.arch { padding: 22px; }
+.flow { display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr; align-items: stretch; gap: 10px; }
+@media (max-width: 860px) { .flow { grid-template-columns: 1fr; } .flow .arrow { flex-direction: row; gap: 10px; justify-self: center; } .flow .arrow svg { transform: rotate(90deg); } .flow .arrow br { display: none; } }
+.node { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface-0); }
+.node.rt { border-color: var(--series-1); background: var(--series-1-soft); }
+.node h3 { font-size: 15px; margin: 0 0 2px; }
+.node .plat { font-size: 12px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.node ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: var(--text-secondary); }
+.node li { margin: 2px 0; }
+.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--text-faint); min-width: 74px; text-align: center; }
+.arrow svg { width: 44px; height: 14px; }
+.arch-note { font-size: 13.5px; color: var(--text-secondary); margin: 14px 2px 0; }
+
+/* run picker */
+.picker { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 1060px) { .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pick { text-align: left; font: inherit; cursor: pointer; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; gap: 5px;
+  transition: border-color .12s, box-shadow .12s; }
+.pick:hover { border-color: var(--text-faint); }
+.pick[aria-pressed="true"] { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
+.pick:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px;
+  background: var(--surface-2); color: var(--text-secondary); }
+.pill.fault { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical); }
+.pill.ok { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good); }
+.pick .t { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.pick .o { font-size: 12.5px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* player */
+.player { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+@media (max-width: 960px) { .player { grid-template-columns: 1fr; } }
+.stage { padding: 16px; border-right: 1px solid var(--border); }
+@media (max-width: 960px) { .stage { border-right: 0; border-bottom: 1px solid var(--border); } }
+video { width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; background: #000; display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12.5px; color: var(--text-secondary);
+  background: var(--surface-2); border-radius: 8px; padding: 5px 10px; }
+.chip b { color: var(--text-primary); font: 600 13px ui-monospace, "SF Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+.chip.mode b { display: inline-flex; align-items: center; gap: 6px; }
+.mode-note { font-size: 13px; color: var(--text-secondary); margin-top: 8px; min-height: 1.5em; }
+.story { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.story h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+.outcome { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+.blurb { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
+.tl-title { font-size: 12px; font-weight: 700; color: var(--text-faint); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+.timeline li { position: relative; padding-left: 24px; }
+.timeline li .mk { position: absolute; left: 1px; top: 11px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface-1); }
+.timeline button { all: unset; cursor: pointer; display: block; width: 100%; padding: 6px 8px; border-radius: 7px; font-size: 13.5px; line-height: 1.4; }
+.timeline button:hover, .timeline button:focus-visible { background: var(--surface-2); }
+.timeline .when { font: 600 12px ui-monospace, "SF Mono", Consolas, monospace; color: var(--text-faint); }
+.timeline li.past .when { color: var(--text-secondary); }
+.timeline li.next .lbl { color: var(--text-faint); }
+
+/* telemetry */
+.telemetry { border-top: 1px solid var(--border); padding: 16px 20px 18px; }
+.tele-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.tele-head h3 { margin: 0; font-size: 15px; }
+.hint { font-size: 12.5px; color: var(--text-faint); }
+.charts { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 8px; }
+.chart-title { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; margin: 8px 0 0; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.legend { display: inline-flex; flex-wrap: wrap; gap: 10px; font-weight: 400; color: var(--text-faint); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+svg.chart { display: block; cursor: crosshair; }
+svg text { fill: var(--text-faint); font: 11px system-ui, sans-serif; paint-order: stroke; stroke: var(--surface-1); stroke-width: 4px; stroke-linejoin: round; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 13.5px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 8px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* results */
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 960px) { .groups { grid-template-columns: 1fr; } }
+.group { padding: 18px 20px 16px; }
+.group h3 { margin: 0; font-size: 16.5px; }
+.group .q { font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 12px; }
+.bar-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 54px; gap: 10px; align-items: center; padding: 6px 0; }
+.bar-row + .bar-row { border-top: 1px dashed var(--border); }
+.where { font-size: 11px; font-weight: 700; padding: 2px 0; border-radius: 5px; text-align: center; letter-spacing: .02em; }
+.where.qnx { background: var(--series-1); color: #fff; }
+.where.host { background: var(--surface-2); color: var(--text-secondary); }
+.bar-lbl { font-size: 13.5px; line-height: 1.35; margin-bottom: 4px; }
+.track { height: 9px; background: var(--grid); border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; background: var(--host); }
+.fill.qnx { background: var(--series-1); }
+.val { font: 600 14px system-ui; font-variant-numeric: tabular-nums; text-align: right; }
+.val small { color: var(--text-faint); font-weight: 500; }
+.group .foot { font-size: 12.5px; color: var(--text-faint); margin-top: 10px; }
+.fine { font-size: 13px; color: var(--text-secondary); margin-top: 16px; max-width: 900px; }
+
+footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 20px; font-size: 13.5px; color: var(--text-secondary); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.5;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18); display: none; z-index: 20; max-width: 320px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>LeRobot on QNX</a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#replays">Replays</a><a href="#results">Results</a></nav>
+    <div class="ext"><a class="btn" id="yt-btn" hidden href="#">Demo video</a><a class="btn" id="repo-btn" hidden href="#">Code on GitHub</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">QNX Global Hackathon · Robotics &amp; Medical</p>
+    <h1>A learned robot policy on QNX&nbsp;8, with a real-time controller that keeps the arm safe when the AI is slow, late or killed.</h1>
+    <p class="lede">A Hugging Face LeRobot policy drives a simulated ALOHA robot arm from QNX 8. Everything below is
+      a real recorded run or a measured result: QNX drove the arm, every 20 ms control tick was logged, and each video
+      is that log replayed. Failed runs are included.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>How it works</h2>
+        <p class="sec-sub">The policy never touches the robot. It proposes motion; a small real-time controller decides what the arm actually does.</p></div></div>
+      <div class="card arch">
+        <div class="flow">
+          <div class="node">
+            <div class="plat">QNX 8 · normal priority</div>
+            <h3>policyd, two copies</h3>
+            <ul>
+              <li>The ACT policy on ONNX Runtime</li>
+              <li>Runs as an unprivileged user</li>
+              <li>Locks itself down after loading: no spawn, no exec memory, no I/O</li>
+              <li>One active, one hot standby, both under SLM</li>
+            </ul>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M0 7h38M32 2l7 5-7 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>action chunks<br> via MsgSend</div>
+          <div class="node rt">
+            <div class="plat">QNX 8 · SCHED_FIFO 50 · 50 Hz</div>
+            <h3>armd, the controller</h3>
+            <ul>
+              <li>A resource manager at <code>/dev/robot/arm0</code></li>
+              <li>Checks every chunk, knows which process sent it</li>
+              <li>Limits each joint to its servo's real speed</li>
+              <li>Holds the arm if no chunk covers the tick; blends over 25 ticks when a policy takes over</li>
+            </ul>
+          </div>
+          <div class="arrow"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M0 7h38M32 2l7 5-7 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Dynamixel<br> Protocol 2.0</div>
+          <div class="node">
+            <div class="plat">Host · simulated</div>
+            <h3>Servo buses and robot</h3>
+            <ul>
+              <li>Two emulated Dynamixel buses, 18 servos</li>
+              <li>MuJoCo ALOHA robot and camera</li>
+              <li>Fault injection: overloads, a silent bus</li>
+            </ul>
+          </div>
+        </div>
+        <p class="arch-note">QNX 8 runs in QEMU/KVM; the robot and its servos are simulated on the host. 79 checks run on the QNX target itself, and the policy's output on QNX matches PyTorch to 3e-7.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="replays">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Recorded runs</h2>
+        <p class="sec-sub">Pick a run. The video, the timeline and armd's telemetry all come from the same log.</p></div></div>
+      <div class="picker" id="picker" role="group" aria-label="Recorded runs"></div>
+      <div class="card">
+        <div class="player">
+          <div class="stage">
+            <video id="video" controls muted playsinline preload="metadata"></video>
+            <div class="chips" id="chips" aria-live="off"></div>
+            <div class="mode-note" id="mode-note"></div>
+          </div>
+          <div class="story">
+            <h3 id="run-title"></h3>
+            <div class="outcome" id="outcome"></div>
+            <p class="blurb" id="blurb"></p>
+            <div class="tl-title">Timeline (click to jump)</div>
+            <ul class="timeline" id="timeline"></ul>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div class="tele-head"><h3>armd telemetry</h3><span class="hint">Hover for values, click to jump the video. Purple lines mark the timeline's events.</span></div>
+          <div class="charts">
+            <div class="chart-title">Mode <span class="legend" id="mode-legend"></span></div>
+            <svg class="chart" id="c-mode" width="100%" height="30" role="img" aria-label="armd mode over time"></svg>
+            <div class="chart-title">Chunk age: ticks since the newest action chunk's camera frame</div>
+            <svg class="chart" id="c-age" width="100%" height="130" role="img" aria-label="Chunk age over time"></svg>
+            <div class="chart-title" id="reward-title">Task reward</div>
+            <svg class="chart" id="c-reward" width="100%" height="96" role="img" aria-label="Task reward over time"></svg>
+          </div>
+          <details><summary>Events as a table</summary><table id="events"></table></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Every measured result</h2>
+        <p class="sec-sub">Each bar is a separate set of episodes, read from the per-tick logs. Blue bars ran on QNX 8; grey bars are host references without QNX.</p></div></div>
+      <div class="groups" id="groups"></div>
+      <p class="fine">Success means the task finished within 400 ticks (8 s); the kill tests allow 900 ticks, because a
+        restart pauses the arm. With 20 episodes a difference of a few runs is within noise. The QNX rows use the
+        current armd (servo speed limits, 25-tick blend). Numbers come from the project's <code>results/</code> files;
+        the table under each group names the file.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LeRobot on QNX. Robot, camera and servos simulated; QNX 8 in QEMU.</span>
+    <span id="foot-links"></span>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const MODES = {WAIT: "--neutral", RUN: "--good", HOLD: "--warning", STOP: "--serious", FAULT: "--critical"};
+const MODE_NOTE = {WAIT: "Waiting for the policy's first chunk.", RUN: "Following the policy's chunk.",
+  HOLD: "Holding the arm still: no chunk covers this tick.", STOP: "Stopped by the operator.",
+  FAULT: "Servo fault: holding the arm until the operator writes run."};
+const GROUPS = {
+  cube: ["Does the policy still do its job on QNX?", "Cube hand-over, 50 seeds."],
+  kill: ["What if the policy is killed mid-task?", "kill -9 shortly after tick 100 (ticks 100 to 121), 20 seeds, 900 ticks allowed."],
+  campaign: ["Does the arm ever move unsafely?", "200 faults at random ticks. Every tick checked: no joint faster than its servo, no motion while holding, every fault caught, every killed policy restarted. Bar: runs with 0 violations."],
+  insertion: ["A second, harder policy", "Peg insertion, 20 seeds. LeRobot's model card reports 20.6% for this checkpoint; on QNX the servo speed limits slow it, and its two insertions came just after the 400-tick limit, at ticks 412 and 429."],
+};
+const ORDER = ["cube", "kill", "campaign", "insertion"];
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, parent) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const secs = t => (t / 50).toFixed(1) + " s";
+const tip = $("tip"), video = $("video");
+let data, run, charts = [];
+
+function eventColor(label) {
+  if (/kill -9/.test(label)) return "--critical";
+  if (/FAULT/.test(label) || /injected/.test(label)) return "--serious";
+  if (/took over|completed/.test(label)) return "--good";
+  return "--event";
+}
+
+function frameToIndex(t) { return Math.max(0, Math.min(run.tick.length - 1, Math.round(t * run.fps) - 1)); }
+function seekTick(tick) { const i = run.tick.indexOf(tick); if (i >= 0) { video.currentTime = (i + 1) / run.fps; } }
+
+function geom(svg, top = 6, bottom = 18) {
+  const W = svg.clientWidth || 600, H = +svg.getAttribute("height"), L = 34, R = 10, n = run.tick.length;
+  return {W, H, L, R, T: top, B: bottom, n, x: i => L + (W - L - R) * i / Math.max(1, n - 1)};
+}
+
+function axisX(svg, g) {
+  const last = run.tick[g.n - 1], step = last > 600 ? 200 : 100;
+  for (let t = 0; t <= last; t += step) {
+    const i = run.tick.indexOf(t); if (i < 0) continue;
+    el("text", {x: g.x(i), y: g.H - 3, "text-anchor": "middle"}, svg).textContent = t === 0 ? "tick 0" : t;
+  }
+}
+
+function drawLine(svg, key, opts) {
+  svg.innerHTML = "";
+  const g = geom(svg), ymax = opts.ymax;
+  const y = v => g.T + (g.H - g.T - g.B) * (1 - Math.min(v, ymax) / ymax);
+  for (const v of opts.grid) {
+    el("line", {x1: g.L, x2: g.W - g.R, y1: y(v), y2: y(v), stroke: css("--grid"), "stroke-width": 1}, svg);
+    el("text", {x: g.L - 6, y: y(v) + 4, "text-anchor": "end"}, svg).textContent = v;
+  }
+  for (const r of opts.refs || []) {
+    el("line", {x1: g.L, x2: g.W - g.R, y1: y(r.v), y2: y(r.v), stroke: css("--text-faint"), "stroke-width": 1, "stroke-dasharray": "3 4"}, svg);
+    el("text", {x: g.W - g.R - 4, y: y(r.v) - 4, "text-anchor": "end"}, svg).textContent = r.label;
+  }
+  let d = "";
+  run[key].forEach((v, i) => { d += (i ? (opts.step ? `H${g.x(i)}V${y(v)}` : `L${g.x(i)},${y(v)}`) : `M${g.x(i)},${y(v)}`); });
+  if (opts.area) el("path", {d: d + `V${y(0)}H${g.x(0)}Z`, fill: css("--series-1"), opacity: .08}, svg);
+  el("path", {d, fill: "none", stroke: css("--series-1"), "stroke-width": 1.8, "stroke-linejoin": "round"}, svg);
+  axisX(svg, g);
+  return {svg, ...g};
+}
+
+function drawMode(svg) {
+  svg.innerHTML = "";
+  const g = geom(svg, 3, 3);
+  let start = 0;
+  for (let i = 1; i <= g.n; i++) {
+    if (i < g.n && run.mode[i] === run.mode[start]) continue;
+    const x0 = g.x(start), x1 = i < g.n ? g.x(i) : g.W - g.R;
+    el("rect", {x: x0, y: g.T, width: Math.max(1.5, x1 - x0 - 1), height: g.H - g.T - g.B, rx: 3, fill: css(MODES[run.mode[start]] || "--neutral")}, svg);
+    start = i;
+  }
+  return {svg, ...g};
+}
+
+function addEvents(c) {
+  for (const e of run.events) {
+    const i = run.tick.indexOf(e.tick); if (i < 0) continue;
+    el("line", {x1: c.x(i), x2: c.x(i), y1: 0, y2: c.H - c.B, stroke: css("--event"), "stroke-width": 1.5, opacity: .85}, c.svg);
+  }
+  c.cursor = el("line", {x1: 0, x2: 0, y1: 0, y2: c.H - c.B, stroke: css("--text-primary"), "stroke-width": 1.2}, c.svg);
+  const idx = ev => { const r = c.svg.getBoundingClientRect(); return Math.round((ev.clientX - r.left - c.L) / (r.width - c.L - c.R) * (run.tick.length - 1)); };
+  c.svg.onclick = ev => { const i = idx(ev); if (i >= 0 && i < run.tick.length) video.currentTime = (i + 1) / run.fps; };
+  c.svg.onmousemove = ev => {
+    const i = idx(ev);
+    if (i < 0 || i >= run.tick.length) { tip.style.display = "none"; return; }
+    const evs = run.events.filter(e => Math.abs(run.tick.indexOf(e.tick) - i) < 4).map(e => `<br><b>${esc(e.label)}</b>`).join("");
+    tip.innerHTML = `tick <b>${run.tick[i]}</b> (${secs(run.tick[i])})<br>mode ${run.mode[i]} · chunk age ${run.chunk_age[i]} · reward ${run.reward[i]}${evs}`;
+    tip.style.display = "block";
+    const left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = left + "px"; tip.style.top = (ev.clientY + 14) + "px";
+  };
+  c.svg.onmouseleave = () => tip.style.display = "none";
+}
+
+let lastI = -1;
+function update() {
+  if (run) {
+    const i = frameToIndex(video.currentTime);
+    if (i !== lastI) {
+      lastI = i;
+      for (const c of charts) { const xx = c.x(i); c.cursor.setAttribute("x1", xx); c.cursor.setAttribute("x2", xx); }
+      const m = run.mode[i], t = run.tick[i];
+      $("chips").innerHTML =
+        `<span class="chip">tick <b>${t}</b></span><span class="chip">time <b>${secs(t)}</b></span>` +
+        `<span class="chip mode">mode <b><span class="dot" style="background:${css(MODES[m] || "--neutral")}"></span>${m}</span></b></span>` +
+        `<span class="chip">chunk age <b>${run.chunk_age[i]}</b></span><span class="chip">held ticks <b>${run.holds[i]}</b></span>` +
+        `<span class="chip">reward <b>${run.reward[i]}/4</b></span>`;
+      $("mode-note").textContent = MODE_NOTE[m] || "";
+      document.querySelectorAll("#timeline li").forEach(li => {
+        const past = +li.dataset.tick <= t; li.classList.toggle("past", past); li.classList.toggle("next", !past);
+      });
+    }
+  }
+  requestAnimationFrame(update);
+}
+
+function show(id) {
+  run = data.runs.find(r => r.id === id); lastI = -1;
+  document.querySelectorAll("#picker .pick").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
+  video.src = run.video;
+  $("run-title").textContent = run.title;
+  $("blurb").textContent = run.blurb;
+  const ok = run.success, late = ok && run.done_tick >= 400;
+  $("outcome").innerHTML = `<span class="dot" style="background:${css(ok ? (late ? "--warning" : "--good") : "--critical")}"></span>` +
+    (ok ? `Task completed at tick ${run.done_tick} (${secs(run.done_tick)})${late ? ", after the 400-tick limit" : ""}` : "Task not completed") +
+    `<span style="font-weight:400;color:var(--text-faint)">&nbsp;· seed ${run.seed} · ${esc(run.task)}</span>`;
+  $("reward-title").textContent = `Task reward (4 = ${run.task === "peg insertion" ? "peg inserted" : "cube handed over"})`;
+  $("timeline").innerHTML = (run.events.length ? run.events : [{tick: run.tick[0], label: "start"}]).map(e =>
+    `<li data-tick="${e.tick}"><span class="mk" style="background:${css(eventColor(e.label))}"></span>` +
+    `<button type="button" data-tick="${e.tick}"><span class="when">tick ${e.tick} · ${secs(e.tick)}</span><br><span class="lbl">${esc(e.label)}</span></button></li>`).join("");
+  $("timeline").querySelectorAll("button").forEach(b => b.onclick = () => { seekTick(+b.dataset.tick); video.play().catch(() => {}); });
+  charts = [drawMode($("c-mode")),
+            drawLine($("c-age"), "chunk_age", {ymax: 120, grid: [0, 50, 100], area: true,
+              refs: [{v: 60, label: "60: the standby starts computing"}, {v: 100, label: "100: the chunk runs out"}]}),
+            drawLine($("c-reward"), "reward", {ymax: 4, grid: [0, 2, 4], step: true})];
+  charts.forEach(addEvents);
+  $("events").innerHTML = "<tr><th>Tick</th><th>Time</th><th>Event</th></tr>" + (run.events.length ? run.events.map(e =>
+    `<tr><td class="num">${e.tick}</td><td class="num">${secs(e.tick)}</td><td>${esc(e.label)}</td></tr>`).join("") : "<tr><td></td><td></td><td>none</td></tr>");
+}
+
+function drawStats(s) {
+  const tiles = [];
+  if (s.bus) tiles.push([`${s.bus.ok}<small>/${s.bus.n}</small>`, "cube hand-overs with QNX driving the servo buses, the same as the reference run without QNX"]);
+  if (s.standby) tiles.push([`${s.standby.ok}<small>/${s.standby.n}</small>`, "completed with the active policy killed mid-task: the hot standby takes over"]);
+  if (s.campaign) tiles.push([`${s.campaign.violations}`, `safety violations in ${s.campaign.episodes} random faults (${s.campaign.ticks.toLocaleString("en")} control ticks checked)`]);
+  if (s.tests) tiles.push([`${s.tests.passed}`, `checks passing on the QNX target${s.tests.failed ? ` (${s.tests.failed} failing)` : ""}`]);
+  $("stats").innerHTML = tiles.map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
+}
+
+function drawResults(rows) {
+  $("groups").innerHTML = ORDER.filter(g => rows.some(r => r.group === g)).map(g => {
+    const rs = rows.filter(r => r.group === g);
+    return `<div class="card group"><h3>${GROUPS[g][0]}</h3><p class="q">${GROUPS[g][1]}</p>` +
+      rs.map(r => `<div class="bar-row"><span class="where ${r.qnx ? "qnx" : "host"}">${r.qnx ? "QNX" : "Host"}</span>` +
+        `<div><div class="bar-lbl">${esc(r.label)}</div><div class="track"><div class="fill ${r.qnx ? "qnx" : ""}" style="width:${(100 * r.ok / r.n).toFixed(1)}%"></div></div></div>` +
+        `<span class="val">${r.ok}<small>/${r.n}</small></span></div>`).join("") +
+      `<details><summary>Source files</summary><table>${rs.map(r => `<tr><td>${esc(r.label)}</td><td><code>${esc(r.src)}</code></td></tr>`).join("")}</table></details></div>`;
+  }).join("");
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  data = d;
+  const links = [];
+  if (d.youtube) { $("yt-btn").href = d.youtube; $("yt-btn").hidden = false; links.push(`<a href="${esc(d.youtube)}">Demo video</a>`); }
+  if (d.repo) { $("repo-btn").href = d.repo; $("repo-btn").hidden = false; links.push(`<a href="${esc(d.repo)}">Code, tests and how to reproduce</a>`); }
+  $("foot-links").innerHTML = links.join(" · ");
+  drawStats(d.stats || {});
+  $("picker").innerHTML = d.runs.map(r => {
+    const fault = /^Fault/.test(r.tag), ok = r.success, late = ok && r.done_tick >= 400;
+    return `<button class="pick" type="button" data-id="${r.id}" aria-pressed="false" title="${esc(r.summary)}">` +
+      `<span class="pill ${fault ? "fault" : ""}">${esc(r.tag)}</span><span class="t">${esc(r.title)}</span>` +
+      `<span class="o"><span class="dot" style="background:${css(ok ? (late ? "--warning" : "--good") : "--critical")}"></span>${ok ? (late ? "done late, tick " : "done at tick ") + r.done_tick : "not completed"}</span></button>`;
+  }).join("");
+  $("picker").querySelectorAll(".pick").forEach(b => b.onclick = () => show(b.dataset.id));
+  $("mode-legend").innerHTML = Object.keys(MODES).map(m => `<span><span class="dot" style="background:${css(MODES[m])}"></span>${m}</span>`).join("");
+  show(d.runs[0].id); drawResults(d.results); requestAnimationFrame(update);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => show(run.id), 120); });
+});
+</script>
+</body>
+</html>

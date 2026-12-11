@@ -1,0 +1,48 @@
+{
+ "session": "failover",
+ "captured": "2026-12-10 02:14:26",
+ "events": [
+  {
+   "t": 0.0,
+   "done": 0.218,
+   "cmd": "cat /dev/robot/arm0 | head -2",
+   "out": "lerobot-qnx armd   episode 3   tick 24 (0.48 s)   mode WAIT\npolicy : chunks accepted 0, refused 1; latency 26 ticks (avg 0.0); last inference 415 ms; chunk age 0/0; ensemble 0; producer pid 0 (switches 0)"
+  },
+  {
+   "t": 0.218,
+   "done": 2.727,
+   "cmd": "/data/lerobot/bin/kill-active-at 150",
+   "out": "tick 154: kill -9 3629081 (the active policyd)"
+  },
+  {
+   "t": 3.228,
+   "done": 3.561,
+   "cmd": "cat /dev/robot/arm0 | head -3",
+   "out": "lerobot-qnx armd   episode 3   tick 195 (3.90 s)   mode RUN\npolicy : chunks accepted 5, refused 2; latency 25 ticks (avg 26.2); last inference 392 ms; chunk age 66/100; ensemble 2; producer pid 3629081 (switches 0)\nsafety : held 0 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
+  },
+  {
+   "t": 4.361,
+   "done": 4.754,
+   "cmd": "cat /dev/robot/arm0 | head -3",
+   "out": "lerobot-qnx armd   episode 3   tick 250 (5.00 s)   mode RUN\npolicy : chunks accepted 7, refused 2; latency 26 ticks (avg 26.3); last inference 409 ms; chunk age 28/100; ensemble 2; producer pid 3629079 (switches 1)\nsafety : held 0 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
+  },
+  {
+   "t": 5.755,
+   "done": 6.574,
+   "cmd": "pidin -f anpU | grep -E \"policyd\" | sort -u",
+   "out": " 3629079 data/lerobot/bin/policyd                                                          10r       1000 \n 3993621 data/lerobot/bin/policyd                                                          10r       1000 "
+  },
+  {
+   "t": 6.575,
+   "done": 6.845,
+   "cmd": "tail -1 /tmp/slm.log",
+   "out": "slm: Component 'policyd-b' (pid 3629081) terminated by uncaught signal 9"
+  },
+  {
+   "t": 8.845,
+   "done": 9.281,
+   "cmd": "cat /dev/robot/arm0 | head -4",
+   "out": "lerobot-qnx armd   episode 3   tick 479 (9.58 s)   mode RUN\npolicy : chunks accepted 14, refused 2; latency 26 ticks (avg 28.1); last inference 408 ms; chunk age 28/100; ensemble 3; producer pid 3629079 (switches 1)\nsafety : held 0 ticks; rate-clamped 6 joint steps; robot-link timeouts 1; loop overruns 0\ntask   : reward 4 (best 4) SUCCESS"
+  }
+ ]
+}

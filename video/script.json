@@ -1,0 +1,110 @@
+{
+ "voice": "af_heart",
+ "speed": 1.05,
+ "note": "One scene per beat. kind: card (drawn by cards.py) or clip (work/clips/<id>.mp4 from render_clips.sh: replays of captured QNX runs, captured terminal sessions). text is the caption, say what the voice reads where it needs help. Every figure comes from results/*.json; cards.py checks the figures in text against them and stops if they drift.",
+ "beats": [
+  {
+   "id": "hook",
+   "kind": "card",
+   "captions": false,
+   "title": "0 out of 50",
+   "sub": "A robot policy that works 38 times in 50, | run beside a real-time control loop the naive way.",
+   "text": "This robot policy succeeds 38 times in 50. Run it beside a real-time control loop the naive way, and it succeeds 0 times in 50.",
+   "say": "This robot policy succeeds thirty eight times in fifty. Run it beside a real time control loop the naive way, and it succeeds zero times in fifty."
+  },
+  {
+   "id": "title",
+   "kind": "card",
+   "captions": false,
+   "title": "lerobot-qnx",
+   "sub": "Hugging Face LeRobot policies on QNX 8, | safe when the AI is slow, late or dead.",
+   "text": "This is lerobot QNX: Hugging Face LeRobot policies on QNX 8, safe when the AI is slow, late, or dead.",
+   "say": "This is LeRobot on QNX. Hugging Face LeRobot policies, on QNX eight, safe when the AI is slow, late, or dead."
+  },
+  {
+   "id": "run",
+   "kind": "clip",
+   "text": "A pretrained LeRobot ACT policy hands a cube from one arm to the other. The arm is simulated. Everything that decides how it moves runs on QNX 8.",
+   "say": "A pretrained LeRobot act policy hands a cube from one arm to the other. The arm is simulated. Everything that decides how it moves runs on QNX eight."
+  },
+  {
+   "id": "arch",
+   "kind": "card",
+   "captions": true,
+   "title": "How it is built",
+   "text": "The policy runs in its own process, at normal priority, as an unprivileged user. A 50 Hz controller at FIFO priority 50 owns the arm. They talk only through QNX message passing, on a resource manager: /dev/robot/arm0.",
+   "say": "The policy runs in its own process, at normal priority, as an unprivileged user. A fifty hertz controller, at fife oh priority fifty, owns the arm. They talk only through QNX message passing, on a resource manager: dev, robot, arm zero."
+  },
+  {
+   "id": "term_status",
+   "kind": "clip",
+   "text": "The live system: the control thread at priority 50, two policy processes as user 1000, and the arm's status page, read with cat.",
+   "say": "The live system. The control thread at priority fifty. Two policy processes, as user one thousand. And the arm's status page, read with cat."
+  },
+  {
+   "id": "latency",
+   "kind": "card",
+   "captions": true,
+   "title": "Half a second late",
+   "text": "Inference takes half a second: about 25 control ticks. So armd stamps every action chunk with the tick it was observed at, and blends overlapping chunks. Naive: 0 to 4 percent. On QNX, driving the servo buses: 38 of 50, the same as offline.",
+   "say": "Inference takes half a second. About twenty five control ticks. So arm D stamps every action chunk with the tick it was observed at, and blends the chunks that overlap. Naive: zero to four percent. On QNX, driving the servo buses: thirty eight of fifty. The same as offline."
+  },
+  {
+   "id": "term_failover",
+   "kind": "clip",
+   "text": "Now kill the active policy process. armd learns which process sent each chunk from the kernel. The standby, already loaded, takes over before the chunk runs out. SLM restarts the dead one as the new standby.",
+   "say": "Now kill the active policy process. Arm D learns which process sent each chunk from the kernel itself. The standby, already loaded, takes over before the chunk runs out. And S L M restarts the dead one, as the new standby."
+  },
+  {
+   "id": "failover",
+   "kind": "clip",
+   "text": "The same run, replayed in real time from its per-tick log. The active policy dies mid-reach. The standby's next chunk is already on its way, so the arm never stops, and the cube still changes hands.",
+   "say": "The same run, replayed in real time from its log. The active policy dies, mid reach. The standby's next chunk is already on its way. So the arm never stops. And the cube still changes hands."
+  },
+  {
+   "id": "proof",
+   "kind": "card",
+   "captions": false,
+   "title": "20 kills, 20 takeovers",
+   "sub": "33 paused ticks in total. | Task done 14/20, the same as with no fault. | With a restart alone: 7/20.",
+   "text": "Twenty kills, twenty takeovers, thirty three paused ticks in total. The task still finished fourteen times in twenty, the same as with no fault. With a restart alone, seven.",
+   "say": "Twenty kills. Twenty takeovers. Thirty three paused ticks, in total. The task still finished fourteen times in twenty. The same as with no fault. With a restart alone, seven."
+  },
+  {
+   "id": "campaign",
+   "kind": "card",
+   "captions": false,
+   "title": "200 random faults, 0 violations",
+   "sub": "Kills, servo overloads, a silent bus, at random ticks. | Every control tick checked: no joint faster than its servo.",
+   "text": "Then two hundred random faults: kills, servo overloads, a silent bus. Every control tick was checked, and there were zero safety violations.",
+   "say": "Then two hundred random faults. Kills, servo overloads, a silent bus. Every control tick checked. Zero safety violations."
+  },
+  {
+   "id": "tests",
+   "kind": "card",
+   "captions": false,
+   "title": "79 checks on the target",
+   "sub": "armd, the policy's lockdown and the servo protocol, | tested on QNX. The policy matches PyTorch to 3e-7.",
+   "text": "Seventy nine checks run on the QNX target, including the policy's lockdown, and the policy on QNX matches PyTorch to three parts in ten million.",
+   "say": "Seventy nine checks run on the QNX target, including the policy's lockdown. And the policy on QNX matches PyTorch to three parts in ten million."
+  },
+  {
+   "id": "why",
+   "kind": "card",
+   "captions": false,
+   "title": "Why QNX",
+   "sub": "Timer pulses. A resource manager. SLM. | Message passing that tells you who sent it.",
+   "text": "Learned policies are slow, and they crash. QNX lets the real-time side own the robot anyway.",
+   "say": "Learned policies are slow, and they crash. QNX lets the real time side own the robot anyway."
+  },
+  {
+   "id": "outro",
+   "kind": "card",
+   "captions": false,
+   "title": "lerobot-qnx",
+   "sub": "Code, tests, results and a codelab on GitHub. | Apache-2.0.",
+   "text": "lerobot QNX. Code, tests, results, and a codelab, on GitHub.",
+   "say": "LeRobot on QNX. Code, tests, results, and a codelab, on GitHub."
+  }
+ ]
+}

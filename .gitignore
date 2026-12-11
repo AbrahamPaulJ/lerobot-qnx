@@ -1,0 +1,15 @@
+# per-tick episode logs are large; selected ones are committed explicitly under results/episodes/selected/
+results/episodes/*.npz
+__pycache__/
+*.pyc
+*.onnx
+*.onnx.opt
+*.mp4
+video/work/
+
+# replay-site deploy staging (site/cloudflare/deploy.ps1)
+site/cloudflare/public/
+site/cloudflare/.wrangler/
+
+# capture pointers hold absolute local paths to (ignored) per-tick logs
+video/captures/*.episode

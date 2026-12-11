@@ -1,0 +1,88 @@
+{
+ "seed": 1018,
+ "kill_all": false,
+ "kill_at": 103,
+ "killed_pid": "51994642",
+ "pids_before": [
+  51994642,
+  52572162
+ ],
+ "pids_after": [
+  52572162,
+  53202962
+ ],
+ "standby_took_over": true,
+ "success": true,
+ "final_tick": 338,
+ "held_ticks": 0,
+ "timeline": [
+  {
+   "episode": 20,
+   "tick": 25,
+   "mode": "WAIT",
+   "chunks": 0,
+   "refused": 1,
+   "latency_avg": 0.0,
+   "held": 0,
+   "clamped": 0,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 0,
+   "producer_switches": 0,
+   "wall": 1796731862.3300028
+  },
+  {
+   "episode": 20,
+   "tick": 103,
+   "mode": "RUN",
+   "chunks": 3,
+   "refused": 1,
+   "latency_avg": 24.3,
+   "held": 0,
+   "clamped": 0,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 51994642,
+   "producer_switches": 0,
+   "wall": 1796731863.9218335
+  },
+  {
+   "episode": 20,
+   "tick": 192,
+   "mode": "RUN",
+   "chunks": 5,
+   "refused": 2,
+   "latency_avg": 24.6,
+   "held": 0,
+   "clamped": 1,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 52572162,
+   "producer_switches": 1,
+   "wall": 1796731865.6653662
+  },
+  {
+   "episode": 20,
+   "tick": 338,
+   "mode": "RUN",
+   "chunks": 9,
+   "refused": 2,
+   "latency_avg": 28.8,
+   "held": 0,
+   "clamped": 1,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 4,
+   "success": true,
+   "producer": 52572162,
+   "producer_switches": 1,
+   "wall": 1796731868.6128082
+  }
+ ]
+}

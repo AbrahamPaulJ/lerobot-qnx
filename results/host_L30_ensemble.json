@@ -1,0 +1,149 @@
+{
+ "latency": 30,
+ "mode": "ensemble",
+ "replan": 100,
+ "success": 11,
+ "episodes": 20,
+ "runs": [
+  {
+   "seed": 1000,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 308,
+   "holds": 30
+  },
+  {
+   "seed": 1001,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1002,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1003,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1004,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 285,
+   "holds": 30
+  },
+  {
+   "seed": 1005,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 276,
+   "holds": 30
+  },
+  {
+   "seed": 1006,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1007,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1008,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1009,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 298,
+   "holds": 30
+  },
+  {
+   "seed": 1010,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 310,
+   "holds": 30
+  },
+  {
+   "seed": 1011,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 314,
+   "holds": 30
+  },
+  {
+   "seed": 1012,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 313,
+   "holds": 30
+  },
+  {
+   "seed": 1013,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1014,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 313,
+   "holds": 30
+  },
+  {
+   "seed": 1015,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 400,
+   "holds": 30
+  },
+  {
+   "seed": 1016,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 332,
+   "holds": 30
+  },
+  {
+   "seed": 1017,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 304,
+   "holds": 30
+  },
+  {
+   "seed": 1018,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 316,
+   "holds": 30
+  },
+  {
+   "seed": 1019,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 400,
+   "holds": 30
+  }
+ ]
+}

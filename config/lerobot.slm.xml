@@ -1,0 +1,39 @@
+<!-- System Launch and Monitor (slm) configuration for lerobot-qnx.
+     Start: slm -V /data/lerobot/config/lerobot.slm.xml &
+     armd is started first and is ready once /dev/robot/arm0 exists; policyd depends on it.
+     Two policyd instances run as hot standbys: whichever produced the newest chunk keeps computing, the other waits
+     with its model loaded and takes over when the newest chunk is older than 60 ticks. If one dies, SLM restarts it
+     and it comes back as the standby. If both are gone, armd holds the arm.
+     policyd runs as the unprivileged user 'qnxuser': it can open /dev/robot/arm0 but cannot raise its priority
+     above armd's or attach paths of its own. -->
+<SLM:system>
+    <SLM:component name="armd">
+        <SLM:command>/data/lerobot/bin/armd</SLM:command>
+        <SLM:args>-P 50 -B tcp:192.168.122.1:7300,tcp:192.168.122.1:7301</SLM:args>
+        <SLM:stderr iomode="a">/tmp/armd.log</SLM:stderr>
+        <SLM:waitfor wait="pathname" polltime="100:5000">/dev/robot/arm0</SLM:waitfor>
+        <SLM:repair backoff="1">restart</SLM:repair>
+    </SLM:component>
+
+    <SLM:component name="policyd-a">
+        <SLM:command>/data/lerobot/bin/policyd</SLM:command>
+        <SLM:args>-m /data/lerobot/act.onnx -t 4 -P 10</SLM:args>
+        <SLM:envvar>LD_LIBRARY_PATH=/data/lerobot/lib</SLM:envvar>
+        <SLM:cd>/data/lerobot</SLM:cd>
+        <SLM:user>qnxuser</SLM:user>
+        <SLM:stderr iomode="a">/tmp/policyd-a.log</SLM:stderr>
+        <SLM:depend>armd</SLM:depend>
+        <SLM:repair backoff="0">restart</SLM:repair>
+    </SLM:component>
+
+    <SLM:component name="policyd-b">
+        <SLM:command>/data/lerobot/bin/policyd</SLM:command>
+        <SLM:args>-m /data/lerobot/act.onnx -t 4 -P 10</SLM:args>
+        <SLM:envvar>LD_LIBRARY_PATH=/data/lerobot/lib</SLM:envvar>
+        <SLM:cd>/data/lerobot</SLM:cd>
+        <SLM:user>qnxuser</SLM:user>
+        <SLM:stderr iomode="a">/tmp/policyd-b.log</SLM:stderr>
+        <SLM:depend>armd</SLM:depend>
+        <SLM:repair backoff="0">restart</SLM:repair>
+    </SLM:component>
+</SLM:system>

@@ -1,0 +1,8 @@
+# Everything here runs on Linux hosts and QNX targets: keep LF line endings in every checkout, including on Windows
+# (Git for Windows defaults to core.autocrlf=true, and a CRLF shell script fails with "set: -: invalid option").
+* text=auto eol=lf
+*.npz binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.ttf binary

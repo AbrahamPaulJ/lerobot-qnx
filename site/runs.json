@@ -1,0 +1,65 @@
+{
+ "repo": "https://github.com/AbrahamPaulJ/lerobot-qnx",
+ "youtube": "",
+ "_youtube_todo": "YOUTUBE_URL_PLACEHOLDER: paste the YouTube URL into youtube after upload (empty keeps the button hidden)",
+ "runs": [
+  {
+   "id": "normal",
+   "title": "A normal run",
+   "episode": "results/episodes/selected/normal_1045.npz",
+   "until": 120,
+   "blurb": "The policy runs at its own pace on QNX; armd blends its action chunks and drives both arms over the servo buses at 50 Hz. The left arm picks up the cube and hands it to the right.",
+   "tag": "No fault",
+   "summary": "The policy hands the cube from one arm to the other."
+  },
+  {
+   "id": "standby",
+   "title": "Active policy killed",
+   "episode": "results/episodes/selected/standby_1004.npz",
+   "fault": "site/records/standby_1004.json",
+   "until": 150,
+   "blurb": "At tick 128 the policy process whose chunks are in use gets kill -9. armd keeps blending that process's last chunk. When the chunk is 60 ticks old the standby process starts computing, and its first chunk takes over at tick 197, before the old one runs out, so the arm never stops. armd knows which process sent each chunk from the kernel, and SLM restarts the killed one as the new standby.",
+   "tag": "Fault: kill -9",
+   "summary": "The active policy is killed; the standby takes over without stopping the arm."
+  },
+  {
+   "id": "killall",
+   "title": "Both policies killed",
+   "episode": "results/episodes/selected/killall_1004.npz",
+   "fault": "site/records/killall_1004.json",
+   "max_ticks": 900,
+   "blurb": "Both policy processes are killed at once at tick 131, so there is no standby. armd holds the arm (HOLD) while SLM restarts them and they reload the model. At tick 405 the restarted policy takes over, and armd blends from the held pose to its target over 25 ticks instead of jumping, with every joint kept to its servo's real speed. The task completes at tick 502. Over 50 random kills of both policies in the fault campaign, the task completed 32 times; the pause is always safe, but it often costs the task.",
+   "tag": "Fault: kill -9 both",
+   "summary": "No standby left: armd holds the arm until SLM's restart takes over."
+  },
+  {
+   "id": "overload",
+   "title": "Servo overload",
+   "episode": "results/episodes/selected/overload_1045.npz",
+   "max_ticks": 800,
+   "blurb": "The emulated servo bus reports an overload on the left arm's forearm-roll servo (ID 6, hardware error 0x20). The servo switches its torque off, so the joint sags, and armd goes to FAULT, holds the arm and refuses the policy's chunks. When the operator writes run (tick 237), armd reboots that servo, sets its goal to where the joint sagged to before switching torque back on (so it does not snap back), and the policy takes over again at tick 269 with the 25-tick blend.",
+   "tag": "Fault: servo",
+   "summary": "A servo overloads and cuts torque; armd holds until the operator says run."
+  },
+  {
+   "id": "fail",
+   "title": "A run that fails",
+   "episode": "results/episodes/selected/fail_1002.npz",
+   "max_ticks": 700,
+   "blurb": "No fault injected. This policy fails in about a quarter of episodes, on QNX (12 of 50 over the servo buses) and in the host reference (12 of 50) alike. Here it picks up the cube but never completes the hand-over.",
+   "tag": "No fault, fails",
+   "summary": "A normal run where the policy misses. Failures are part of the record."
+  },
+  {
+   "id": "insertion",
+   "title": "Peg insertion",
+   "episode": "results/episodes/selected/insertion_1016.npz",
+   "until": 100,
+   "gym": "gym_aloha/AlohaInsertion-v0",
+   "task": "peg insertion",
+   "blurb": "A different LeRobot policy, trained to pick up a peg and a socket and insert one into the other, on the same QNX system: same armd, policyd, servo buses and SLM configuration, only the model file swapped. Its success rate is the policy's own (LeRobot's model card reports 20.6% over 500 episodes for this checkpoint; 4 of 20 on the host). This run completed at tick 412, just after the 8-second limit, so in the table it counts as a failure (0 of 20 on QNX).",
+   "tag": "Second policy",
+   "summary": "A different LeRobot policy, peg insertion, on the same stack."
+  }
+ ]
+}

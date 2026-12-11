@@ -1,0 +1,187 @@
+{
+ "task": "gym_aloha/AlohaTransferCube-v0",
+ "latency": 25,
+ "mode": "ensemble",
+ "replan": 100,
+ "max_step": [
+  0.063,
+  0.063,
+  0.063,
+  0.063,
+  0.063,
+  0.096,
+  0.25,
+  0.063,
+  0.063,
+  0.063,
+  0.063,
+  0.063,
+  0.096,
+  0.25
+ ],
+ "ramp": 25,
+ "success": 5,
+ "episodes": 20,
+ "runs": [
+  {
+   "seed": 1000,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1307
+  },
+  {
+   "seed": 1001,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1216
+  },
+  {
+   "seed": 1002,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 503,
+   "holds": 200,
+   "max_arm_step": 0.1212
+  },
+  {
+   "seed": 1003,
+   "success": false,
+   "max_reward": 1,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1295
+  },
+  {
+   "seed": 1004,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1268
+  },
+  {
+   "seed": 1005,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 504,
+   "holds": 200,
+   "max_arm_step": 0.1146
+  },
+  {
+   "seed": 1006,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.122
+  },
+  {
+   "seed": 1007,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1208
+  },
+  {
+   "seed": 1008,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1104
+  },
+  {
+   "seed": 1009,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1219
+  },
+  {
+   "seed": 1010,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1296
+  },
+  {
+   "seed": 1011,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1154
+  },
+  {
+   "seed": 1012,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 481,
+   "holds": 200,
+   "max_arm_step": 0.1135
+  },
+  {
+   "seed": 1013,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 617,
+   "holds": 200,
+   "max_arm_step": 0.1228
+  },
+  {
+   "seed": 1014,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1193
+  },
+  {
+   "seed": 1015,
+   "success": false,
+   "max_reward": 0,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1237
+  },
+  {
+   "seed": 1016,
+   "success": false,
+   "max_reward": 1,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1121
+  },
+  {
+   "seed": 1017,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1243
+  },
+  {
+   "seed": 1018,
+   "success": true,
+   "max_reward": 4,
+   "ticks": 498,
+   "holds": 200,
+   "max_arm_step": 0.1115
+  },
+  {
+   "seed": 1019,
+   "success": false,
+   "max_reward": 2,
+   "ticks": 900,
+   "holds": 200,
+   "max_arm_step": 0.1249
+  }
+ ]
+}

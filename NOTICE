@@ -1,0 +1,14 @@
+lerobot-qnx
+Copyright 2026 the lerobot-qnx authors. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project uses, but does not redistribute:
+- LeRobot (Hugging Face), Apache-2.0: https://github.com/huggingface/lerobot
+- ACT checkpoint lerobot/act_aloha_sim_transfer_cube_human, Apache-2.0, trained on the MIT-licensed dataset
+  lerobot/aloha_sim_transfer_cube_human: https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human
+- gym-aloha (Hugging Face), Apache-2.0: https://github.com/huggingface/gym-aloha
+- MuJoCo and dm_control (Google DeepMind), Apache-2.0
+- ONNX Runtime (Microsoft), MIT, as packaged for QNX 8 by QNX (repo.oss.qnx.com)
+- QNX SDP 8.0 under the QNX non-commercial licence (not included; obtain it from QNX)
+
+ACT and temporal ensembling: T. Z. Zhao, V. Kumar, S. Levine, C. Finn, "Learning Fine-Grained Bimanual Manipulation
+with Low-Cost Hardware", RSS 2023.

@@ -1,0 +1,19 @@
+up (2G): 192.168.122.206
+camera: tcp 0.0.0.0:7001
+policyd: model /data/lerobot/act.onnx.opt loaded in 4387 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded in 4255 ms (4 threads, priority 10)
+armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
+armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
+armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)
+normal_1045 <- 20261210-020055_seed1045.npz
+tick   373 mode RUN   held    0 chunks  10 producer 659480 reward 4  SUCCESS
+result: SUCCESS at tick 373, held 0 ticks, producer switches 1, policyd [659480, 659481] -> [659480, 1417236]
+standby_1004 <- 20261210-020112_seed1004.npz
+tick   452 mode RUN   held  159 chunks   9 producer 1744918 reward 4  SUCCESS
+result: SUCCESS at tick 452, held 159 ticks, producer switches 1, policyd [659480, 1417236] -> [1740820, 1744918]
+killall_1004 <- 20261210-020131_seed1004.npz
+injected left overload 6 (wait ended at tick 155)
+run at tick 240
+overload_1045 <- 20261210-020154_seed1045.npz
+RECORD DONE
+EXIT 0

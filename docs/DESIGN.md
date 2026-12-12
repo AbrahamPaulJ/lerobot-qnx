@@ -143,7 +143,7 @@ the three numbers are not distinguishable from each other or from LeRobot's figu
 
 ## Int8 policy (Dec 9)
 
-Goal: a shorter chunk delay, to move further from the latency cliff (~30 ticks) and close the QNX-vs-host gap on
+Goal: a shorter chunk delay, to move further from the latency cliff (~30 ticks) and close the gap between the QNX pipeline and the host reference on
 insertion. `tools/quantize_act.py` quantises an exported ACT model with ONNX Runtime (static QDQ, per-channel int8
 weights, uint8 activations), calibrating on real observations from float-policy rollouts (seeds 2000+) and checking
 action error on other seeds (3000+). Host CPU times below only guide the choice; they are not QNX measurements.

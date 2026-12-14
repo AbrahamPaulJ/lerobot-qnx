@@ -1,0 +1,28 @@
+== armd behaviour (fake robot on localhost)
+1. reset: arm waits at the start pose until the first chunk
+2. latency alignment: action k of a chunk observed at tick t0 is commanded at tick t0+k (after the ramp)
+3. chunk exhausted: the arm holds its last target
+4. refused chunks: wrong episode, not newer than the active one, from the future
+5. temporal ensembling: overlapping chunks are averaged with weights exp(-0.01 i), oldest first
+6. safety envelope: no joint target moves faster than its servo (0.063 / 0.096 rad per tick)
+7. operator stop: chunks refused, arm holds; run: back to WAIT
+8. takeover ramp: a new policy blends in from the held pose over 25 ticks, no jump
+9. status page and loop health
+38 passed, 0 failed (45 control ticks)
+== policyd containment (lq_secure.h: abilities locked, MsgSend timeouts)
+   image: procnto -P default
+1. before locking (user 1000, like policyd under SLM)
+2. lq_lock_abilities(): the listed process-manager abilities denied and locked
+3. still allowed: what policyd does after loading its model
+4. refused after locking
+   note: raising itself to FIFO 60 after the lock works (before: works). Abilities do not cover the non-root
+   priority range (procnto -P: default; 63 is the ceiling by default, above armd's 50). The secure image
+   lowers it to 40 and gives policyd's type no priority ability: counted by tests/test_rogue.c.
+   note: signalling a process of the same user after the lock works. PROCMGR_AID_SIGNAL governs other
+   users' processes, so two policies under one uid can still signal each other.
+5. lq_msgsend(): kernel timeouts on SEND and REPLY (TimerTimeout)
+23 passed, 0 failed
+== Dynamixel Protocol 2.0 (src/dxl.c)
+19 passed, 0 failed
+== ONNX Runtime on QNX vs PyTorch (golden)
+actions 1400 values, max |onnx-on-QNX - pytorch| = 2.98e-07 -> PASS

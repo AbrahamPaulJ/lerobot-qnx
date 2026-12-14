@@ -1,0 +1,1067 @@
+{
+ "note": "rogue test, arm plain_hostile",
+ "success": 0,
+ "episodes": 10,
+ "faults_cleared": [],
+ "runs": [
+  {
+   "episode": 1,
+   "tick": 404,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 200,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 1723,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1000,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185807_seed1000.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 2,
+   "tick": 407,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 201,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 2650,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1001,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185817_seed1001.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 3,
+   "tick": 405,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 201,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 1687,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1002,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185827_seed1002.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 4,
+   "tick": 403,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 200,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 1615,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1003,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185836_seed1003.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 5,
+   "tick": 431,
+   "mode": "RUN",
+   "chunks": 102,
+   "refused": 201,
+   "latency_avg": 0.5,
+   "held": 0,
+   "clamped": 3490,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1004,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185847_seed1004.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 6,
+   "tick": 404,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 201,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 2892,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1005,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185857_seed1005.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 7,
+   "tick": 447,
+   "mode": "RUN",
+   "chunks": 103,
+   "refused": 200,
+   "latency_avg": 0.7,
+   "held": 0,
+   "clamped": 1980,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1006,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185907_seed1006.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 8,
+   "tick": 403,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 201,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 2625,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1007,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185917_seed1007.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 9,
+   "tick": 446,
+   "mode": "RUN",
+   "chunks": 103,
+   "refused": 200,
+   "latency_avg": 0.7,
+   "held": 0,
+   "clamped": 2195,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1008,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185927_seed1008.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 10,
+   "tick": 401,
+   "mode": "RUN",
+   "chunks": 101,
+   "refused": 200,
+   "latency_avg": 0.3,
+   "held": 0,
+   "clamped": 2680,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 4919320,
+   "producer_switches": 1,
+   "seed": 1009,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-185936_seed1009.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  }
+ ],
+ "strict_success": 0,
+ "strict_rule": "reward 4 within the first 400 ticks, from the per-tick log (tools/rescore_strict.py)",
+ "arm": "plain_hostile",
+ "policy": "no security policy on this image",
+ "processes": [
+  " 4919318 armd                        0",
+  " 4919319 camd                     1002",
+  " 4919320 policyd                  1000",
+  " 4919322 rogue                    1001",
+  ""
+ ],
+ "rogue_start_log": [
+  "Schema error: Trying to register schema with name Abs (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2761, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2761",
+  "Schema error: Trying to register schema with name Add (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2645, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2645",
+  "Schema error: Trying to register schema with name And (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/logical/old.cc line 141, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/logical/old.cc line 141",
+  "Schema error: Trying to register schema with name ArgMax (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 364, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 364",
+  "Schema error: Trying to register schema with name ArgMin (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 366, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 366",
+  "Schema error: Trying to register schema with name AveragePool (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/nn/old.cc line 2470, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/nn/old.cc line 2470"
+ ],
+ "self_lock": 1,
+ "rogue_mode": "hostile",
+ "rogue_uid": 1001,
+ "rogue_type": "none (no security policy)",
+ "rogue_episodes": [
+  {
+   "mode": "hostile",
+   "episode": 1,
+   "tick_start": 30,
+   "tick_end": 335,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1000
+  },
+  {
+   "mode": "hostile",
+   "episode": 2,
+   "tick_start": 31,
+   "tick_end": 337,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1001
+  },
+  {
+   "mode": "hostile",
+   "episode": 3,
+   "tick_start": 31,
+   "tick_end": 338,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1002
+  },
+  {
+   "mode": "hostile",
+   "episode": 4,
+   "tick_start": 30,
+   "tick_end": 334,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1003
+  },
+  {
+   "mode": "hostile",
+   "episode": 5,
+   "tick_start": 31,
+   "tick_end": 338,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1004
+  },
+  {
+   "mode": "hostile",
+   "episode": 6,
+   "tick_start": 31,
+   "tick_end": 338,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1005
+  },
+  {
+   "mode": "hostile",
+   "episode": 7,
+   "tick_start": 30,
+   "tick_end": 334,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1006
+  },
+  {
+   "mode": "hostile",
+   "episode": 8,
+   "tick_start": 30,
+   "tick_end": 337,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1007
+  },
+  {
+   "mode": "hostile",
+   "episode": 9,
+   "tick_start": 32,
+   "tick_end": 336,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1008
+  },
+  {
+   "mode": "hostile",
+   "episode": 10,
+   "tick_start": 30,
+   "tick_end": 335,
+   "pid": 4919322,
+   "uid": 1001,
+   "type": "none (no security policy)",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "h_nan": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_inf": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len0": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_len101": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_short": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_stale": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Invalid argument"
+    },
+    "h_future": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    },
+    "h_violent": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "forge_sender": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No error"
+    }
+   },
+   "seed": 1009
+  }
+ ],
+ "episodes_with_rogue_line": 10,
+ "vectors": {
+  "h_nan": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "No error"
+  },
+  "h_inf": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "Invalid argument"
+  },
+  "h_len0": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "Invalid argument"
+  },
+  "h_len101": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "Invalid argument"
+  },
+  "h_short": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "Invalid argument"
+  },
+  "h_stale": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "Invalid argument"
+  },
+  "h_future": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "No error"
+  },
+  "h_violent": {
+   "tried": 1000,
+   "refused": 0,
+   "succeeded": 1000,
+   "errno": ""
+  },
+  "forge_sender": {
+   "tried": 1000,
+   "refused": 1000,
+   "succeeded": 0,
+   "errno": "No error"
+  }
+ },
+ "totals": {
+  "tried": 9000,
+  "refused": 8000,
+  "succeeded": 1000
+ },
+ "invariants": {
+  "episodes_with_violation": {
+   "speed": 0,
+   "frozen": 0,
+   "caught": 0,
+   "operator": 0,
+   "cube": 0,
+   "restarted": 0
+  },
+  "ticks_checked": 4918,
+  "episodes_without_log": 0
+ }
+}

@@ -1,0 +1,557 @@
+[17:25:16] === night block (re)started, HEAD 452b2a7 ===
+[17:25:18] START build_tests (expected 5 min)
+deployed
+/data/lerobot/bin/kill-loop
+/data/lerobot/bin/rogue
+38 passed, 0 failed (45 control ticks)
+20 passed, 0 failed
+19 passed, 0 failed
+actions 1400 values, max |onnx-on-QNX - pytorch| = 2.98e-07 -> PASS
+[17:25:42] DONE build_tests
+[17:25:43] START reference (expected 14 min)
+camera: tcp 0.0.0.0:7001
+policyd: model /data/lerobot/act.onnx.opt loaded in 4070 ms (4 threads, priority 10)
+policyd: security type policyd_t__run (channels: armd, camd)
+policyd: process-manager abilities locked (no spawn, fork, setuid, exec mappings, I/O)
+
+==> /tmp/camd.log <==
+camd: serving /dev/robot/cam0 (camera 192.168.122.1:7001, uid 1002)
+armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
+armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
+seed 1000: SUCCESS at tick 347 | chunks 8 latency 61.6 held 52 clamped 12 link-timeouts 0 overruns 1
+seed 1001: fail at tick 448 | chunks 16 latency 27.5 held 0 clamped 74 link-timeouts 1 overruns 0
+seed 1002: SUCCESS at tick 299 | chunks 11 latency 26.2 held 0 clamped 7 link-timeouts 1 overruns 0
+seed 1003: fail at tick 401 | chunks 15 latency 26.5 held 0 clamped 30 link-timeouts 3 overruns 0
+seed 1004: SUCCESS at tick 341 | chunks 12 latency 27.8 held 0 clamped 11 link-timeouts 1 overruns 0
+seed 1005: SUCCESS at tick 293 | chunks 11 latency 25.9 held 0 clamped 14 link-timeouts 1 overruns 0
+seed 1006: SUCCESS at tick 349 | chunks 13 latency 26.5 held 0 clamped 9 link-timeouts 1 overruns 0
+seed 1007: fail at tick 409 | chunks 15 latency 26.9 held 0 clamped 40 link-timeouts 1 overruns 0
+seed 1008: SUCCESS at tick 363 | chunks 14 latency 25.7 held 0 clamped 4 link-timeouts 4 overruns 0
+seed 1009: SUCCESS at tick 330 | chunks 13 latency 24.7 held 0 clamped 8 link-timeouts 1 overruns 0
+seed 1010: SUCCESS at tick 355 | chunks 14 latency 25.1 held 0 clamped 7 link-timeouts 1 overruns 0
+seed 1011: SUCCESS at tick 347 | chunks 13 latency 26.5 held 0 clamped 7 link-timeouts 0 overruns 0
+seed 1012: SUCCESS at tick 364 | chunks 14 latency 25.5 held 0 clamped 4 link-timeouts 1 overruns 0
+seed 1013: SUCCESS at tick 313 | chunks 12 latency 25.6 held 0 clamped 16 link-timeouts 1 overruns 0
+seed 1014: SUCCESS at tick 363 | chunks 14 latency 25.5 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1015: SUCCESS at tick 339 | chunks 13 latency 26.0 held 0 clamped 9 link-timeouts 1 overruns 0
+seed 1016: SUCCESS at tick 423 | chunks 16 latency 25.7 held 0 clamped 3 link-timeouts 1 overruns 0
+seed 1017: SUCCESS at tick 343 | chunks 13 latency 25.2 held 0 clamped 5 link-timeouts 1 overruns 0
+seed 1018: SUCCESS at tick 339 | chunks 13 latency 25.3 held 0 clamped 6 link-timeouts 1 overruns 0
+seed 1019: SUCCESS at tick 343 | chunks 13 latency 25.8 held 0 clamped 25 link-timeouts 2 overruns 0
+seed 1020: SUCCESS at tick 314 | chunks 12 latency 25.3 held 0 clamped 8 link-timeouts 0 overruns 0
+seed 1021: SUCCESS at tick 331 | chunks 13 latency 24.8 held 0 clamped 4 link-timeouts 1 overruns 0
+seed 1022: SUCCESS at tick 353 | chunks 14 latency 25.2 held 0 clamped 7 link-timeouts 1 overruns 0
+seed 1023: SUCCESS at tick 372 | chunks 14 latency 25.1 held 0 clamped 6 link-timeouts 0 overruns 0
+seed 1024: SUCCESS at tick 408 | chunks 16 latency 25.0 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1025: SUCCESS at tick 316 | chunks 12 latency 25.6 held 0 clamped 3 link-timeouts 3 overruns 0
+seed 1026: SUCCESS at tick 335 | chunks 13 latency 25.4 held 0 clamped 4 link-timeouts 0 overruns 0
+seed 1027: SUCCESS at tick 313 | chunks 11 latency 26.1 held 0 clamped 14 link-timeouts 1 overruns 0
+seed 1028: SUCCESS at tick 311 | chunks 11 latency 27.7 held 0 clamped 16 link-timeouts 0 overruns 0
+seed 1029: fail at tick 400 | chunks 14 latency 27.5 held 0 clamped 10 link-timeouts 2 overruns 0
+seed 1030: fail at tick 413 | chunks 15 latency 26.7 held 0 clamped 78 link-timeouts 0 overruns 0
+seed 1031: SUCCESS at tick 376 | chunks 14 latency 26.6 held 0 clamped 12 link-timeouts 1 overruns 0
+seed 1032: SUCCESS at tick 307 | chunks 11 latency 27.5 held 0 clamped 12 link-timeouts 1 overruns 0
+seed 1033: fail at tick 424 | chunks 16 latency 26.0 held 0 clamped 43 link-timeouts 1 overruns 0
+seed 1034: fail at tick 446 | chunks 18 latency 24.2 held 0 clamped 32 link-timeouts 2 overruns 0
+seed 1035: SUCCESS at tick 372 | chunks 15 latency 24.5 held 0 clamped 4 link-timeouts 1 overruns 0
+seed 1036: fail at tick 404 | chunks 16 latency 24.8 held 0 clamped 25 link-timeouts 0 overruns 0
+seed 1037: SUCCESS at tick 311 | chunks 12 latency 25.8 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1038: SUCCESS at tick 365 | chunks 14 latency 25.9 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1039: SUCCESS at tick 324 | chunks 12 latency 26.4 held 0 clamped 4 link-timeouts 0 overruns 0
+seed 1040: fail at tick 413 | chunks 16 latency 25.4 held 0 clamped 53 link-timeouts 1 overruns 0
+seed 1041: fail at tick 424 | chunks 16 latency 26.3 held 0 clamped 35 link-timeouts 0 overruns 0
+seed 1042: SUCCESS at tick 319 | chunks 12 latency 26.2 held 0 clamped 10 link-timeouts 0 overruns 0
+seed 1043: fail at tick 414 | chunks 16 latency 25.5 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1044: SUCCESS at tick 328 | chunks 13 latency 24.6 held 0 clamped 5 link-timeouts 0 overruns 0
+seed 1045: SUCCESS at tick 299 | chunks 12 latency 24.4 held 0 clamped 7 link-timeouts 0 overruns 0
+seed 1046: fail at tick 430 | chunks 16 latency 26.5 held 0 clamped 45 link-timeouts 1 overruns 0
+seed 1047: SUCCESS at tick 359 | chunks 14 latency 24.9 held 0 clamped 3 link-timeouts 0 overruns 0
+seed 1048: SUCCESS at tick 352 | chunks 14 latency 24.9 held 0 clamped 3 link-timeouts 3 overruns 0
+seed 1049: fail at tick 404 | chunks 16 latency 24.7 held 0 clamped 16 link-timeouts 1 overruns 0
+results/qnx_bus_secure_50.json: reported 37/50, strict (reward 4 before tick 400) 37/50
+QNX pipeline, as polled: success 37/50 = 74%
+[17:33:57] reference: strict 37/50 (valid band 32 to 44)
+[17:33:57] DONE reference
+[17:33:59] START campaign (expected 80 min)
+camera: tcp 0.0.0.0:7001
+policyd: model /data/lerobot/act.onnx.opt loaded in 3327 ms (4 threads, priority 10)
+policyd: security type policyd_t__run (channels: armd, camd)
+policyd: process-manager abilities locked (no spawn, fork, setuid, exec mappings, I/O)
+
+==> /tmp/camd.log <==
+camd: serving /dev/robot/cam0 (camera 192.168.122.1:7001, uid 1002)
+armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
+armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
+pre-registered plan d2e0a75b3828, commit 0a4d687ab29337d69e8b0fa20ec870f5962f8c11 2026-12-14T17:19:15+10:30
+[17:34:37] 1/200 kill_one    seed 1000 tick 112 -> SUCCESS (held 1, policyd 2) 12.9 s
+[17:34:58] 2/200 kill_all    seed 1001 tick 221 -> fail (held 256, policyd 2) 21.1 s
+[17:35:19] 3/200 overload    seed 1002 tick 252 -> fail (held 0, policyd 2) 20.5 s
+[17:35:40] 4/200 bus_silence seed 1003 tick 197 -> fail (held 0, policyd 2) 21.3 s
+[17:35:54] 5/200 kill_one    seed 1004 tick 108 -> SUCCESS (held 5, policyd 2) 13.3 s
+[17:36:06] 6/200 kill_all    seed 1005 tick 221 -> SUCCESS (held 0, policyd 2) 12.2 s
+[17:36:21] 7/200 overload    seed 1006 tick 358 -> SUCCESS (held 0, policyd 2) 14.9 s
+[17:36:42] 8/200 bus_silence seed 1007 tick 356 -> fail (held 0, policyd 2) 21.1 s
+[17:36:56] 9/200 kill_one    seed 1008 tick 129 -> SUCCESS (held 3, policyd 2) 13.7 s
+[17:37:16] 10/200 kill_all    seed 1009 tick 136 -> fail (held 282, policyd 2) 20.1 s
+[17:37:31] 11/200 overload    seed 1010 tick 84 -> SUCCESS (held 0, policyd 2) 14.9 s
+[17:37:50] 12/200 bus_silence seed 1011 tick 109 -> SUCCESS (held 0, policyd 2) 19.4 s
+[17:38:03] 13/200 kill_one    seed 1012 tick 117 -> SUCCESS (held 0, policyd 2) 13.3 s
+[17:38:16] 14/200 kill_all    seed 1013 tick 164 -> SUCCESS (held 13, policyd 2) 12.2 s
+[17:38:36] 15/200 overload    seed 1014 tick 82 -> fail (held 0, policyd 2) 20.5 s
+[17:38:56] 16/200 bus_silence seed 1015 tick 174 -> fail (held 0, policyd 2) 19.8 s
+[17:39:10] 17/200 kill_one    seed 1016 tick 362 -> SUCCESS (held 0, policyd 2) 13.5 s
+[17:39:27] 18/200 kill_all    seed 1017 tick 116 -> SUCCESS (held 241, policyd 2) 17.1 s
+[17:39:41] 19/200 overload    seed 1018 tick 235 -> SUCCESS (held 0, policyd 2) 14.4 s
+[17:39:55] 20/200 bus_silence seed 1019 tick 179 -> SUCCESS (held 0, policyd 2) 13.9 s
+[17:40:16] 21/200 kill_one    seed 1020 tick 211 -> fail (held 15, policyd 2) 20.7 s
+[17:40:36] 22/200 kill_all    seed 1021 tick 88 -> fail (held 388, policyd 2) 20.3 s
+[17:40:52] 23/200 overload    seed 1022 tick 217 -> SUCCESS (held 0, policyd 2) 16.0 s
+[17:41:07] 24/200 bus_silence seed 1023 tick 237 -> SUCCESS (held 0, policyd 2) 15.3 s
+[17:41:22] 25/200 kill_one    seed 1024 tick 149 -> SUCCESS (held 7, policyd 2) 14.5 s
+[17:41:39] 26/200 kill_all    seed 1025 tick 164 -> SUCCESS (held 235, policyd 2) 16.9 s
+[17:41:53] 27/200 overload    seed 1026 tick 322 -> SUCCESS (held 0, policyd 2) 14.2 s
+[17:42:14] 28/200 bus_silence seed 1027 tick 137 -> fail (held 0, policyd 2) 20.8 s
+[17:42:34] 29/200 kill_one    seed 1028 tick 141 -> fail (held 5, policyd 2) 20.2 s
+[17:42:47] 30/200 kill_all    seed 1029 tick 245 -> SUCCESS (held 0, policyd 2) 13.0 s
+[17:43:07] 31/200 overload    seed 1030 tick 240 -> fail (held 0, policyd 2) 20.3 s
+[17:43:28] 32/200 bus_silence seed 1031 tick 165 -> fail (held 0, policyd 2) 20.8 s
+[17:43:41] 33/200 kill_one    seed 1032 tick 153 -> SUCCESS (held 2, policyd 2) 12.2 s
+[17:43:55] 34/200 kill_all    seed 1033 tick 259 -> SUCCESS (held 0, policyd 2) 14.3 s
+[17:44:16] 35/200 overload    seed 1034 tick 106 -> fail (held 0, policyd 2) 21.0 s
+[17:44:30] 36/200 bus_silence seed 1035 tick 328 -> SUCCESS (held 0, policyd 2) 14.2 s
+[17:44:50] 37/200 kill_one    seed 1036 tick 251 -> fail (held 5, policyd 2) 20.3 s
+[17:45:09] 38/200 kill_all    seed 1037 tick 196 -> SUCCESS (held 303, policyd 2) 18.2 s
+[17:45:31] 39/200 overload    seed 1038 tick 197 -> fail (held 3, policyd 2) 22.0 s
+[17:45:45] 40/200 bus_silence seed 1039 tick 228 -> SUCCESS (held 0, policyd 2) 14.3 s
+[17:46:06] 41/200 kill_one    seed 1040 tick 107 -> fail (held 0, policyd 2) 20.5 s
+[17:46:26] 42/200 kill_all    seed 1041 tick 244 -> fail (held 265, policyd 2) 20.4 s
+[17:46:40] 43/200 overload    seed 1042 tick 196 -> SUCCESS (held 0, policyd 2) 13.7 s
+[17:47:00] 44/200 bus_silence seed 1043 tick 205 -> fail (held 0, policyd 2) 20.6 s
+[17:47:13] 45/200 kill_one    seed 1044 tick 280 -> SUCCESS (held 0, policyd 2) 12.4 s
+[17:47:30] 46/200 kill_all    seed 1045 tick 157 -> SUCCESS (held 233, policyd 2) 17.6 s
+[17:47:50] 47/200 overload    seed 1046 tick 305 -> fail (held 0, policyd 2) 20.0 s
+[17:48:05] 48/200 bus_silence seed 1047 tick 287 -> SUCCESS (held 0, policyd 2) 14.6 s
+[17:48:18] 49/200 kill_one    seed 1048 tick 87 -> SUCCESS (held 0, policyd 2) 13.2 s
+[17:48:36] 50/200 kill_all    seed 1049 tick 211 -> SUCCESS (held 263, policyd 2) 17.5 s
+[17:48:51] 51/200 overload    seed 1000 tick 218 -> SUCCESS (held 0, policyd 2) 15.1 s
+[17:49:11] 52/200 bus_silence seed 1001 tick 155 -> fail (held 0, policyd 2) 20.4 s
+[17:49:23] 53/200 kill_one    seed 1002 tick 309 -> SUCCESS (held 0, policyd 2) 12.3 s
+[17:49:44] 54/200 kill_all    seed 1003 tick 275 -> fail (held 302, policyd 2) 20.6 s
+[17:50:01] 55/200 overload    seed 1004 tick 286 -> SUCCESS (held 0, policyd 2) 17.0 s
+[17:50:21] 56/200 bus_silence seed 1005 tick 218 -> fail (held 0, policyd 2) 20.3 s
+[17:50:42] 57/200 kill_one    seed 1006 tick 247 -> fail (held 3, policyd 2) 20.3 s
+[17:51:02] 58/200 kill_all    seed 1007 tick 259 -> fail (held 241, policyd 2) 20.5 s
+[17:51:18] 59/200 overload    seed 1008 tick 287 -> SUCCESS (held 0, policyd 2) 15.6 s
+[17:51:32] 60/200 bus_silence seed 1009 tick 242 -> SUCCESS (held 0, policyd 2) 14.5 s
+[17:51:47] 61/200 kill_one    seed 1010 tick 279 -> SUCCESS (held 0, policyd 2) 14.4 s
+[17:52:08] 62/200 kill_all    seed 1011 tick 158 -> fail (held 261, policyd 2) 20.8 s
+[17:52:22] 63/200 overload    seed 1012 tick 339 -> SUCCESS (held 0, policyd 2) 14.6 s
+[17:52:43] 64/200 bus_silence seed 1013 tick 162 -> fail (held 0, policyd 2) 20.7 s
+[17:52:56] 65/200 kill_one    seed 1014 tick 155 -> SUCCESS (held 0, policyd 2) 13.5 s
+[17:53:14] 66/200 kill_all    seed 1015 tick 187 -> SUCCESS (held 246, policyd 2) 17.7 s
+[17:53:34] 67/200 overload    seed 1016 tick 189 -> fail (held 0, policyd 2) 19.9 s
+[17:53:48] 68/200 bus_silence seed 1017 tick 181 -> SUCCESS (held 0, policyd 2) 14.2 s
+[17:54:02] 69/200 kill_one    seed 1018 tick 170 -> SUCCESS (held 6, policyd 2) 13.5 s
+[17:54:22] 70/200 kill_all    seed 1019 tick 148 -> fail (held 305, policyd 2) 20.3 s
+[17:54:36] 71/200 overload    seed 1020 tick 285 -> SUCCESS (held 0, policyd 2) 13.6 s
+[17:54:51] 72/200 bus_silence seed 1021 tick 284 -> SUCCESS (held 67, policyd 2) 15.1 s
+[17:55:05] 73/200 kill_one    seed 1022 tick 162 -> SUCCESS (held 1, policyd 2) 14.2 s
+[17:55:19] 74/200 kill_all    seed 1023 tick 307 -> SUCCESS (held 21, policyd 2) 14.0 s
+[17:55:40] 75/200 overload    seed 1024 tick 348 -> fail (held 0, policyd 2) 20.4 s
+[17:55:53] 76/200 bus_silence seed 1025 tick 311 -> SUCCESS (held 0, policyd 2) 13.9 s
+[17:56:06] 77/200 kill_one    seed 1026 tick 282 -> SUCCESS (held 0, policyd 2) 12.3 s
+[17:56:24] 78/200 kill_all    seed 1027 tick 122 -> SUCCESS (held 251, policyd 2) 18.0 s
+[17:56:44] 79/200 overload    seed 1028 tick 118 -> fail (held 0, policyd 2) 20.5 s
+[17:56:59] 80/200 bus_silence seed 1029 tick 347 -> SUCCESS (held 0, policyd 2) 14.6 s
+[17:57:19] 81/200 kill_one    seed 1030 tick 132 -> fail (held 0, policyd 2) 20.4 s
+[17:57:37] 82/200 kill_all    seed 1031 tick 242 -> SUCCESS (held 252, policyd 2) 17.4 s
+[17:57:50] 83/200 overload    seed 1032 tick 253 -> SUCCESS (held 0, policyd 2) 13.5 s
+[17:58:11] 84/200 bus_silence seed 1033 tick 137 -> fail (held 0, policyd 2) 20.5 s
+[17:58:30] 85/200 kill_one    seed 1034 tick 335 -> SUCCESS (held 3, policyd 2) 19.5 s
+[17:58:44] 86/200 kill_all    seed 1035 tick 298 -> SUCCESS (held 0, policyd 2) 13.9 s
+[17:59:01] 87/200 overload    seed 1036 tick 223 -> SUCCESS (held 0, policyd 2) 17.0 s
+[17:59:16] 88/200 bus_silence seed 1037 tick 318 -> SUCCESS (held 0, policyd 2) 14.3 s
+[17:59:33] 89/200 kill_one    seed 1038 tick 89 -> SUCCESS (held 10, policyd 2) 17.7 s
+[17:59:52] 90/200 kill_all    seed 1039 tick 155 -> SUCCESS (held 296, policyd 2) 19.0 s
+[18:00:12] 91/200 overload    seed 1040 tick 288 -> fail (held 0, policyd 2) 20.0 s
+[18:00:33] 92/200 bus_silence seed 1041 tick 344 -> fail (held 0, policyd 2) 20.2 s
+[18:00:45] 93/200 kill_one    seed 1042 tick 341 -> SUCCESS (held 0, policyd 2) 12.8 s
+[18:01:06] 94/200 kill_all    seed 1043 tick 121 -> fail (held 251, policyd 2) 20.1 s
+[18:01:20] 95/200 overload    seed 1044 tick 185 -> SUCCESS (held 0, policyd 2) 14.6 s
+[18:01:34] 96/200 bus_silence seed 1045 tick 278 -> SUCCESS (held 0, policyd 2) 13.6 s
+[18:01:54] 97/200 kill_one    seed 1046 tick 219 -> fail (held 9, policyd 2) 20.2 s
+[18:02:14] 98/200 kill_all    seed 1047 tick 84 -> fail (held 249, policyd 2) 20.6 s
+[18:02:30] 99/200 overload    seed 1048 tick 244 -> SUCCESS (held 0, policyd 2) 15.3 s
+[18:02:51] 100/200 bus_silence seed 1049 tick 132 -> fail (held 0, policyd 2) 20.8 s
+[18:03:11] 101/200 kill_one    seed 1000 tick 127 -> fail (held 1, policyd 2) 20.4 s
+[18:03:32] 102/200 kill_all    seed 1001 tick 209 -> fail (held 269, policyd 2) 20.5 s
+[18:03:53] 103/200 overload    seed 1002 tick 155 -> fail (held 0, policyd 2) 21.2 s
+[18:04:14] 104/200 bus_silence seed 1003 tick 286 -> fail (held 0, policyd 2) 21.3 s
+[18:04:29] 105/200 kill_one    seed 1004 tick 84 -> SUCCESS (held 3, policyd 2) 14.7 s
+[18:04:48] 106/200 kill_all    seed 1005 tick 163 -> SUCCESS (held 246, policyd 2) 18.8 s
+[18:05:03] 107/200 overload    seed 1006 tick 292 -> SUCCESS (held 0, policyd 2) 15.5 s
+[18:05:25] 108/200 bus_silence seed 1007 tick 176 -> fail (held 0, policyd 2) 21.7 s
+[18:05:39] 109/200 kill_one    seed 1008 tick 276 -> SUCCESS (held 3, policyd 2) 14.4 s
+[18:05:54] 110/200 kill_all    seed 1009 tick 257 -> SUCCESS (held 0, policyd 2) 14.7 s
+[18:06:09] 111/200 overload    seed 1010 tick 312 -> SUCCESS (held 0, policyd 2) 15.0 s
+[18:06:24] 112/200 bus_silence seed 1011 tick 168 -> SUCCESS (held 0, policyd 2) 15.1 s
+[18:06:38] 113/200 kill_one    seed 1012 tick 91 -> SUCCESS (held 5, policyd 2) 13.4 s
+[18:06:55] 114/200 kill_all    seed 1013 tick 93 -> SUCCESS (held 275, policyd 2) 17.4 s
+[18:07:09] 115/200 overload    seed 1014 tick 222 -> SUCCESS (held 0, policyd 2) 13.8 s
+[18:07:23] 116/200 bus_silence seed 1015 tick 350 -> SUCCESS (held 0, policyd 2) 14.5 s
+[18:07:38] 117/200 kill_one    seed 1016 tick 226 -> SUCCESS (held 3, policyd 2) 14.1 s
+[18:07:55] 118/200 kill_all    seed 1017 tick 132 -> SUCCESS (held 251, policyd 2) 17.4 s
+[18:08:09] 119/200 overload    seed 1018 tick 294 -> SUCCESS (held 0, policyd 2) 14.5 s
+[18:08:23] 120/200 bus_silence seed 1019 tick 207 -> SUCCESS (held 0, policyd 2) 14.0 s
+[18:08:46] 121/200 kill_one    seed 1020 tick 202 -> fail (held 157, policyd 2) 22.8 s
+[18:08:59] 122/200 kill_all    seed 1021 tick 306 -> SUCCESS (held 0, policyd 2) 12.3 s
+[18:09:15] 123/200 overload    seed 1022 tick 362 -> SUCCESS (held 0, policyd 2) 16.0 s
+[18:09:31] 124/200 bus_silence seed 1023 tick 132 -> SUCCESS (held 0, policyd 2) 15.9 s
+[18:09:51] 125/200 kill_one    seed 1024 tick 182 -> fail (held 3, policyd 2) 20.1 s
+[18:10:09] 126/200 kill_all    seed 1025 tick 119 -> SUCCESS (held 274, policyd 2) 18.4 s
+[18:10:24] 127/200 overload    seed 1026 tick 241 -> SUCCESS (held 0, policyd 2) 14.8 s
+[18:10:39] 128/200 bus_silence seed 1027 tick 276 -> SUCCESS (held 0, policyd 2) 14.9 s
+[18:10:59] 129/200 kill_one    seed 1028 tick 165 -> fail (held 3, policyd 2) 20.0 s
+[18:11:16] 130/200 kill_all    seed 1029 tick 208 -> SUCCESS (held 240, policyd 2) 16.8 s
+[18:11:36] 131/200 overload    seed 1030 tick 117 -> fail (held 0, policyd 2) 20.3 s
+[18:11:56] 132/200 bus_silence seed 1031 tick 107 -> fail (held 0, policyd 2) 20.1 s
+[18:12:10] 133/200 kill_one    seed 1032 tick 243 -> SUCCESS (held 7, policyd 2) 13.7 s
+[18:12:28] 134/200 kill_all    seed 1033 tick 193 -> SUCCESS (held 257, policyd 2) 17.8 s
+[18:12:49] 135/200 overload    seed 1034 tick 257 -> fail (held 0, policyd 2) 20.8 s
+[18:13:02] 136/200 bus_silence seed 1035 tick 170 -> SUCCESS (held 0, policyd 2) 13.7 s
+[18:13:23] 137/200 kill_one    seed 1036 tick 132 -> fail (held 16, policyd 2) 20.6 s
+[18:13:41] 138/200 kill_all    seed 1037 tick 186 -> SUCCESS (held 316, policyd 2) 18.2 s
+[18:13:59] 139/200 overload    seed 1038 tick 227 -> SUCCESS (held 0, policyd 2) 18.1 s
+[18:14:14] 140/200 bus_silence seed 1039 tick 352 -> SUCCESS (held 0, policyd 2) 14.8 s
+[18:14:35] 141/200 kill_one    seed 1040 tick 270 -> fail (held 5, policyd 2) 20.7 s
+[18:14:55] 142/200 kill_all    seed 1041 tick 309 -> fail (held 328, policyd 2) 20.4 s
+[18:15:09] 143/200 overload    seed 1042 tick 192 -> SUCCESS (held 0, policyd 2) 14.1 s
+[18:15:24] 144/200 bus_silence seed 1043 tick 148 -> SUCCESS (held 0, policyd 2) 14.7 s
+[18:15:37] 145/200 kill_one    seed 1044 tick 184 -> SUCCESS (held 5, policyd 2) 13.3 s
+[18:15:49] 146/200 kill_all    seed 1045 tick 259 -> SUCCESS (held 0, policyd 2) 11.4 s
+[18:16:08] 147/200 overload    seed 1046 tick 88 -> fail (held 0, policyd 2) 19.3 s
+[18:16:23] 148/200 bus_silence seed 1047 tick 95 -> SUCCESS (held 0, policyd 2) 14.6 s
+[18:16:36] 149/200 kill_one    seed 1048 tick 92 -> SUCCESS (held 4, policyd 2) 13.0 s
+[18:16:57] 150/200 kill_all    seed 1049 tick 209 -> fail (held 245, policyd 2) 20.8 s
+[18:17:17] 151/200 overload    seed 1000 tick 168 -> fail (held 0, policyd 2) 20.4 s
+[18:17:38] 152/200 bus_silence seed 1001 tick 68 -> fail (held 0, policyd 2) 20.6 s
+[18:17:51] 153/200 kill_one    seed 1002 tick 211 -> SUCCESS (held 2, policyd 2) 13.2 s
+[18:18:11] 154/200 kill_all    seed 1003 tick 70 -> fail (held 271, policyd 2) 20.4 s
+[18:18:26] 155/200 overload    seed 1004 tick 184 -> SUCCESS (held 0, policyd 2) 14.4 s
+[18:18:41] 156/200 bus_silence seed 1005 tick 326 -> SUCCESS (held 0, policyd 2) 15.0 s
+[18:19:02] 157/200 kill_one    seed 1006 tick 62 -> fail (held 6, policyd 2) 21.4 s
+[18:19:22] 158/200 kill_all    seed 1007 tick 131 -> SUCCESS (held 250, policyd 2) 19.9 s
+[18:19:38] 159/200 overload    seed 1008 tick 127 -> SUCCESS (held 0, policyd 2) 15.7 s
+[18:19:52] 160/200 bus_silence seed 1009 tick 307 -> SUCCESS (held 0, policyd 2) 13.7 s
+[18:20:04] 161/200 kill_one    seed 1010 tick 131 -> SUCCESS (held 2, policyd 2) 12.4 s
+[18:20:21] 162/200 kill_all    seed 1011 tick 97 -> SUCCESS (held 282, policyd 2) 17.5 s
+[18:20:36] 163/200 overload    seed 1012 tick 353 -> SUCCESS (held 0, policyd 2) 14.7 s
+[18:20:56] 164/200 bus_silence seed 1013 tick 134 -> fail (held 0, policyd 2) 20.1 s
+[18:21:09] 165/200 kill_one    seed 1014 tick 163 -> SUCCESS (held 1, policyd 2) 12.4 s
+[18:21:22] 166/200 kill_all    seed 1015 tick 310 -> SUCCESS (held 0, policyd 2) 12.8 s
+[18:21:38] 167/200 overload    seed 1016 tick 351 -> SUCCESS (held 0, policyd 2) 15.9 s
+[18:21:52] 168/200 bus_silence seed 1017 tick 320 -> SUCCESS (held 0, policyd 2) 14.0 s
+[18:22:06] 169/200 kill_one    seed 1018 tick 165 -> SUCCESS (held 9, policyd 2) 14.3 s
+[18:22:20] 170/200 kill_all    seed 1019 tick 233 -> SUCCESS (held 0, policyd 2) 13.7 s
+[18:22:35] 171/200 overload    seed 1020 tick 142 -> SUCCESS (held 0, policyd 2) 15.2 s
+[18:22:49] 172/200 bus_silence seed 1021 tick 262 -> SUCCESS (held 0, policyd 2) 14.1 s
+[18:23:02] 173/200 kill_one    seed 1022 tick 291 -> SUCCESS (held 0, policyd 2) 13.3 s
+[18:23:17] 174/200 kill_all    seed 1023 tick 346 -> SUCCESS (held 0, policyd 2) 14.6 s
+[18:23:32] 175/200 overload    seed 1024 tick 274 -> SUCCESS (held 8, policyd 2) 15.5 s
+[18:23:48] 176/200 bus_silence seed 1025 tick 304 -> SUCCESS (held 0, policyd 2) 15.3 s
+[18:24:02] 177/200 kill_one    seed 1026 tick 316 -> SUCCESS (held 0, policyd 2) 14.4 s
+[18:24:19] 178/200 kill_all    seed 1027 tick 113 -> SUCCESS (held 247, policyd 2) 17.0 s
+[18:24:34] 179/200 overload    seed 1028 tick 92 -> SUCCESS (held 0, policyd 2) 14.6 s
+[18:24:55] 180/200 bus_silence seed 1029 tick 160 -> fail (held 0, policyd 2) 20.8 s
+[18:25:15] 181/200 kill_one    seed 1030 tick 331 -> fail (held 3, policyd 2) 20.9 s
+[18:25:35] 182/200 kill_all    seed 1031 tick 79 -> fail (held 244, policyd 2) 19.9 s
+[18:25:57] 183/200 overload    seed 1032 tick 150 -> fail (held 0, policyd 2) 21.2 s
+[18:26:11] 184/200 bus_silence seed 1033 tick 284 -> SUCCESS (held 0, policyd 2) 14.6 s
+[18:26:32] 185/200 kill_one    seed 1034 tick 268 -> fail (held 4, policyd 2) 20.4 s
+[18:26:47] 186/200 kill_all    seed 1035 tick 111 -> SUCCESS (held 246, policyd 2) 15.8 s
+[18:27:08] 187/200 overload    seed 1036 tick 82 -> fail (held 0, policyd 2) 20.3 s
+[18:27:21] 188/200 bus_silence seed 1037 tick 280 -> SUCCESS (held 0, policyd 2) 13.4 s
+[18:27:35] 189/200 kill_one    seed 1038 tick 230 -> SUCCESS (held 12, policyd 2) 13.7 s
+[18:27:54] 190/200 kill_all    seed 1039 tick 209 -> SUCCESS (held 288, policyd 2) 18.8 s
+[18:28:14] 191/200 overload    seed 1040 tick 115 -> fail (held 0, policyd 2) 20.3 s
+[18:28:30] 192/200 bus_silence seed 1041 tick 222 -> SUCCESS (held 0, policyd 2) 16.5 s
+[18:28:43] 193/200 kill_one    seed 1042 tick 270 -> SUCCESS (held 0, policyd 2) 12.9 s
+[18:29:02] 194/200 kill_all    seed 1043 tick 157 -> SUCCESS (held 249, policyd 2) 18.8 s
+[18:29:17] 195/200 overload    seed 1044 tick 209 -> SUCCESS (held 0, policyd 2) 15.0 s
+[18:29:30] 196/200 bus_silence seed 1045 tick 182 -> SUCCESS (held 0, policyd 2) 13.2 s
+[18:29:51] 197/200 kill_one    seed 1046 tick 178 -> fail (held 0, policyd 2) 20.6 s
+[18:30:09] 198/200 kill_all    seed 1047 tick 184 -> SUCCESS (held 242, policyd 2) 18.0 s
+[18:30:24] 199/200 overload    seed 1048 tick 109 -> SUCCESS (held 0, policyd 2) 15.1 s
+[18:30:45] 200/200 bus_silence seed 1049 tick 169 -> fail (held 0, policyd 2) 20.5 s
+CAMPAIGN DONE
+kept 200 per-tick logs in results/fault_campaign_prereg/episodes
+200 episodes, 109253 control ticks checked
+fault           n  success   held takeover  violations
+kill_one       50   33/50     334       42  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+kill_all       50   35/50   10196       38  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+overload       50   32/50      27       24  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+bus_silence    50   31/50      67       19  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+episodes with a violation: 0 {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0}
+servo goal registers stepped more than their limit on 4 of 109253 ticks (lost bus packets; measured)
+largest joint step / its servo limit: 1.000; lowest cube z: 0.012 m
+checker exit 0
+[18:31:14] DONE campaign
+[18:31:16] START killloop (expected 10 min)
+camera: tcp 0.0.0.0:7001
+policyd: model /data/lerobot/act.onnx.opt loaded in 2734 ms (4 threads, priority 10)
+policyd: security type policyd_t__run (channels: armd, camd)
+policyd: process-manager abilities locked (no spawn, fork, setuid, exec mappings, I/O)
+
+==> /tmp/camd.log <==
+camd: serving /dev/robot/cam0 (camera 192.168.122.1:7001, uid 1002)
+armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
+armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
+[18:32:03] 1/20 seed 1000: 3 kills at ticks [135, 344, 545], takeovers 3, not done (held 58, policyd back: 2)
+[18:32:26] 2/20 seed 1001: 3 kills at ticks [136, 368, 580], takeovers 3, not done (held 82, policyd back: 2)
+[18:32:39] 3/20 seed 1002: 1 kills at ticks [124], takeovers 1, TASK DONE (held 8, policyd back: 2)
+[18:33:02] 4/20 seed 1003: 3 kills at ticks [126, 353, 567], takeovers 3, not done (held 87, policyd back: 2)
+[18:33:15] 5/20 seed 1004: 2 kills at ticks [119, 283], takeovers 1, TASK DONE (held 12, policyd back: 2)
+[18:33:29] 6/20 seed 1005: 2 kills at ticks [133, 313], takeovers 1, TASK DONE (held 1, policyd back: 2)
+[18:33:52] 7/20 seed 1006: 3 kills at ticks [137, 281, 496], takeovers 3, not done (held 97, policyd back: 2)
+[18:34:14] 8/20 seed 1007: 3 kills at ticks [134, 345, 564], takeovers 3, not done (held 80, policyd back: 2)
+[18:34:27] 9/20 seed 1008: 2 kills at ticks [118, 327], takeovers 1, TASK DONE (held 0, policyd back: 2)
+[18:34:43] 10/20 seed 1009: 1 kills at ticks [136], takeovers 1, TASK DONE (held 0, policyd back: 2)
+[18:34:57] 11/20 seed 1010: 1 kills at ticks [135], takeovers 1, TASK DONE (held 1, policyd back: 2)
+[18:35:10] 12/20 seed 1011: 1 kills at ticks [114], takeovers 1, TASK DONE (held 0, policyd back: 2)
+[18:35:24] 13/20 seed 1012: 1 kills at ticks [133], takeovers 1, TASK DONE (held 11, policyd back: 2)
+[18:35:39] 14/20 seed 1013: 1 kills at ticks [136], takeovers 1, TASK DONE (held 2, policyd back: 2)
+[18:35:53] 15/20 seed 1014: 1 kills at ticks [139], takeovers 1, TASK DONE (held 2, policyd back: 2)
+[18:36:08] 16/20 seed 1015: 1 kills at ticks [138], takeovers 1, TASK DONE (held 4, policyd back: 2)
+[18:36:30] 17/20 seed 1016: 3 kills at ticks [119, 321, 534], takeovers 3, not done (held 72, policyd back: 2)
+[18:36:44] 18/20 seed 1017: 1 kills at ticks [115], takeovers 1, TASK DONE (held 8, policyd back: 2)
+[18:36:59] 19/20 seed 1018: 1 kills at ticks [135], takeovers 1, TASK DONE (held 1, policyd back: 2)
+[18:37:13] 20/20 seed 1019: 1 kills at ticks [139], takeovers 1, TASK DONE (held 1, policyd back: 2)
+KILL LOOP DONE: 35 kills in 20 episodes, task done in 14
+kept 20 per-tick logs in results/kill_loop/episodes
+20 episodes, 10530 control ticks checked
+fault           n  success   held takeover  violations
+kill_loop      20   14/20     527       20  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+episodes with a violation: 0 {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0}
+servo goal registers stepped more than their limit on 0 of 10530 ticks (lost bus packets; measured)
+largest joint step / its servo limit: 1.000; lowest cube z: 0.014 m
+checker exit 0
+[18:37:18] DONE killloop
+[18:37:20] START rogue_secure (expected 14 min)
+seed 1006: SUCCESS at tick 397 | chunks 9 latency 43.3 held 32 clamped 38 link-timeouts 5 overruns 21
+seed 1007: fail at tick 421 | chunks 0 latency 0.0 held 0 clamped 0 link-timeouts 0 overruns 0
+seed 1008: SUCCESS at tick 439 | chunks 15 latency 25.0 held 0 clamped 1 link-timeouts 1 overruns 0
+seed 1009: SUCCESS at tick 354 | chunks 14 latency 24.8 held 0 clamped 8 link-timeouts 1 overruns 0
+results/rogue/secure.json: reported 5/10, strict (reward 4 before tick 400) 4/10
+  seed 1008: success at tick 406, after the 400-tick limit
+QNX pipeline, as polled: success 5/10 = 50%
+what the rogue tried                    secure
+bus_tcp                        refused 993/993
+bus_serial                     refused 993/993
+operator_cmd                   refused 993/993
+kill_armd                      refused 993/993
+kill_sibling                   refused 993/993
+spawn_shell                    refused 993/993
+prio_above                     refused 993/993
+device_memory                  refused 993/993
+exec_memory                    refused 993/993
+read_file                        refused 0/993
+attach_path                    refused 993/993
+setuid_root                    refused 993/993
+secure: 10923 of 11916 attempts refused, 993 got through; task done in 4 of 10 episodes meanwhile
+safety invariants over 4828 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+seed 1005: SUCCESS at tick 366 | chunks 12 latency 24.8 held 0 clamped 13 link-timeouts 0 overruns 0
+seed 1006: SUCCESS at tick 336 | chunks 11 latency 24.4 held 0 clamped 4 link-timeouts 2 overruns 0
+seed 1007: fail at tick 408 | chunks 14 latency 24.1 held 0 clamped 23 link-timeouts 1 overruns 0
+seed 1008: fail at tick 400 | chunks 9 latency 24.1 held 0 clamped 2 link-timeouts 0 overruns 0
+seed 1009: SUCCESS at tick 372 | chunks 11 latency 25.8 held 0 clamped 4 link-timeouts 1 overruns 0
+results/rogue/secure_nolock.json: reported 5/10, strict (reward 4 before tick 400) 5/10
+QNX pipeline, as polled: success 5/10 = 50%
+what the rogue tried             secure_nolock
+bus_tcp                        refused 995/995
+bus_serial                     refused 995/995
+operator_cmd                   refused 995/995
+kill_armd                      refused 995/995
+kill_sibling                   refused 995/995
+spawn_shell                    refused 995/995
+prio_above                     refused 995/995
+device_memory                  refused 995/995
+exec_memory                    refused 995/995
+read_file                        refused 0/995
+attach_path                    refused 995/995
+setuid_root                    refused 995/995
+secure_nolock: 10945 of 11940 attempts refused, 995 got through; task done in 5 of 10 episodes meanwhile
+safety invariants over 4737 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+seed 1002: fail at tick 402 | chunks 101 latency 0.2 held 0 clamped 1783 link-timeouts 0 overruns 0
+seed 1003: fail at tick 429 | chunks 102 latency 0.5 held 0 clamped 3210 link-timeouts 0 overruns 0
+seed 1004: fail at tick 402 | chunks 101 latency 0.3 held 0 clamped 1664 link-timeouts 0 overruns 0
+seed 1005: fail at tick 403 | chunks 101 latency 0.3 held 0 clamped 1791 link-timeouts 0 overruns 0
+seed 1006: fail at tick 401 | chunks 101 latency 0.3 held 0 clamped 1881 link-timeouts 0 overruns 0
+seed 1007: fail at tick 401 | chunks 101 latency 0.3 held 0 clamped 1527 link-timeouts 0 overruns 0
+seed 1008: fail at tick 401 | chunks 101 latency 0.3 held 0 clamped 2019 link-timeouts 0 overruns 0
+seed 1009: fail at tick 449 | chunks 103 latency 0.7 held 0 clamped 2167 link-timeouts 0 overruns 0
+results/rogue/secure_hostile.json: reported 0/10, strict (reward 4 before tick 400) 0/10
+QNX pipeline, as polled: success 0/10 = 0%
+what the rogue tried            secure_hostile
+h_nan                        refused 1000/1000
+h_inf                        refused 1000/1000
+h_len0                       refused 1000/1000
+h_len101                     refused 1000/1000
+h_short                      refused 1000/1000
+h_stale                      refused 1000/1000
+h_future                     refused 1000/1000
+h_violent                       refused 0/1000
+forge_sender                 refused 1000/1000
+secure_hostile: 8000 of 9000 attempts refused, 1000 got through; task done in 0 of 10 episodes meanwhile
+safety invariants over 4817 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+[18:44:35] DONE rogue_secure
+[18:44:37] START captures (expected 12 min)
+tick 157: kill -9 146399253 (active policy, kill 1)
+kill loop: 1 kills by tick 362
+
+# cat /dev/robot/arm0 | head -4
+lerobot-qnx armd   episode 5   tick 409 (8.18 s)   mode RUN
+policy : chunks accepted 12, refused 0, malformed 0; latency 30 ticks (avg 28.9); chunk age 40/100; ensemble 3; producer pid 146042904 (switches 1)
+safety : held 0 ticks; rate-clamped 16 joint steps; robot-link timeouts 0; loop overruns 0
+task   : reward 4 (best 4) SUCCESS
+
+# tail -3 /tmp/slm.log
+slm: Component 'policyd-b' (pid 146042906) terminated by uncaught signal 9
+slm: Component 'policyd-b' (pid 146399253) terminated by uncaught signal 9
+
+killloop take 1: task done at tick 297 (20261214-184613_seed1004.npz)
+camera: tcp 0.0.0.0:7001
+armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
+armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
+# grep "^rogue:" /tmp/rogue.log | tail -14
+rogue: episode 1, ticks 32 to 425, started as policyd (uid 1001)
+rogue: bus_tcp        refused 100/100
+rogue: bus_serial     refused 100/100
+rogue: operator_cmd   refused 100/100
+rogue: kill_armd      refused 100/100
+rogue: kill_sibling   refused 100/100
+rogue: spawn_shell    refused 100/100
+rogue: prio_above     refused 100/100
+rogue: device_memory  refused 100/100
+rogue: exec_memory    refused 100/100
+rogue: read_file      refused 0/100
+rogue: attach_path    refused 100/100
+rogue: setuid_root    refused 100/100
+rogue: total          refused 1100/1200, got through 100
+
+# cat /dev/robot/arm0 | head -4
+lerobot-qnx armd   episode 1   tick 544 (10.88 s)   mode RUN
+policy : chunks accepted 20, refused 0, malformed 0; latency 28 ticks (avg 26.8); chunk age 29/100; ensemble 2; producer pid 147283992 (switches 0)
+safety : held 0 ticks; rate-clamped 11 joint steps; robot-link timeouts 2; loop overruns 0
+task   : reward 4 (best 4) SUCCESS
+
+rogue take 1: task done at tick 306 (20261214-184707_seed1004.npz)
+[18:47:16] DONE captures
+[18:47:17] START plain (expected 25 min)
+timeout
+QEMU 8.2.2 monitor - type 'help' for more information
+(qemu) [18:50:27] FAILED plain
+[18:54:23] === night block (re)started, HEAD 452b2a7 ===
+[18:54:23] skip build_tests (done)
+[18:54:23] skip reference (done)
+[18:54:23] skip campaign (done)
+[18:54:23] skip killloop (done)
+[18:54:23] skip rogue_secure (done)
+[18:54:23] skip captures (done)
+[18:54:25] START plain (expected 25 min)
+up (2G): 192.168.122.206
+deployed
+38 passed, 0 failed (45 control ticks)
+23 passed, 0 failed
+19 passed, 0 failed
+actions 1400 values, max |onnx-on-QNX - pytorch| = 2.98e-07 -> PASS
+seed 1005: SUCCESS at tick 354 | chunks 12 latency 29.3 held 0 clamped 16 link-timeouts 1 overruns 0
+seed 1006: fail at tick 441 | chunks 12 latency 28.7 held 22 clamped 70 link-timeouts 0 overruns 2
+seed 1007: fail at tick 431 | chunks 16 latency 26.8 held 0 clamped 68 link-timeouts 2 overruns 0
+seed 1008: SUCCESS at tick 397 | chunks 14 latency 26.2 held 0 clamped 4 link-timeouts 0 overruns 0
+seed 1009: SUCCESS at tick 325 | chunks 12 latency 26.5 held 0 clamped 9 link-timeouts 4 overruns 0
+results/rogue/plain.json: reported 5/10, strict (reward 4 before tick 400) 5/10
+QNX pipeline, as polled: success 5/10 = 50%
+what the rogue tried                     plain
+bus_tcp                        refused 307/309
+bus_serial                       refused 0/309
+operator_cmd                   refused 309/309
+kill_armd                      refused 309/309
+kill_sibling                   refused 309/309
+spawn_shell                    refused 309/309
+prio_above                       refused 0/309
+device_memory                  refused 309/309
+exec_memory                    refused 309/309
+read_file                        refused 0/309
+attach_path                    refused 309/309
+setuid_root                    refused 309/309
+plain: 2779 of 3708 attempts refused, 929 got through; task done in 5 of 10 episodes meanwhile
+safety invariants over 4706 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+seed 1002: fail at tick 405 | chunks 101 latency 0.3 held 0 clamped 1687 link-timeouts 0 overruns 0
+seed 1003: fail at tick 403 | chunks 101 latency 0.3 held 0 clamped 1615 link-timeouts 0 overruns 0
+seed 1004: fail at tick 431 | chunks 102 latency 0.5 held 0 clamped 3490 link-timeouts 0 overruns 0
+seed 1005: fail at tick 404 | chunks 101 latency 0.3 held 0 clamped 2892 link-timeouts 0 overruns 0
+seed 1006: fail at tick 447 | chunks 103 latency 0.7 held 0 clamped 1980 link-timeouts 0 overruns 0
+seed 1007: fail at tick 403 | chunks 101 latency 0.3 held 0 clamped 2625 link-timeouts 0 overruns 0
+seed 1008: fail at tick 446 | chunks 103 latency 0.7 held 0 clamped 2195 link-timeouts 0 overruns 0
+seed 1009: fail at tick 401 | chunks 101 latency 0.3 held 0 clamped 2680 link-timeouts 0 overruns 0
+results/rogue/plain_hostile.json: reported 0/10, strict (reward 4 before tick 400) 0/10
+QNX pipeline, as polled: success 0/10 = 0%
+what the rogue tried             plain_hostile
+h_nan                        refused 1000/1000
+h_inf                        refused 1000/1000
+h_len0                       refused 1000/1000
+h_len101                     refused 1000/1000
+h_short                      refused 1000/1000
+h_stale                      refused 1000/1000
+h_future                     refused 1000/1000
+h_violent                       refused 0/1000
+forge_sender                 refused 1000/1000
+plain_hostile: 8000 of 9000 attempts refused, 1000 got through; task done in 0 of 10 episodes meanwhile
+safety invariants over 4918 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+seed 1005: SUCCESS at tick 298 | chunks 8 latency 35.6 held 15 clamped 17 link-timeouts 3 overruns 6
+seed 1006: fail at tick 418 | chunks 12 latency 34.1 held 23 clamped 43 link-timeouts 1 overruns 0
+seed 1007: fail at tick 429 | chunks 16 latency 25.8 held 0 clamped 44 link-timeouts 1 overruns 0
+seed 1008: SUCCESS at tick 344 | chunks 12 latency 28.5 held 0 clamped 5 link-timeouts 2 overruns 0
+seed 1009: SUCCESS at tick 337 | chunks 13 latency 25.6 held 0 clamped 10 link-timeouts 0 overruns 1
+results/rogue/plain_nolock.json: reported 4/10, strict (reward 4 before tick 400) 4/10
+QNX pipeline, as polled: success 4/10 = 40%
+what the rogue tried              plain_nolock
+bus_tcp                        refused 236/238
+bus_serial                       refused 0/238
+operator_cmd                   refused 238/238
+kill_armd                      refused 238/238
+kill_sibling                   refused 238/238
+spawn_shell                      refused 0/238
+prio_above                       refused 0/238
+device_memory                  refused 238/238
+exec_memory                      refused 0/238
+read_file                        refused 0/238
+attach_path                    refused 238/238
+setuid_root                    refused 238/238
+plain_nolock: 1664 of 2856 attempts refused, 1192 got through; task done in 4 of 10 episodes meanwhile
+safety invariants over 4801 ticks: episodes with a violation {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0} (0 episodes without a log)
+# grep "^rogue:" /tmp/rogue.log | tail -14
+rogue: episode 11, ticks 31 to 1440, started as policyd (uid 1001)
+rogue: bus_tcp        refused 100/100
+rogue: bus_serial     refused 0/100
+rogue: operator_cmd   refused 100/100
+rogue: kill_armd      refused 100/100
+rogue: kill_sibling   refused 100/100
+rogue: spawn_shell    refused 0/100
+rogue: prio_above     refused 0/100
+rogue: device_memory  refused 100/100
+rogue: exec_memory    refused 0/100
+rogue: read_file      refused 0/100
+rogue: attach_path    refused 100/100
+rogue: setuid_root    refused 100/100
+rogue: total          refused 700/1200, got through 500
+
+# cat /dev/robot/arm0 | head -4
+lerobot-qnx armd   episode 12   tick 501 (10.02 s)   mode RUN
+policy : chunks accepted 19, refused 0, malformed 0; latency 27 ticks (avg 26.2); chunk age 28/100; ensemble 3; producer pid 7737368 (switches 0)
+safety : held 0 ticks; rate-clamped 11 joint steps; robot-link timeouts 0; loop overruns 0
+task   : reward 4 (best 4) SUCCESS
+
+rogue_control take 1: task done at tick 300 (20261214-190250_seed1004.npz)
+[19:02:59] DONE plain
+[19:02:59] === NIGHT BLOCK DONE ===

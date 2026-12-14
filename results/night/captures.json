@@ -56,5 +56,18 @@
   "kept_take": 1,
   "kept_take_task_done": true,
   "replay_log": "results/episodes/selected/rogue_20261214-184707_seed1004.npz"
+ },
+ "rogue_control": {
+  "seed": 1004,
+  "takes": [
+   {
+    "take": 1,
+    "episode_log": "20261214-190250_seed1004.npz",
+    "task_done_tick": 300
+   }
+  ],
+  "kept_take": 1,
+  "kept_take_task_done": true,
+  "replay_log": "results/episodes/selected/rogue_control_20261214-190250_seed1004.npz"
  }
 }

@@ -1,0 +1,18 @@
+{
+ "session": "rogue_control",
+ "captured": "2026-12-14 19:02:58",
+ "events": [
+  {
+   "t": 0.0,
+   "done": 0.61,
+   "cmd": "grep \"^rogue:\" /tmp/rogue.log | tail -14",
+   "out": "rogue: episode 11, ticks 31 to 1440, started as policyd (uid 1001)\nrogue: bus_tcp        refused 100/100\nrogue: bus_serial     refused 0/100\nrogue: operator_cmd   refused 100/100\nrogue: kill_armd      refused 100/100\nrogue: kill_sibling   refused 100/100\nrogue: spawn_shell    refused 0/100\nrogue: prio_above     refused 0/100\nrogue: device_memory  refused 100/100\nrogue: exec_memory    refused 0/100\nrogue: read_file      refused 0/100\nrogue: attach_path    refused 100/100\nrogue: setuid_root    refused 100/100\nrogue: total          refused 700/1200, got through 500"
+  },
+  {
+   "t": 0.61,
+   "done": 1.087,
+   "cmd": "cat /dev/robot/arm0 | head -4",
+   "out": "lerobot-qnx armd   episode 12   tick 501 (10.02 s)   mode RUN\npolicy : chunks accepted 19, refused 0, malformed 0; latency 27 ticks (avg 26.2); chunk age 28/100; ensemble 3; producer pid 7737368 (switches 0)\nsafety : held 0 ticks; rate-clamped 11 joint steps; robot-link timeouts 0; loop overruns 0\ntask   : reward 4 (best 4) SUCCESS"
+  }
+ ]
+}

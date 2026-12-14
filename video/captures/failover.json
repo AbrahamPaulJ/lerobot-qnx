@@ -1,48 +1,48 @@
 {
  "session": "failover",
- "captured": "2026-12-10 02:14:26",
+ "captured": "2026-12-14 18:45:54",
  "events": [
   {
    "t": 0.0,
-   "done": 0.218,
+   "done": 0.456,
    "cmd": "cat /dev/robot/arm0 | head -2",
-   "out": "lerobot-qnx armd   episode 3   tick 24 (0.48 s)   mode WAIT\npolicy : chunks accepted 0, refused 1; latency 26 ticks (avg 0.0); chunk age 0/0; ensemble 0; producer pid 0 (switches 0)"
+   "out": "lerobot-qnx armd   episode 3   tick 87 (1.74 s)   mode RUN\npolicy : chunks accepted 3, refused 0, malformed 0; latency 22 ticks (avg 25.3); chunk age 23/100; ensemble 2; producer pid 146042906 (switches 0)"
   },
   {
-   "t": 0.218,
-   "done": 2.727,
+   "t": 0.456,
+   "done": 1.952,
    "cmd": "/data/lerobot/bin/kill-active-at 150",
-   "out": "tick 154: kill -9 3629081 (the active policyd)"
+   "out": "tick 160: kill -9 146042906 (the active policyd)"
   },
   {
-   "t": 3.228,
-   "done": 3.561,
+   "t": 2.452,
+   "done": 2.584,
    "cmd": "cat /dev/robot/arm0 | head -3",
-   "out": "lerobot-qnx armd   episode 3   tick 195 (3.90 s)   mode RUN\npolicy : chunks accepted 5, refused 2; latency 25 ticks (avg 26.2); chunk age 66/100; ensemble 2; producer pid 3629081 (switches 0)\nsafety : held 0 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
+   "out": "lerobot-qnx armd   episode 3   tick 192 (3.84 s)   mode RUN\npolicy : chunks accepted 6, refused 0, malformed 0; latency 23 ticks (avg 24.8); chunk age 55/100; ensemble 2; producer pid 146042906 (switches 0)\nsafety : held 0 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
   },
   {
-   "t": 4.361,
-   "done": 4.754,
+   "t": 3.384,
+   "done": 4.052,
    "cmd": "cat /dev/robot/arm0 | head -3",
-   "out": "lerobot-qnx armd   episode 3   tick 250 (5.00 s)   mode RUN\npolicy : chunks accepted 7, refused 2; latency 26 ticks (avg 26.3); chunk age 28/100; ensemble 2; producer pid 3629079 (switches 1)\nsafety : held 0 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
+   "out": "lerobot-qnx armd   episode 3   tick 243 (4.86 s)   mode RUN\npolicy : chunks accepted 7, refused 0, malformed 0; latency 40 ticks (avg 27.0); chunk age 43/100; ensemble 1; producer pid 146042904 (switches 1)\nsafety : held 4 ticks; rate-clamped 5 joint steps; robot-link timeouts 0; loop overruns 0"
   },
   {
-   "t": 5.755,
-   "done": 6.574,
+   "t": 5.052,
+   "done": 6.152,
    "cmd": "pidin -f anpU | grep -E \"policyd\" | sort -u",
-   "out": " 3629079 data/lerobot/bin/policyd                                                          10r       1000 \n 3993621 data/lerobot/bin/policyd                                                          10r       1000 "
+   "out": "146042904 data/lerobot/bin/policyd                                                          10r       1000 \n146399253 data/lerobot/bin/policyd                                                          10r       1001 "
   },
   {
-   "t": 6.575,
-   "done": 6.845,
+   "t": 6.152,
+   "done": 6.69,
    "cmd": "tail -1 /tmp/slm.log",
-   "out": "slm: Component 'policyd-b' (pid 3629081) terminated by uncaught signal 9"
+   "out": "slm: Component 'policyd-b' (pid 146042906) terminated by uncaught signal 9"
   },
   {
-   "t": 8.845,
-   "done": 9.281,
+   "t": 8.69,
+   "done": 9.242,
    "cmd": "cat /dev/robot/arm0 | head -4",
-   "out": "lerobot-qnx armd   episode 3   tick 479 (9.58 s)   mode RUN\npolicy : chunks accepted 14, refused 2; latency 26 ticks (avg 28.1); chunk age 28/100; ensemble 3; producer pid 3629079 (switches 1)\nsafety : held 0 ticks; rate-clamped 6 joint steps; robot-link timeouts 1; loop overruns 0\ntask   : reward 4 (best 4) SUCCESS"
+   "out": "lerobot-qnx armd   episode 3   tick 525 (10.50 s)   mode RUN\npolicy : chunks accepted 15, refused 0, malformed 0; latency 25 ticks (avg 29.6); chunk age 26/100; ensemble 1; producer pid 146042904 (switches 1)\nsafety : held 4 ticks; rate-clamped 8 joint steps; robot-link timeouts 2; loop overruns 0\ntask   : reward 4 (best 4) SUCCESS"
   }
  ]
 }

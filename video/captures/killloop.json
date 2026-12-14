@@ -1,0 +1,24 @@
+{
+ "session": "killloop",
+ "captured": "2026-12-14 18:46:22",
+ "events": [
+  {
+   "t": 0.0,
+   "done": 6.271,
+   "cmd": "/data/lerobot/bin/kill-loop 400 50",
+   "out": "tick 157: kill -9 146399253 (active policy, kill 1)\nkill loop: 1 kills by tick 362"
+  },
+  {
+   "t": 6.271,
+   "done": 7.093,
+   "cmd": "cat /dev/robot/arm0 | head -4",
+   "out": "lerobot-qnx armd   episode 5   tick 409 (8.18 s)   mode RUN\npolicy : chunks accepted 12, refused 0, malformed 0; latency 30 ticks (avg 28.9); chunk age 40/100; ensemble 3; producer pid 146042904 (switches 1)\nsafety : held 0 ticks; rate-clamped 16 joint steps; robot-link timeouts 0; loop overruns 0\ntask   : reward 4 (best 4) SUCCESS"
+  },
+  {
+   "t": 7.093,
+   "done": 8.487,
+   "cmd": "tail -3 /tmp/slm.log",
+   "out": "slm: Component 'policyd-b' (pid 146042906) terminated by uncaught signal 9\nslm: Component 'policyd-b' (pid 146399253) terminated by uncaught signal 9"
+  }
+ ]
+}

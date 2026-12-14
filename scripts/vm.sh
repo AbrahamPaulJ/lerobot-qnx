@@ -1,7 +1,8 @@
 #!/bin/bash
 # QNX 8 x86_64 QEMU VM helper (WSL Ubuntu). Usage: vm.sh build|start|stop|ip|ssh [cmd]|put <file> [dest]
+# QNXVM selects the image directory (default ~/qnxvm; the secure-policy image lives in ~/qnxvm-sec, scripts/sec-image.sh).
 set -e
-VM=~/qnxvm; KEY=~/.ssh/id_ed25519_qnxvm
+VM=${QNXVM:-~/qnxvm}; KEY=~/.ssh/id_ed25519_qnxvm
 source ~/qnx800/qnxsdp-env.sh >/dev/null
 mkdir -p $VM ~/.ssh && chmod 700 ~/.ssh   # a fresh host has neither (found by a fresh-install test, Dec 10)
 [ -f $KEY ] || ssh-keygen -q -t ed25519 -N '' -C qnxvm -f $KEY

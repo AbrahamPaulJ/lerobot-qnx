@@ -57,16 +57,16 @@ a QEMU image with `mkqnximage` (4 vCPU, 4 GB), and the build, deploy and on-targ
 ```bash
 git clone --branch v1.0 https://github.com/AbrahamPaulJ/lerobot-qnx && cd lerobot-qnx
 scripts/setup.sh                              # from a fresh Ubuntu 24.04
-scripts/up-slm.sh                             # robot simulator on the host + SLM (armd, 2 x policyd) on QNX
+scripts/up-slm.sh                             # robot simulator on the host + SLM (armd, camd, 2 x policyd) on QNX
 python3 sim/run_episodes.py --episodes 1      # one episode; success is read from armd's own status page
 ```
 
 Then, on the target, `cat /dev/robot/arm0` shows armd's live status page. Its first lines look like this:
 
 ```
-lerobot-qnx armd   episode 9   tick 130 (2.60 s)   mode RUN
-policy : chunks accepted 4, refused 1; latency 26 ticks (avg 25.8); chunk age 26/100; ensemble 2; producer pid 3629079 (switches 0)
-safety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 1; loop overruns 0
+lerobot-qnx armd   episode 1   tick 115 (2.30 s)   mode RUN
+policy : chunks accepted 4, refused 0, malformed 0; latency 27 ticks (avg 27.0); chunk age 27/100; ensemble 2; producer pid 146042906 (switches 0)
+safety : held 0 ticks; rate-clamped 4 joint steps; robot-link timeouts 0; loop overruns 0
 ```
 
 The manual steps behind the script are in the repository's `docs/SETUP.md`. The rest of this codelab explains
@@ -162,8 +162,8 @@ echo reset 1004 > /dev/robot/arm0
 ## Hand chunks to the controller, aligned to their tick
 Duration: 8:00
 
-The policy (`policyd`, normal priority) loops: `MsgSend(ARM_GET_OBS)` → camera frame → inference →
-`MsgSend(ARM_PUT_CHUNK)`. A chunk arrives about 25 control ticks after its observation, so by the time a chunk arrives, the world has moved on
+The policy (`policyd`, normal priority) loops: `MsgSend(ARM_GET_OBS)` to armd → `MsgSend(CAM_GET_FRAME)` to the
+camera driver `camd` (`/dev/robot/cam0`) → inference → `MsgSend(ARM_PUT_CHUNK)`. It talks to nothing else. A chunk arrives about 25 control ticks after its observation, so by the time a chunk arrives, the world has moved on
 by about 25 ticks. Two rules make this work:
 
 1. **Align**: action *k* of a chunk computed from the observation at tick *t0* is meant for tick *t0 + k*. armd
@@ -172,8 +172,8 @@ by about 25 ticks. Two rules make this work:
    `exp(-0.01 i)` with the oldest prediction first).
 
 Without these, the same policy dropped from 76% success (simulator waiting for every inference) to 0–4%. With them,
-the QNX pipeline, with the joints driven over two emulated Dynamixel servo buses, reached 38/50 (76%), the same as
-the simulator waiting for every inference. If no chunk covers the current tick, armd **holds** the last target: a
+the QNX pipeline, with the joints driven over two emulated Dynamixel servo buses, reached 37/50 (74%), against
+38/50 for the simulator waiting for every inference. If no chunk covers the current tick, armd **holds** the last target: a
 missing policy is a pause, not a crash. Two more rules keep the arm smooth: no joint target may move faster than
 its servo can (0.063 rad per tick for the XM540s, 0.096 for the XM430s), and whenever a policy takes over after a
 pause, armd blends from the held pose to the policy's target over 25 ticks instead of jumping.
@@ -183,23 +183,25 @@ Duration: 8:00
 
 A pause is safe, but ACT rarely finishes the task after a long stop mid-motion. So run two policy processes. armd
 records who sent the newest chunk from the kernel, not from the message (`ctp->info.pid` in the message handler),
-and reports it with the chunk's age in every `ARM_GET_OBS` reply. A policy computes only if it produced the newest
-chunk, or if that chunk is older than 60 ticks:
+and reports it in every `ARM_GET_OBS` reply, with the number of ticks since a chunk last arrived. A policy computes
+only if it produced the newest chunk, or if no chunk has arrived for 40 ticks (`cfg.takeover`):
 
 ```c
 int active = obs.producer == 0 || obs.producer == getpid() ||
-             (obs.chunk_age != ARM_AGE_NONE && obs.chunk_age >= 60);
+             (obs.quiet != ARM_AGE_NONE && obs.quiet >= (uint32_t)cfg.takeover);
 ```
 
-SLM starts armd first (it waits for `/dev/robot/arm0` to appear), then both policies as the unprivileged user
-`qnxuser`, and restarts any that die:
+SLM starts armd first (it waits for `/dev/robot/arm0` to appear), then camd, then the two policies as two
+unprivileged users (`qnxuser` and `user1`, so that neither can signal the other), and restarts any that die:
 
 ```xml
 <SLM:component name="policyd-a">
     <SLM:command>/data/lerobot/bin/policyd</SLM:command>
     <SLM:args>-m /data/lerobot/act.onnx -t 4 -P 10</SLM:args>
     <SLM:user>qnxuser</SLM:user>
+    <SLM:type>policyd_t</SLM:type>
     <SLM:depend>armd</SLM:depend>
+    <SLM:depend>camd</SLM:depend>
     <SLM:repair backoff="0">restart</SLM:repair>
 </SLM:component>
 ```
@@ -208,27 +210,33 @@ SLM starts armd first (it waits for `/dev/robot/arm0` to appear), then both poli
 
 Try it: `python3 sim/fault_demo.py --seed 1004 --kill-at 120` kills the active policy at tick 120. The standby takes
 over before the current chunk runs out, the arm keeps working, and SLM brings the dead process back as the new
-standby. Over 20 such kills the standby took over every time, the arm paused 33 ticks in total, and the task
-still finished 14 times, as often as on the same seeds with no kill.
+standby. `python3 sim/kill_loop.py` goes further and kills whichever policy is active again and again: over 20
+episodes and 35 kills, no safety rule was broken in any control tick and the task still finished 14 times.
 
 ## Going further: contain the policy process
 Duration: 2:00
 
-The policy is the part of the system you trust least. Once its model is loaded, policyd gives up what it does not
-need with `procmgr_ability()`: it denies and locks spawn, fork, setuid, executable mappings, I/O privileges and
-physical memory, among others (the full list is in `src/lq_secure.h`). Every `MsgSend` to armd carries a
-`TimerTimeout()` of 250 ms, so a policy never hangs on the controller, and armd locks its memory with
-`mlockall()`. Deny a list rather than "everything": `PROCMGR_AID_EOL` with deny flags also blocked the camera
-socket's `connect()`. `tests/test_secure.c` (22 checks) proves each of these on the target, and prints the two gaps
-abilities do not cover: a non-root process may still raise its priority up to `procnto -P` (63 by default), and
-two policies running as the same user can still signal each other.
+The policy is the part of the system you trust least, so two layers confine it once its model is loaded.
+
+First, a QNX security policy (`config/secpol/lerobot.secpol`, compiled into the boot image by
+`scripts/sec-image.sh secure`). policyd starts in the type `policyd_t`, which may read its model, and then switches
+itself to `policyd_t__run` with `secpol_transition_type()`. That type has a channel to armd and to camd and nothing
+else: no file to write, no network, no way back. The kernel enforces it whatever the process does afterwards.
+Second, policyd denies and locks the process-manager abilities it does not need with `procmgr_ability()` (spawn,
+fork, setuid, executable mappings, I/O privileges, physical memory; the list is in `src/lq_secure.h`), which also
+works on an image without a security policy. Every `MsgSend` carries a `TimerTimeout()`, so a policy never hangs on
+the controller.
+
+`tests/test_rogue.c` measures the result: a process started exactly as policyd is, with the real model loaded,
+tries 12 ways out during real episodes. Under the enforced policy 11 were refused every time (993 tries each); the
+one that worked is opening a world-readable file for reading. The repository's README has the table.
 
 ## Conclusion
 Duration: 1:00
 
 You ran a LeRobot policy on QNX 8.0 without its Python stack, and built a controller that tolerates the latency,
-crashes and restarts of a learned policy using QNX primitives: timer pulses, priorities, a resource manager,
-message passing with sender identity, and SLM. The same structure applies to any chunked policy (ACT, diffusion,
+crashes and restarts of a learned policy using QNX primitives: timer pulses, priorities, resource managers,
+message passing with sender identity, SLM and a security policy. The same structure applies to any chunked policy (ACT, diffusion,
 VLA): the AI proposes chunks at its own pace; the real-time side owns the robot.
 
 Source, results and a replay of recorded runs: [lerobot-qnx](https://github.com/AbrahamPaulJ/lerobot-qnx/tree/v1.0).

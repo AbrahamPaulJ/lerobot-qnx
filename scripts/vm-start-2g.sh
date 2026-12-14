@@ -15,7 +15,7 @@ setsid nohup qemu-system-x86_64 -smp 4 --enable-kvm --cpu host -m ${VM_MEM:-2G} 
   >/tmp/qnxvm-run.log 2>&1 < /dev/null &
 KEY=~/.ssh/id_ed25519_qnxvm
 for i in $(seq 60); do
-  a=$(arp -n | awk '$NF=="virbr0"{print $1}' | head -1)
+  a=$(arp -n | awk '$NF=="virbr0" && $3=="52:54:00:4a:bc:a0"{print $1}' | head -1)
   [ -n "$a" ] && ssh -i $KEY -o UserKnownHostsFile=$VMD/local/ssh-ident -o ConnectTimeout=5 root@$a true 2>/dev/null && { echo "up (${VM_MEM:-2G}): $a"; exit 0; }
   sleep 2
 done

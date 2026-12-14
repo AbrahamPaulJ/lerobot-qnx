@@ -1,0 +1,55 @@
+# Results
+
+Every row names its raw file in `results/`. `make check` recomputes each number on this page from those files
+(`tools/claims.py`) and fails if the page says anything else. Rows marked *logs* are recounted from per-tick logs
+committed in `results/logs/` or `results/fault_campaign/episodes/`; the others from the per-episode result files.
+
+The task is the cube hand-over (ALOHA TransferCube) unless noted. Host rows have no armd. QNX rows were run twice:
+with the current armd (each joint limited to its Dynamixel servo's real speed, 0.063 or 0.096 rad per tick, and a
+25-tick blend whenever a policy takes over), and before that with armd's first motion limit (one 0.25 rad per tick
+envelope for every joint). The first limit let the arm snap up to 0.40 rad in one tick, which in the simulator
+could throw the cube (`docs/DESIGN.md`, "Motion smoothness").
+
+| Configuration | Success | First armd (0.25 envelope) | Source (`results/`) |
+|---|---|---|---|
+| Host, synchronous (the simulator waits for each inference): the reference | 38/50 (76%) | | `host_sync.json`; with the current limits 38/50, `host_sync_servo_50.json` |
+| Host, asynchronous, 25-tick latency, newest chunk only | 2/50 (4%) | | `host_L25_aligned.json` |
+| Host, asynchronous, 25-tick latency, naive chunk start | 0/50 (0%) | | `host_L25_naive.json` |
+| Host, asynchronous + ensembling, latency 25 / 30 / 35 ticks | 15/20 / 11/20 / 0/20 | | `host_L25_ensemble.json`, `host_L30_ensemble.json`, `host_L35_ensemble.json` |
+| **QNX 8 pipeline (armd + policyd, UDP robot link), 50 seeds** (*logs*) | **34/50 (68%)** | 37/50 | `qnx_ensemble_servo_50.json`, `logs/qnx_ensemble_servo_50/` (first: `qnx_ensemble_50.json`) |
+| **QNX 8, joints over two emulated Dynamixel servo buses (`armd -B`), same 50 seeds** (*logs*) | **38/50 (76%)** | 35/50 | `qnx_bus_servo_50.json`, `logs/qnx_bus_servo_50/` (first: `qnx_bus_50.json`) |
+| QNX 8, seeds 1000 to 1019 with no fault, from the 50-seed UDP run (*logs*) | 14/20 | 14/20 | seeds 1000 to 1019 of the UDP rows above |
+| QNX 8, one policyd, `kill -9` at tick 100 to 119, SLM restart only | 7/20 (arm safely held 139 ticks on average) | 1/20 (189 on average) | `fault-restart-only_servo/` (first: `fault-restart-only/`) |
+| Host, the same policy outage, no QNX, same motion limits as armd | 11/20 | 3/20 (no motion limit) | `host_L25_ensemble_outage_servo.json` (first: `host_L25_ensemble_outage.json`) |
+| **QNX 8, hot standby, `kill -9` of the active policyd at tick 100 to 121** | **14/20** (standby took over 20/20, SLM brought the killed process back 20/20, 33 held ticks in total) | 11/20 (4 held ticks in total) | `fault_servo/` (first: `fault/`) |
+| Second policy, peg insertion: host synchronous / host 25-tick latency + ensembling / QNX 8 with servo buses | 4/20 / 5/20 / 0/20 | QNX 2/20 | `host_insertion_sync.json`, `host_insertion_L25_ensemble.json`, `qnx_insertion_servo_20.json` (first: `qnx_insertion_20.json`) |
+| **QNX 8, fault campaign: 200 faults at random ticks (4 kinds x 50), every control tick checked** (*logs*) | **0 violations in 110,391 ticks**; task done: kill one 31/50, kill both 32/50, servo overload 27/50, silent bus 33/50 | (run once, current armd) | `fault_campaign/episodes.jsonl`, `fault_campaign/episodes/`, `fault_campaign/summary.json` |
+| The checker on tampered copies of real campaign logs | fails 7 of 7 | | `tools/test_doctored.py` |
+| On-target tests | 79 checks: armd 38, lockdown 22, servo protocol 19; ONNX on QNX against PyTorch, max difference 2.98e-07 | | `tests_on_target.txt` |
+
+## How success is scored
+
+Success means the task completed (reward 4) before tick 400, the episode length of the host reference. QNX runs are
+scored from the robot simulator's per-tick logs (`tools/rescore_strict.py`), not from the status page polled over
+ssh, which stops some ticks late. The four `kill -9` rows and their host control give 900 ticks to every episode,
+because a policy restart holds the arm for about 140 ticks; their "no fault" row is at 400 ticks. The campaign gives
+each episode about 700 ticks and uses random fault times, so its task counts do not compare with the 400-tick rows.
+The kill lands between ticks 100 and 121, not exactly at 100, because the trigger polls the target
+(`docs/DESIGN.md`). With 20 episodes per row, differences of a few episodes are within noise.
+
+## What the comparisons are
+
+Every comparison here is between configurations of our own software (with or without armd, ensembling, the hot
+standby, the servo limits) or against the policy's own offline reference on the host. None is a measurement of QNX.
+Timings are of our own software and are given in control ticks.
+
+The second policy (`lerobot/act_aloha_sim_insertion_human`, peg into socket) shows that the QNX side is not tied to
+one model: it runs on the same armd, policyd and SLM configuration by swapping the model file. Its success rate is
+the policy's own: LeRobot reports 20.6% for this checkpoint
+([model card](https://huggingface.co/lerobot/act_aloha_sim_insertion_human)).
+
+## Runs that do not count
+
+`results/invalid-2026-12-11/` holds two 50-episode runs from Dec 11 made while the PC was busy with other work.
+Their same-session reference fell far below the idle-PC result, so they measure the busy PC and nothing else. They
+are kept so the record is complete, and are quoted nowhere (`docs/DESIGN.md`, "QNX baseline attempt").

@@ -120,15 +120,15 @@ the default armd in the same session as a reference (`REF=1`).
 
 | Run (Dec 11, same session) | Strict | Reported | Mean latency | Held ticks | File |
 |---|---|---|---|---|---|
-| `armd -E`, newest chunk only | 8/50 | 9/50 | 36.6 ticks | 1967 | `qnx_bus_servo_newest_50.json` |
-| default armd, temporal ensembling | 6/50 | 10/50 | 38.6 ticks | 3050 | `qnx_bus_servo_50_ref.json` |
+| `armd -E`, newest chunk only | 8/50 | 9/50 | 36.6 ticks | 1967 | `invalid-2026-12-11/qnx_bus_servo_newest_50.json` |
+| default armd, temporal ensembling | 6/50 | 10/50 | 38.6 ticks | 3050 | `invalid-2026-12-11/qnx_bus_servo_50_ref.json` |
 | (Dec 10, default armd, idle PC) | 38/50 | 39/50 | 24.9 ticks | 61 | `qnx_bus_servo_50.json` |
 
-Both Dec 11 runs sat past the ~30-tick latency cliff (policyd also took 6.9 s to load its model, against 3 to 4 s on
-Dec 10): the PC was busy (RAM nearly full, a second QEMU VM from another project running on 2 cores), so inference
-was ~50% slower and ensembling's own result fell from 38/50 to 6/50. The pair therefore measures the slow PC, not
-the design: it is NOT a baseline and is not quoted in the README. Rerun on an idle PC (no other VM, policyd load
-~3 s, mean latency ~25 ticks) with `VM_MEM=1536M REF=1 scripts/baseline-newest-chunk.sh`; the result only counts if
+Both Dec 11 runs sat past the ~30-tick latency cliff: the PC was busy (RAM nearly full, a second QEMU VM from
+another project running on 2 cores), so the policy's chunks arrived about 12 ticks later on average (the table's
+latency column) and ensembling's own result fell from 38/50 to 6/50. The pair therefore measures the slow PC, not
+the design: it is NOT a baseline and is not quoted in the README. Rerun on an idle PC (no other VM, mean latency
+~25 ticks) with `VM_MEM=1536M REF=1 scripts/baseline-newest-chunk.sh`; the result only counts if
 the same-session reference comes back near 38/50.
 
 ## Insertion (Dec 9)

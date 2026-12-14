@@ -35,7 +35,7 @@ recent literature reports the same class of problem on real robots:
 
 Those papers change the policy or its sampling. armd takes the other side: it leaves the policy alone and makes the
 controller index each chunk from the tick its observation was taken at, so a late chunk is used from the right
-place, a too-late chunk is refused, and the arm holds when nothing fresh is left.
+place, a chunk from another episode or from the future is refused, and the arm holds when nothing fresh is left.
 
 ## Sources, and how each was checked (Dec 14, 2026)
 

@@ -5,8 +5,8 @@
 |---|---|---|---|
 | `armd` (`src/armd.c`) | QNX 8 | control thread SCHED_FIFO 50; dispatch thread inherits callers' priority | 50 Hz control loop on a QNX timer pulse; owns `/dev/robot/arm0` (resource manager); takes chunks from policyd by message passing; rate-limits targets; holds the arm when no valid action exists; robot link over UDP |
 | `policyd` (`src/policyd.c`) | QNX 8 | SCHED_RR 10 | loop: `ARM_GET_OBS` → camera frame → ONNX Runtime (exported LeRobot ACT) → `ARM_PUT_CHUNK` tagged with the observation tick |
-| `robot_server.py` (`sim/`) | WSL host | – | MuJoCo ALOHA TransferCube; physics advances exactly one 20 ms tick per armd command (lockstep with QNX's clock); camera served from a separate process on a state copy; per-tick logs |
-| `export_act.py` (`tools/`) | host | – | LeRobot ACT → one ONNX graph with normalisation inside (raw image + joints in, real joint targets out) |
+| `robot_server.py` (`sim/`) | WSL host | - | MuJoCo ALOHA TransferCube; physics advances exactly one 20 ms tick per armd command (lockstep with QNX's clock); camera served from a separate process on a state copy; per-tick logs |
+| `export_act.py` (`tools/`) | host | - | LeRobot ACT → one ONNX graph with normalisation inside (raw image + joints in, real joint targets out) |
 
 Protocol: `src/lerobot_qnx.h` (private messages above `_IO_MAX`, UDP packets of 4-byte fields).
 
@@ -43,7 +43,7 @@ chunks covering a tick averaged with weights exp(-0.01 i)), plus 4 vCPUs / 4 inf
 | Execution (host sim unless noted) | Success |
 |---|---|
 | async + ensembling, latency 25 / 30 / 35 / 40 / 45 | 15/20 (75%) / 11/20 (55%) / 0/20 / 0/20 / 0/20 |
-| **QNX pipeline (armd ensembling, policyd 4 threads, VM 4 vCPU), seeds 1000–1049** | **37/50 (74%)** |
+| **QNX pipeline (armd ensembling, policyd 4 threads, VM 4 vCPU), seeds 1000 to 1049** | **37/50 (74%)** |
 | host synchronous reference, same seeds | 38/50 (76%) |
 
 QNX run (results/qnx_ensemble_50.json): mean latency 22.7 ticks (max 37.2), 168 held ticks over 50 episodes,
@@ -337,7 +337,7 @@ limit). Its first runs then found three things:
 Until Dec 14 the containment of the policy was the process's own doing (`lq_lock_abilities`). A process that is
 compromised before it locks itself, or a build that forgets the call, is then not contained at all. The final image
 moves the rule out of the process: a QNX security policy compiled into the boot image and enforced by the kernel.
-Every number the README reports was measured on this image (`scripts/night-block.sh`, log `results/night/night.log`).
+Every number the README reports for the final image was measured on this image (`scripts/night-block.sh`, log `results/night/night.log`).
 
 ### How the policy was made: recorded, then cut down
 1. `scripts/sec-image.sh develop` builds the image with `mkqnximage --secpol=develop`; `secpolgenerate` then watches
@@ -347,7 +347,7 @@ Every number the README reports was measured on this image (`scripts/night-block
    faults with the operator's `run`, the single-policy configuration, the on-target tests. The rogue test is NOT
    part of the recording, so nothing it tries can end up allowed.
 3. The draft is kept unchanged as `config/secpol/generated.secpol`. `config/secpol/lerobot.secpol` is the policy in
-   force: the draft with four hand-written sections, each marked `HAND-WRITTEN` (diff the two files to see exactly
+   force: the draft with three hand-written sections, each marked `HAND-WRITTEN` (diff the two files to see exactly
    what a human decided). The system services of the stock image are the draft, untouched.
 4. `scripts/sec-image.sh secure` builds the image with `--secpol=secure --policy=lerobot.secpol`. On it the policy
    is immutable (`secpol -Q` prints the policy id and "immutable") and there is no `/dev/secpolgenerate`.
@@ -366,7 +366,7 @@ frame, both by MsgSend with a kernel timeout. If camd dies SLM restarts it and p
 ### The run type
 policyd starts as `policyd_t`: it may read files (its model and libraries) and map them. After the model is loaded
 and one warm-up inference has run, it calls `lq_enter_run_type()` (`secpol_transition_type`) and becomes
-`policyd_t__run`. That type's whole rule is two channels: armd and camd. No file system, no network stack, no serial
+`policyd_t__run`. That type's whole rule is two channels: armd and camd. No rule for the file system (yet see limit 1), no network stack, no serial
 driver, no spawn, no executable mappings, no priority ability, no path registration, and no rule to change type
 again, so there is no way back. It is identical to what the recording saw a healthy policyd use after start-up.
 The warm-up inference is there for that reason: ONNX Runtime must have finished everything that needs a file or an
@@ -409,7 +409,7 @@ The current rule:
   more often than that, and 40 leaves the standby one inference before the active chunk runs out. 32 was tried
   first and was too close to the producer's normal rhythm (standbys computed needlessly).
 
-With both changes the chunk latency on the final image is back where it was on the plain one (the README's average),
+With both changes the chunk latency on the final image is close to what it was on the plain one (the README's average: 26.5 ticks, against 24.9 on Dec 10),
 and the kill-loop test (`scripts/target/kill-loop`, `sim/kill_loop.py`) kills each new producer in turn to
 exercise the takeover repeatedly inside one episode.
 
@@ -433,17 +433,17 @@ without it (`-n`: the policy alone), and sending hostile chunks (`-H`); the same
   the self-lock alone, the shell and the executable mapping are refused; the serial port and the priority are not.
   So the policy and `-P 40` are what refuse the serial port and the priority.
 - On the image without a policy nothing in QNX forbids the TCP connection to the servo bus. The emulated bus serves
-  one client, so nearly all of the rogue's connections there did not complete; that is the emulator being busy, not
-  containment, and the result files say which is which.
-- Hostile chunks are armd's fence, not the policy's: the same result on both images (eight kinds refused every
-  time, the violent one accepted and rate-limited, 0 invariant violations in the per-tick logs).
+  one client, so nearly all of the rogue's connections there did not complete; that is our reading (the emulator being busy), not
+  containment. The `errno` text stored per vector in the result files does not settle it: see RESULTS.md.
+- Hostile chunks are armd's fence, not the policy's: the same result on both images (seven bad kinds refused every
+  time, the violent one accepted, named as the rogue's and rate-limited, 0 invariant violations in the per-tick logs).
 - A finding about the self-lock: on an image with a policy, a process whose type GRANTS an ability keeps it after
   `procmgr_ability(... DENY | LOCK)`: spawn and an executable mapping still worked from the operator's type after
   the lock. Under a policy the type decides. `tests/test_secure.c` therefore prints those three checks as a note
   on a policy image (20 counted checks there, 23 on the image without a policy).
 
 ### Stated limits
-1. **`read_file`: the run type can still open and read a world-readable file.** The type has no channel to the
+1. **`read_file`: the run type can still open a file its user may read (the test opens its model file, read-only).** The type has no channel to the
    file-system server in its rule, yet the open works. The cause is not established (the likely one: the
    connection the process already holds from start-up, when it read its model). Nothing secret is on the image and
    the type cannot write, but it is a way out that the policy was meant to close and does not.

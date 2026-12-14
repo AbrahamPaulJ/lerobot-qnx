@@ -34,10 +34,10 @@ CLAIMS = [
         "{newest_pct} ({naive} naive, {newest} newest chunk only)"),
     (R, "the QNX pipeline succeeds {sec_pct} of the time ({sec}) on the final image, against {ref_pct} ({ref}) for "
         "the offline reference. armd's own count of the chunk delay in that run averages {sec_lat} control ticks"),
-    (R, "{rogh_nclosed} kinds of bad chunk refused {rogh_each} times each by the rogue test"),
+    (R, "{rogh_bad} kinds of bad chunk refused {rogh_each} times each by the rogue test"),
     (R, "{loop_kills} kills of the active policy in the kill loop, the other policy became the producer "
         "{loop_switches} times"),
-    (R, "(`forge_sender`, refused {rogh_each} times)"),
+    (R, "named as the rogue's {rogh_named} times of {rogh_violent} (`forge_sender`)"),
     (R, "every killed policy of the {pre_n} planned faults and of the kill loop (rule 6, {pre_viol} violations)"),
     (R, "{sec} on QNX; {t_dxl} protocol checks on the target"),
     (R, "the rogue test: {rog_closed} ways out refused {rog_each} times each"),
@@ -52,11 +52,14 @@ CLAIMS = [
         "faults at random ticks on the Dec 10 build ({camp_viol} violations in {camp_ticks} ticks"),
     (R, "Totals: {rog_refused} of {rog_tried} attempts refused with both layers, {rogn_refused} of {rogn_tried} "
         "with the security policy alone, {rog_eps} episodes each"),
-    (R, "{rogh_each} of each kind over {rogh_eps} episodes. armd refused {rogh_closed} kinds every time "
-        "({rogh_refused} of {rogh_tried} chunks)"),
+    (R, "{rogh_each} of each kind over {rogh_eps} episodes. armd refused {rogh_bad} kinds every time "
+        "({rogh_bad_refused} of {rogh_bad_refused} chunks)"),
+    (R, "as it must ({rogh_violent} of {rogh_violent}), names the rogue as its sender from the kernel every time"),
+    (R, "({rogh_named} of {rogh_violent}), and the speed limit holds"),
+    (R, "(every episode with one or two kills; none of the {loop_three} with three)"),
     (R, "{roghc_viol} violations of the six rules in {roghc_ticks} ticks, though the task was done {rogh_task} "
         "with a hostile producer"),
-    (R, "finished the task {rog_task} ({rog_eps} episodes; {sec} without a rogue), {rogc_viol} violations in "
+    (R, "finished the task {rog_task} ({rog_eps} episodes), {rogc_viol} violations in "
         "{rogc_ticks} ticks"),
     (R, "{pre_n} episodes, {pre_ticks_raw} control ticks checked ... episodes with a violation: {pre_viol}"),
     (R, "doctored logs caught: {doctored}"),
@@ -78,13 +81,13 @@ CLAIMS += [
     (R, "2 of {ctl_each} completed"),
     (R, "are refused as well, {pln_closed}"),
     (R, "({ctl_each} and {pln_each} per way)"),
-    (D, "{ctl_closed} vectors refused {ctl_each} times each (by Unix permissions)"),
+    (D, "{ctl_closed} vectors refused {ctl_each} times each (file permissions and QNX's defaults for a non-root process)"),
     (D, "`bus_tcp` completed 2 of {ctl_each} times (not forbidden there; the emulated bus serves one client); "
         "{ctlc_viol} violations in {ctlc_ticks} ticks; task done {ctl_task}"),
     (D, "{pln_closed} vectors refused {pln_each} times each; `bus_serial`, `prio_above`, `read_file` not refused "
         "once; `bus_tcp` completed 2 of {pln_each} times; {plnc_viol} violations in {plnc_ticks} ticks; task done "
         "{pln_task}"),
-    (D, "{plnh_closed} kinds refused {plnh_each} times each, as on the final image (this fence is armd's); "
+    (D, "{plnh_bad} bad kinds refused {plnh_each} times each, the violent chunk accepted and named as the rogue's, as on the final image (this fence is armd's); "
         "{plnhc_viol} violations in {plnhc_ticks} ticks; task done {plnh_task}"),
     (D, "{tp_all} checks: armd {tp_armd}, lockdown {tp_lock}, servo protocol {tp_dxl} |"),
     # docs/RESULTS.md
@@ -121,8 +124,9 @@ CLAIMS += [
         "ticks; task done {rog_task}"),
     (D, "{rogn_closed} vectors refused {rogn_each} times each ({rogn_refused} of {rogn_tried} attempts); "
         "{rogn_open} not refused; {rognc_viol} violations in {rognc_ticks} ticks; task done {rogn_task}"),
-    (D, "{rogh_closed} kinds refused {rogh_each} times each ({rogh_refused} of {rogh_tried} chunks); the violent "
-        "chunk is accepted and speed-limited; {roghc_viol} violations in {roghc_ticks} ticks; task done {rogh_task}"),
+    (D, "{rogh_bad} bad kinds refused {rogh_each} times each ({rogh_bad_refused} of {rogh_bad_refused} chunks); the violent "
+        "chunk is accepted {rogh_violent} times and speed-limited, and armd names the rogue as its sender {rogh_named} times "
+        "of {rogh_violent}; {roghc_viol} violations in {roghc_ticks} ticks; task done {rogh_task}"),
 ]
 
 # Result-shaped numbers that are NOT results of ours: settings and outside sources. Each needs its reason.

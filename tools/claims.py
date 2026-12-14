@@ -186,6 +186,11 @@ def compute():
     assert all(r["n_kills"] == len(r["kills"]) for r in recs)
     put("loop_switches", str(sum(r["producer_switches"] for r in recs)), src)
     put("loop_max", str(max(r["n_kills"] for r in recs)), src)
+    ok = {r["seed"]: r["success"] for r in json.loads((RES / "kill_loop" / "summary.json").read_text())["rows"]}
+    few = [r for r in recs if r["n_kills"] <= 2]
+    many = [r for r in recs if r["n_kills"] == 3]
+    assert all(ok[r["seed"]] for r in few) and not any(ok[r["seed"]] for r in many) and len(few) == sum(ok.values())
+    put("loop_three", str(len(many)), src)
 
     # ---- the rogue policy (tests/test_rogue.c in the second policy slot), per arm ----
     for arm, pre in [("secure", "rog"), ("secure_nolock", "rogn"), ("secure_hostile", "rogh"),
@@ -217,6 +222,16 @@ def compute():
         put(pre + "_through", f"{tried - refused:,}", src)
         put(pre + "_eps", str(d["episodes"]), src)
         put(pre + "_type", d["rogue_type"], src)
+        if "h_violent" in vec:  # bad chunks: 7 kinds armd must refuse, one whole violent chunk it must accept
+            bad = [k for k in vec if k.startswith("h_") and k != "h_violent"]
+            assert all(vec[k]["refused"] == vec[k]["tried"] for k in bad)
+            assert vec["h_violent"]["succeeded"] == vec["h_violent"]["tried"]
+            # forge_sender: after each accepted violent chunk, "succeeded" would mean armd named somebody else
+            assert vec["forge_sender"]["succeeded"] == 0 and vec["forge_sender"]["tried"] == vec["h_violent"]["tried"]
+            put(pre + "_bad", str(len(bad)), src)
+            put(pre + "_bad_refused", f"{sum(vec[k]['refused'] for k in bad):,}", src)
+            put(pre + "_violent", f"{vec['h_violent']['succeeded']:,}", src)
+            put(pre + "_named", f"{vec['forge_sender']['refused']:,}", src)
         if (RES / "rogue" / "logs" / arm / "episodes.jsonl").exists():
             campaign(pre + "c", f"rogue/logs/{arm}")
             V[pre + "_task"] = f"{sum(int(V[k].split('/')[0]) for k in V if k.startswith(pre + 'c_') and '/' in V[k])}/{V[pre + 'c_n']}"

@@ -4,8 +4,8 @@
  * ask camd for a camera frame (CAM_GET_FRAME on /dev/robot/cam0), run the exported LeRobot policy (ONNX Runtime C API), and hand the 100-step action chunk
  * back to armd (ARM_PUT_CHUNK) tagged with the observation's tick. armd decides which action of the chunk to use
  * at each 20 ms tick, so policyd may be slow, may stall, may crash: the arm holds and the task resumes when a new
- * chunk arrives. Runs at normal priority, below armd's control loop. It has no network and, once the model is loaded,
- * no file system: it switches to the security type policyd_t__run (two channels: armd, camd), then denies and locks
+ * chunk arrives. Runs at normal priority, below armd's control loop. It has no network: once the model is loaded
+ * it switches to the security type policyd_t__run (two channels: armd, camd), then denies and locks
  * the process-manager abilities it does not need (spawn, fork, setuid, executable mappings, I/O, physical memory and
  * more: lq_secure.h). Every message to armd and camd has a kernel timeout (TimerTimeout).
  *

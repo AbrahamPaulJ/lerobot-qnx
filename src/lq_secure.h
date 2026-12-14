@@ -3,17 +3,17 @@
  * lq_enter_run_type(): on an image with a security policy (config/secpol/lerobot.secpol), policyd starts with the
  * type policyd_t, which may read its model and libraries from disk. Once the model is loaded it switches itself to
  * the derived type policyd_t__run (secpol_transition_type), which has a channel to armd and to camd and nothing
- * else: no file system, no network, no other server, no way back. The kernel enforces it whatever the process does
+ * else: no network, no spawn, no other server, no way back. The kernel enforces it whatever the process does
  * afterwards. On an image without a policy the call reports ENOTSUP and changes nothing.
  *
  * lq_lock_abilities(): after policyd has loaded its model it needs nothing privileged: it computes, sends messages
- * to armd and reads the camera socket. So it denies itself, and locks, the process-manager abilities a misbehaving
+ * to armd and to camd (the camera).    So it denies itself, and locks, the process-manager abilities a misbehaving
  * model runtime could misuse: creating processes (spawn, fork), changing identity (setuid/setgid), signalling other
  * processes (such as its own standby), physical memory, interrupts and I/O privileges, executable mappings (no code
  * can be loaded or generated after the lock), tracing or debugging other processes, the clock, reboot and power,
  * path-space registration. Both the root and the non-root domain, so it holds even if it regained root.
  * A list, not "everything" (PROCMGR_AID_EOL with flags): that also denied io-sock's connect(), and policyd connects
- * to its camera after loading the model (found by tests/test_secure.c on the target).
+ * to its camera after loading the model (found by tests/test_secure.c; the camera is camd now).
  *
  * Note what abilities do not cover: a non-root process may raise its own priority up to the non-root ceiling
  * (procnto -P, 63 by default) without any ability. PROCMGR_AID_PRIORITY only governs going above it.

@@ -18,10 +18,10 @@ reference lands between 32 and 44 of 50.
 | Kill loop: `kill -9` of the active policy again and again, 20 seeds (*logs*) | 35 kills (up to 3 in one episode), the producer changed 32 times, **0 violations in 10,530 ticks**, task done 14/20 | `kill_loop/` |
 | Rogue policy, security policy + self-lock, 10 episodes (*logs* for the rules) | 11 of 12 vectors refused 993 times each (10,923 of 11,916 attempts); `read_file` not refused; 0 violations in 4,828 ticks; task done 5/10 | `rogue/secure.json`, `rogue/logs/secure/` |
 | Rogue policy, security policy alone (no self-lock), 10 episodes (*logs*) | 11 of 12 vectors refused 995 times each (10,945 of 11,940 attempts); `read_file` not refused; 0 violations in 4,737 ticks; task done 5/10 | `rogue/secure_nolock.json`, `rogue/logs/secure_nolock/` |
-| Rogue policy sending bad chunks, 10 episodes (*logs*) | 8 of 9 kinds refused 1,000 times each (8,000 of 9,000 chunks); the violent chunk is accepted and speed-limited; 0 violations in 4,817 ticks; task done 0/10 | `rogue/secure_hostile.json`, `rogue/logs/secure_hostile/` |
-| Rogue policy, control: image with no security policy, no self-lock, 10 episodes (*logs*) | 6 of 12 vectors refused 238 times each (by Unix permissions); `bus_serial`, `spawn_shell`, `prio_above`, `exec_memory`, `read_file` not refused once; `bus_tcp` completed 2 of 238 times (not forbidden there; the emulated bus serves one client); 0 violations in 4,801 ticks; task done 4/10 | `rogue/plain_nolock.json`, `rogue/logs/plain_nolock/` |
+| Rogue policy sending bad chunks, 10 episodes (*logs*) | 7 bad kinds refused 1,000 times each (7,000 of 7,000 chunks); the violent chunk is accepted 1,000 times and speed-limited, and armd names the rogue as its sender 1,000 times of 1,000; 0 violations in 4,817 ticks; task done 0/10 | `rogue/secure_hostile.json`, `rogue/logs/secure_hostile/` |
+| Rogue policy, control: image with no security policy and no `procnto -P 40`, no self-lock, 10 episodes (*logs*) | 6 of 12 vectors refused 238 times each (file permissions and QNX's defaults for a non-root process); `bus_serial`, `spawn_shell`, `prio_above`, `exec_memory`, `read_file` not refused once; `bus_tcp` completed 2 of 238 times (not forbidden there; the emulated bus serves one client); 0 violations in 4,801 ticks; task done 4/10 | `rogue/plain_nolock.json`, `rogue/logs/plain_nolock/` |
 | Rogue policy, no security policy, self-lock only, 10 episodes (*logs*) | 8 of 12 vectors refused 309 times each; `bus_serial`, `prio_above`, `read_file` not refused once; `bus_tcp` completed 2 of 309 times; 0 violations in 4,706 ticks; task done 5/10 | `rogue/plain.json`, `rogue/logs/plain/` |
-| Rogue policy sending bad chunks, no security policy, 10 episodes (*logs*) | 8 of 9 kinds refused 1,000 times each, as on the final image (this fence is armd's); 0 violations in 4,918 ticks; task done 0/10 | `rogue/plain_hostile.json`, `rogue/logs/plain_hostile/` |
+| Rogue policy sending bad chunks, no security policy, 10 episodes (*logs*) | 7 bad kinds refused 1,000 times each, the violent chunk accepted and named as the rogue's, as on the final image (this fence is armd's); 0 violations in 4,918 ticks; task done 0/10 | `rogue/plain_hostile.json`, `rogue/logs/plain_hostile/` |
 | On-target tests on the image without a security policy | 80 checks: armd 38, lockdown 23, servo protocol 19 | `night/on-target-plain.txt` |
 | On-target tests on this image | 77 checks: armd 38, lockdown 20, servo protocol 19; ONNX on QNX against PyTorch, max difference 2.98e-07 | `tests_on_target.txt` |
 
@@ -79,13 +79,23 @@ task, with no code change. Its success rate is
 the policy's own: LeRobot reports 20.6% for this checkpoint
 ([model card](https://huggingface.co/lerobot/act_aloha_sim_insertion_human)).
 
+## Two cautions about the rogue result files
+
+- The `errno` text stored per vector in `rogue/*.json` is not reliable. The test reads `errno` in the same call
+  that runs the attempt, and the pattern in the files (each vector showing the error the vector before it would
+  give) suggests the compiler read it first. We have not rebuilt and re-run to confirm. The counts (tried, refused,
+  succeeded) do not depend on it, and they are all this page and the README use.
+- The control image differs from the final one in three things at once: no security policy, no `procnto -P 40`, and
+  (in the control arm) no self-lock. The arms do not separate the first two.
+
 ## What was removed from the raw files
 
 The host harness also recorded its own clock: a reading at every tick of the per-tick logs, the host time each
 episode took, and the model load time policyd prints. Those fields and figures were removed from the files in
 `results/` on Dec 14 (`tools/strip_timing.py`), because this record is counts and control ticks. Nothing else was
 changed: no rule of the checker and no number on this page reads them, and `make check` gives the same result
-before and after.
+before and after. Older commits in the git history still carry those fields; the history was kept as it is because
+the plan commit `0a4d687` is the proof that the fault plan came before the run.
 
 ## Runs that do not count
 

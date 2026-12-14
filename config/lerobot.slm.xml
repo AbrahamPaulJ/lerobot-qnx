@@ -3,7 +3,7 @@
      armd is started first and is ready once /dev/robot/arm0 exists; camd serves camera frames at /dev/robot/cam0;
      policyd depends on both.
      Two policyd instances run as hot standbys: whichever produced the newest chunk keeps computing, the other waits
-     with its model loaded and takes over when the newest chunk is older than 60 ticks. If one dies, SLM restarts it
+     with its model loaded and takes over when no chunk has arrived for 40 ticks. If one dies, SLM restarts it
      and it comes back as the standby. If both are gone, armd holds the arm.
      The two policyd run as two different unprivileged users (qnxuser, user1), so neither can signal the other.
      SLM:type is the security type of config/secpol/lerobot.secpol; on an image without a security policy

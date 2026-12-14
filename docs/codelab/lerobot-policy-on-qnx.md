@@ -171,7 +171,7 @@ by about 25 ticks. Two rules make this work:
 2. **Blend**: at each tick, average every chunk's prediction for that tick (ACT's temporal ensembling, weights
    `exp(-0.01 i)` with the oldest prediction first).
 
-Without these, the same policy dropped from 76% success (simulator waiting for every inference) to 0–4%. With them,
+Without these, the same policy dropped from 76% success (simulator waiting for every inference) to 0 to 4%. With them,
 the QNX pipeline, with the joints driven over two emulated Dynamixel servo buses, reached 37/50 (74%), against
 38/50 for the simulator waiting for every inference. If no chunk covers the current tick, armd **holds** the last target: a
 missing policy is a pause, not a crash. Two more rules keep the arm smooth: no joint target may move faster than
@@ -181,7 +181,7 @@ pause, armd blends from the held pose to the policy's target over 25 ticks inste
 ## Survive a dead policy with a hot standby under SLM
 Duration: 8:00
 
-A pause is safe, but ACT rarely finishes the task after a long stop mid-motion. So run two policy processes. armd
+A pause is safe, but ACT often does not finish the task after a long stop mid-motion. So run two policy processes. armd
 records who sent the newest chunk from the kernel, not from the message (`ctp->info.pid` in the message handler),
 and reports it in every `ARM_GET_OBS` reply, with the number of ticks since a chunk last arrived. A policy computes
 only if it produced the newest chunk, or if no chunk has arrived for 40 ticks (`cfg.takeover`):
@@ -208,7 +208,7 @@ unprivileged users (`qnxuser` and `user1`, so that neither can signal the other)
 
 ![The arm keeps working after the active policy process was killed with kill -9: the standby policy took over](failover.png)
 
-Try it: `python3 sim/fault_demo.py --seed 1004 --kill-at 120` kills the active policy at tick 120. The standby takes
+Try it: `python3 sim/fault_demo.py --seed 1004 --kill-at 120` kills the active policy shortly after tick 120. The standby takes
 over before the current chunk runs out, the arm keeps working, and SLM brings the dead process back as the new
 standby. `python3 sim/kill_loop.py` goes further and kills whichever policy is active again and again: over 20
 episodes and 35 kills, no safety rule was broken in any control tick and the task still finished 14 times.
@@ -220,8 +220,8 @@ The policy is the part of the system you trust least, so two layers confine it o
 
 First, a QNX security policy (`config/secpol/lerobot.secpol`, compiled into the boot image by
 `scripts/sec-image.sh secure`). policyd starts in the type `policyd_t`, which may read its model, and then switches
-itself to `policyd_t__run` with `secpol_transition_type()`. That type has a channel to armd and to camd and nothing
-else: no file to write, no network, no way back. The kernel enforces it whatever the process does afterwards.
+itself to `policyd_t__run` with `secpol_transition_type()`. That type's rule is a channel to armd and to camd and nothing
+else: no network, no spawn, no way back (the rogue test below found one gap: it can still open a readable file). The kernel enforces it whatever the process does afterwards.
 Second, policyd denies and locks the process-manager abilities it does not need with `procmgr_ability()` (spawn,
 fork, setuid, executable mappings, I/O privileges, physical memory; the list is in `src/lq_secure.h`), which also
 works on an image without a security policy. Every `MsgSend` carries a `TimerTimeout()`, so a policy never hangs on

@@ -37,8 +37,8 @@
    "kind": "card",
    "captions": true,
    "title": "How it is built",
-   "text": "A 50 Hz controller at FIFO priority 50 owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy gives it nothing else.",
-   "say": "A fifty hertz controller, at fife oh priority fifty, owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy gives it nothing else."
+   "text": "A 50 Hz controller at FIFO priority 50 owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy closes every other way out we tried, but one.",
+   "say": "A fifty hertz controller, at fife oh priority fifty, owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy closes every other way out we tried, but one."
   },
   {
    "id": "term_failover",
@@ -76,12 +76,12 @@
     "rog_closed": "11 of 12",
     "rog_refused": "10,923",
     "rog_tried": "11,916",
-    "rogh_closed": "8 of 9",
+    "rogh_bad": "7",
     "rog_each": "993"
    },
-   "sub": "{rog_refused} of {rog_tried} attempts refused by QNX's security policy. | The one that worked: reading a world-readable file. | Bad action chunks: {rogh_closed} kinds refused, the ninth speed-limited.",
-   "text": "11 of 12 ways out were refused every time, 993 tries each, by QNX's security policy, enforced in the kernel. The one that worked: reading a world-readable file. We count it as a miss.",
-   "say": "Eleven of twelve ways out were refused every time, nine hundred ninety three tries each, by QNX's security policy, enforced in the kernel. The one that worked: reading a world readable file. We count it as a miss."
+   "sub": "{rog_refused} of {rog_tried} attempts refused on the final image. | The one that worked: opening a readable file. | Bad action chunks: {rogh_bad} kinds refused, the violent one speed-limited.",
+   "text": "11 of 12 ways out were refused every time, 993 tries each, on the final image, where QNX's security policy is enforced in the kernel. With no policy, four of them work every time. The one still open: reading a file. We count it as a miss.",
+   "say": "Eleven of twelve ways out were refused every time, nine hundred ninety three tries each, on the final image, where QNX's security policy is enforced in the kernel. With no policy, four of them work every time. The one still open: reading a file. We count it as a miss."
   },
   {
    "id": "campaign",
@@ -97,7 +97,7 @@
    },
    "sub": "The plan was pushed before the run: {pre_match} episodes match it. | Every control tick checked against six safety rules. | The checker fails {doctored} tampered logs.",
    "text": "Then 200 faults, written down and pushed before the run: kills, servo overloads, a silent bus. Every control tick checked against six safety rules: 0 violations. The checker is tested too: it fails 7 of 7 tampered logs. And every number in the README is recomputed from raw logs on every push.",
-   "say": "Then two hundred faults, written down and pushed before the run. Kills, servo overloads, a silent bus. Every control tick checked against six safety rules. Zero violations. The checker is tested too: it fails seven of seven tampered logs. And every number in the read me is recomputed from raw logs, on every push."
+   "say": "Then two hundred faults, written down and pushed before the run. Kills, servo overloads, a silent bus. Every control tick checked against six safety rules. Zero violations. The checker is tested too: it fails seven of seven tampered logs. And every result number in the read me is recomputed from raw logs, on every push."
   },
   {
    "id": "outro",

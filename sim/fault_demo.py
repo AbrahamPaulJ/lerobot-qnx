@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-from run_episodes import ssh, status
+from run_episodes import RESET, ssh, status
 
 
 def policyd_pids():
@@ -34,7 +34,7 @@ def main():
     before = status()["episode"] or 0
     victim = "slay -s KILL policyd" if a.kill_all else \
         r"p=$(sed -n 's/.*producer pid \([0-9]*\).*/\1/p' /dev/robot/arm0); kill -s KILL $p"
-    trigger = (f"echo reset {a.seed} > /dev/robot/arm0; sleep 1; "
+    trigger = (RESET.format(seed=a.seed) + "; sleep 1; "
                r"while :; do t=$(sed -n 's/.* tick \([0-9]*\) .*/\1/p' /dev/robot/arm0); "
                f"[ \"${{t:-0}}\" -ge {a.kill_at} ] && break; sleep 0.05; done; "
                f"{victim}; echo killed pid ${{p:-all}} at tick $t")

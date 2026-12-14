@@ -16,6 +16,11 @@ from pathlib import Path
 
 VM = str(Path(__file__).resolve().parent.parent / "scripts" / "vm.sh")
 MAX_TICKS = 400
+# Between episodes the operator stops the arm, waits for the inference that is still running on the old episode to
+# finish, then resets. A reset in the middle of an inference made the new episode's first chunk share the CPUs with
+# that stale inference: it arrived at tick ~70 instead of ~30, and the arm then held for 10 to 20 ticks around
+# tick 100 (seen in the per-tick logs on Dec 14).
+RESET = "echo stop > /dev/robot/arm0; sleep 0.8; echo reset {seed} > /dev/robot/arm0"
 
 
 def ssh(cmd):
@@ -45,11 +50,18 @@ def main():
     ap.add_argument("--note", default="")
     a = ap.parse_args()
 
-    runs = []
+    runs, faults = [], []
     for i in range(a.episodes):
         seed = a.seed0 + i
-        before = status()["episode"] or 0
-        ssh(f"echo reset {seed} > /dev/robot/arm0")
+        st0 = status()
+        before = st0["episode"] or 0
+        if st0["mode"] == "FAULT":  # a latched fault would void every later episode: do the operator's part, and say so
+            m = re.search(r"fault  : (.*)", st0["raw"])
+            faults.append({"before_seed": seed, "fault": m.group(1) if m else "?"})
+            print(f"armd was in FAULT ({faults[-1]['fault']}): operator run", flush=True)
+            ssh("echo run > /dev/robot/arm0")
+            time.sleep(1)
+        ssh(RESET.format(seed=seed))
         t0 = time.time()
         while True:
             time.sleep(0.5)
@@ -72,7 +84,8 @@ def main():
     time.sleep(4)
     ssh("echo stop > /dev/robot/arm0")
     if a.out:
-        Path(a.out).write_text(json.dumps({"note": a.note, "success": ok, "episodes": len(runs), "runs": runs},
+        Path(a.out).write_text(json.dumps({"note": a.note, "success": ok, "episodes": len(runs), "faults_cleared": faults,
+                                          "runs": runs},
                                           indent=1))
         # the polled status stops ~10-140 ticks after tick 400: score from the per-tick logs, as the host does
         subprocess.run([sys.executable, str(Path(__file__).resolve().parent.parent / "tools" / "rescore_strict.py"),

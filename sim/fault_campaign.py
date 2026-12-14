@@ -21,7 +21,7 @@ import threading
 import time
 from pathlib import Path
 
-from run_episodes import ssh, status
+from run_episodes import RESET, ssh, status
 
 HERE = Path(__file__).resolve().parent
 EPISODES = HERE.parent / "results" / "episodes"
@@ -58,7 +58,7 @@ def run_one(i, a, rng):
     pids_before = wait_policies()
     ssh("echo run > /dev/robot/arm0")  # clear any STOP or FAULT left over (a fault ends with the operator's run)
     before = status()["episode"] or 0
-    wait_loop = (f"echo reset {seed} > /dev/robot/arm0; sleep 1; "
+    wait_loop = (RESET.format(seed=seed) + "; sleep 1; "
                  r"while :; do t=$(sed -n 's/.* tick \([0-9]*\) .*/\1/p' /dev/robot/arm0); "
                  f"[ \"${{t:-0}}\" -ge {at} ] && break; sleep 0.05; done; ")
     rec = {"i": i, "seed": seed, "fault": fault, "at_planned": at, "pids_before": pids_before}

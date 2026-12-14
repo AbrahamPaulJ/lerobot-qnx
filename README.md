@@ -4,7 +4,7 @@
 dead.** The AI is Hugging Face LeRobot's ACT policy. It steers 14 joints at 50 Hz, and it never touches a servo: a
 real-time controller owns the arm and takes the policy's output only as messages.
 
-![QNX 8.0](https://img.shields.io/badge/QNX-8.0-1f6feb) ![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue) ![200 faults: 0 safety violations](https://img.shields.io/badge/200_faults-0_safety_violations-2ea043) ![79 checks on the QNX target](https://img.shields.io/badge/on_the_QNX_target-79_checks-2ea043)
+[![check: numbers recomputed from raw logs](https://github.com/AbrahamPaulJ/lerobot-qnx/actions/workflows/check.yml/badge.svg)](https://github.com/AbrahamPaulJ/lerobot-qnx/actions/workflows/check.yml) ![QNX 8.0](https://img.shields.io/badge/QNX-8.0-1f6feb) ![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue) ![200 faults: 0 safety violations](https://img.shields.io/badge/200_faults-0_safety_violations-2ea043) ![79 checks on the QNX target](https://img.shields.io/badge/on_the_QNX_target-79_checks-2ea043)
 
 **Demo video (2:29): YOUTUBE_URL_PLACEHOLDER** · **[Replay site](https://lerobot-qnx.longtail-apps.workers.dev)** · [Results](docs/RESULTS.md) · [Design notes](docs/DESIGN.md) · [Codelab](docs/codelab/lerobot-policy-on-qnx.md) · [Reuse it](docs/REUSE.md)
 

@@ -1,5 +1,6 @@
 """Draw a captured QNX terminal session (term_capture.py) as video: each command appears at the moment it ran and its
-output at the moment it returned. Only presentation is added (font, colours, highlighting of a few words).
+output at the moment it returned. Only presentation is added (font, colours, highlighting of a few words), and one field is cut: the status page's
+"last inference NNN ms" (the QNX licence does not let us publish timings of QNX's ONNX Runtime package).
 
 usage: python video/term_render.py captures/failover.json work/clips/term_failover.mp4 [--speed 1.0]
 """
@@ -31,6 +32,8 @@ def main():
     ap.add_argument("--size", type=int, default=23)
     a = ap.parse_args()
     cap = json.load(open(a.capture))
+    for e in cap["events"]:
+        e["out"] = re.sub(r"last inference \d+ ms; ", "", e["out"])
     f, fb = font(a.size), ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", a.size)
     lh = int(a.size * 1.45)
     max_lines = (H - 70) // lh

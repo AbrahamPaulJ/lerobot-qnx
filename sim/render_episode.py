@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--until", type=int, default=0, help="stop this many ticks after the first success (0: whole log)")
     ap.add_argument("--max-ticks", type=int, default=0, help="never render more than this many ticks (0: no cap)")
     ap.add_argument("--fault", default="", help="fault_demo result JSON: caption the kill and the takeover")
+    ap.add_argument("--kills", default="", help="JSON list of {tick, pid}, one per kill -9 in this episode: caption "
+                                                "each kill and count kills and takeovers")
     a = ap.parse_args()
 
     d = np.load(a.episode, allow_pickle=True)
@@ -61,6 +63,13 @@ def main():
             sw = [int(ticks[i]) for i in range(1, len(prod))
                   if ticks[i] >= kill_tick and prod[i] != prod[i - 1] and prod[i] != 0 and prod[i - 1] != 0]
             takeover_tick = sw[0] if sw else None
+    kills, switch_ticks = [], []
+    if a.kills:  # a kill-loop episode: kills from the script's own record, takeovers from the per-tick producer pid
+        import json
+        kills = sorted(int(x["tick"]) for x in json.load(open(a.kills)))
+        prod, ticks = d["producer"], d["tick"]
+        switch_ticks = [int(ticks[i]) for i in range(1, len(prod))
+                        if prod[i] != prod[i - 1] and prod[i] != 0 and prod[i - 1] != 0]
     with imageio.get_writer(a.out, fps=50, codec="libx264", quality=8, macro_block_size=8) as w:
         last = len(full)
         if a.until and (d["reward"] >= 4).any():
@@ -91,6 +100,12 @@ def main():
                     msg = "standby policy took over: the arm keeps working" if took else f"kill -9 the active policy process (pid {kill_pid})"
                 dr.rectangle([0, 50, a.width, 78], fill=(20, 120, 60) if took else (180, 30, 30))
                 dr.text((12, 55), msg, font=f_small, fill=(255, 255, 255))
+            if kills:
+                nk, nt = sum(t <= tick for t in kills), sum(t <= tick for t in switch_ticks)
+                recent = nk and tick - max(t for t in kills if t <= tick) < 40
+                dr.rectangle([0, 50, a.width, 78], fill=(180, 30, 30) if recent else (20, 120, 60) if nk else (40, 40, 40))
+                dr.text((12, 55), f"kill -9 of the active policy: {nk}   standby takeovers: {nt}", font=f_small,
+                        fill=(255, 255, 255))
             w.append_data(np.asarray(img))
     print(f"{a.out}: {last} frames, camera {cam} (cameras: {names}), seed {int(d['seed'])}, "
           f"success {bool(d['success'])}")

@@ -11,12 +11,16 @@ Faults (cycled, so each gets a quarter of the episodes):
   bus_silence  one arm's bus stops answering for 0.5 s; armd must FAULT and hold until "run"
 
 usage: python3 fault_campaign.py [--n 200] [--out ../results/fault_campaign] [--max-ticks 700] [--seed 20261210]
+       python3 fault_campaign.py --plan ../faults/plan.json --out ../results/fault_campaign_prereg
+         (the pre-registered campaign: faults, seeds and ticks from the plan, which must be committed and pushed)
 """
 import argparse
+import hashlib
 import json
 import random
 import re
 import socket
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -51,10 +55,13 @@ def wait_policies(n=2, timeout=60):
     return policyd_pids()
 
 
-def run_one(i, a, rng):
-    seed = 1000 + i % 50
-    fault = FAULTS[i % len(FAULTS)]
-    at = rng.randint(60, 350)
+def run_one(i, a, rng, plan=None):
+    if plan:  # pre-registered: everything the fault needs comes from faults/plan.json
+        seed, fault, at = plan["seed"], plan["fault"], plan["at_tick"]
+    else:
+        seed = 1000 + i % 50
+        fault = FAULTS[i % len(FAULTS)]
+        at = rng.randint(60, 350)
     pids_before = wait_policies()
     ssh("echo run > /dev/robot/arm0")  # clear any STOP or FAULT left over (a fault ends with the operator's run)
     before = status()["episode"] or 0
@@ -76,13 +83,13 @@ def run_one(i, a, rng):
     m = re.search(r"fault at tick (\d+)", out.get("o", ""))
     rec["fault_tick_qnx"] = int(m.group(1)) if m else None
     if fault == "overload":
-        arm, sid = rng.choice(["left", "right"]), rng.choice(MASTER_IDS)
+        arm, sid = (plan["arm"], plan["servo_id"]) if plan else (rng.choice(["left", "right"]), rng.choice(MASTER_IDS))
         rec["inject"] = [f"{arm} overload {sid}", inject(f"{arm} overload {sid}")]
         time.sleep(1.5)
         ssh("echo run > /dev/robot/arm0")
         rec["operator_run_wall"] = time.time()
     elif fault == "bus_silence":
-        arm = rng.choice(["left", "right"])
+        arm = plan["arm"] if plan else rng.choice(["left", "right"])
         rec["inject"] = [f"{arm} drop 1.0", inject(f"{arm} drop 1.0")]
         time.sleep(0.5)
         inject(f"{arm} clear")
@@ -116,9 +123,28 @@ def main():
     ap.add_argument("--out", default=str(HERE.parent / "results" / "fault_campaign"))
     ap.add_argument("--max-ticks", type=int, default=700)
     ap.add_argument("--seed", type=int, default=20261210)
+    ap.add_argument("--plan", default="", help="faults/plan.json: run exactly the pre-registered faults")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    plan = None
+    if a.plan:
+        raw = Path(a.plan).read_bytes().replace(b"\r\n", b"\n")
+        plan = json.loads(raw)
+        a.n, a.max_ticks = plan["episodes"], plan["max_ticks"]
+        git = lambda *c: subprocess.run(["git", "-C", str(HERE.parent), *c], capture_output=True, text=True).stdout.strip()  # noqa: E731
+        rel = Path(a.plan).resolve().relative_to(HERE.parent).as_posix()
+        reg = {"plan": rel, "plan_sha256": hashlib.sha256(raw).hexdigest(),
+               "plan_commit": git("log", "-1", "--format=%H %cI", "--", rel),
+               "plan_differs_from_commit": bool(git("status", "--porcelain", "--", rel)),
+               "plan_commit_on_origin": bool(git("branch", "-r", "--contains", git("log", "-1", "--format=%H", "--", rel))),
+               "head_at_run": git("rev-parse", "HEAD"), "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+        if reg["plan_differs_from_commit"] or not reg["plan_commit_on_origin"]:
+            raise SystemExit(f"the plan is not the committed and pushed one: {reg}")
+        pr = out / "preregistration.json"
+        runs = json.loads(pr.read_text()) if pr.exists() else []
+        pr.write_text(json.dumps(runs + [reg], indent=1), newline="\n")
+        print(f"pre-registered plan {reg['plan_sha256'][:12]}, commit {reg['plan_commit']}")
     jl = out / "episodes.jsonl"
     done = {json.loads(l)["i"] for l in jl.read_text().splitlines() if l.strip()} if jl.exists() else set()
     for i in range(a.n):
@@ -126,7 +152,7 @@ def main():
             continue
         rng = random.Random(a.seed * 1000 + i)
         t = time.time()
-        rec = run_one(i, a, rng)
+        rec = run_one(i, a, rng, plan["faults"][i] if plan else None)
         rec["wall_s"] = round(time.time() - t, 1)
         with jl.open("a") as f:
             f.write(json.dumps(rec) + "\n")

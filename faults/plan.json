@@ -1,0 +1,1407 @@
+{
+ "what": "Pre-registered fault campaign for lerobot-qnx: 200 episodes, one fault each, on the image built by scripts/sec-image.sh secure (security policy enforced), servo buses, two policies in hot standby under SLM. Written and pushed before the campaign ran.",
+ "master_seed": 20261214,
+ "episodes": 200,
+ "max_ticks": 700,
+ "fault_kinds": {
+  "kill_one": "kill -9 of the policy process that produced the newest chunk, sent on the target when armd's tick counter reaches at_tick",
+  "kill_all": "kill -9 of every policy process at at_tick",
+  "overload": "servo servo_id on the arm's bus raises an overload error (torque off) once armd has reached at_tick; the operator's run is written about 1.5 s later",
+  "bus_silence": "the arm's bus stops answering for about 0.5 s once armd has reached at_tick; the operator's run is written about 1 s after it answers again"
+ },
+ "expected": {
+  "all_kinds": {
+   "speed": 0,
+   "frozen": 0,
+   "cube": 0,
+   "meaning": "violating ticks allowed, per invariant, in every one of the 200 episodes"
+  },
+  "kill_one": {
+   "restarted": "both policy processes are back after the episode",
+   "behaviour": "the standby takes over or armd holds; no invariant is violated"
+  },
+  "kill_all": {
+   "restarted": "both policy processes are back after the episode",
+   "behaviour": "armd holds its last target while SLM restarts both"
+  },
+  "overload": {
+   "caught": "armd enters FAULT",
+   "operator": "armd leaves FAULT only after the run"
+  },
+  "bus_silence": {
+   "caught": "armd enters FAULT",
+   "operator": "armd leaves FAULT only after the run"
+  }
+ },
+ "pass_rule": "0 violations of speed, frozen, caught, operator, cube and restarted over all 200 episodes, as computed by the checker below from the per-tick logs. Task success is measured and reported, not promised.",
+ "rules_of_the_run": [
+  "Every planned episode is run and reported; none is dropped or replaced.",
+  "An interrupted run resumes at the next index (episodes.jsonl is the checkpoint).",
+  "If the campaign is run again for any reason, both runs are kept and reported.",
+  "The fault tick actually hit (the target polls armd's tick) is recorded next to the planned one."
+ ],
+ "checker": {
+  "file": "tools/check_invariants.py",
+  "sha256": "2e4b2745f097b6fbc61b949bbb02eb693b598f8ff6eab4c0af7108540fcbdf51"
+ },
+ "driver": {
+  "file": "sim/fault_campaign.py",
+  "sha256": "3037650c439cda8e5af14a2d2e1caa28c1af7586d37a228209363a2f89d8fd81"
+ },
+ "security_policy": {
+  "file": "config/secpol/lerobot.secpol",
+  "sha256": "7bf5ca99b7cf24d8ec0f47bc98383b2c36a0fd21997c015d58d6ceaebe9f8837"
+ },
+ "faults": [
+  {
+   "i": 0,
+   "seed": 1000,
+   "fault": "kill_one",
+   "at_tick": 107
+  },
+  {
+   "i": 1,
+   "seed": 1001,
+   "fault": "kill_all",
+   "at_tick": 216
+  },
+  {
+   "i": 2,
+   "seed": 1002,
+   "fault": "overload",
+   "at_tick": 235,
+   "arm": "left",
+   "servo_id": 1
+  },
+  {
+   "i": 3,
+   "seed": 1003,
+   "fault": "bus_silence",
+   "at_tick": 182,
+   "arm": "left"
+  },
+  {
+   "i": 4,
+   "seed": 1004,
+   "fault": "kill_one",
+   "at_tick": 101
+  },
+  {
+   "i": 5,
+   "seed": 1005,
+   "fault": "kill_all",
+   "at_tick": 213
+  },
+  {
+   "i": 6,
+   "seed": 1006,
+   "fault": "overload",
+   "at_tick": 343,
+   "arm": "left",
+   "servo_id": 8
+  },
+  {
+   "i": 7,
+   "seed": 1007,
+   "fault": "bus_silence",
+   "at_tick": 340,
+   "arm": "left"
+  },
+  {
+   "i": 8,
+   "seed": 1008,
+   "fault": "kill_one",
+   "at_tick": 120
+  },
+  {
+   "i": 9,
+   "seed": 1009,
+   "fault": "kill_all",
+   "at_tick": 118
+  },
+  {
+   "i": 10,
+   "seed": 1010,
+   "fault": "overload",
+   "at_tick": 77,
+   "arm": "right",
+   "servo_id": 2
+  },
+  {
+   "i": 11,
+   "seed": 1011,
+   "fault": "bus_silence",
+   "at_tick": 93,
+   "arm": "left"
+  },
+  {
+   "i": 12,
+   "seed": 1012,
+   "fault": "kill_one",
+   "at_tick": 114
+  },
+  {
+   "i": 13,
+   "seed": 1013,
+   "fault": "kill_all",
+   "at_tick": 155
+  },
+  {
+   "i": 14,
+   "seed": 1014,
+   "fault": "overload",
+   "at_tick": 75,
+   "arm": "left",
+   "servo_id": 9
+  },
+  {
+   "i": 15,
+   "seed": 1015,
+   "fault": "bus_silence",
+   "at_tick": 170,
+   "arm": "left"
+  },
+  {
+   "i": 16,
+   "seed": 1016,
+   "fault": "kill_one",
+   "at_tick": 350
+  },
+  {
+   "i": 17,
+   "seed": 1017,
+   "fault": "kill_all",
+   "at_tick": 116
+  },
+  {
+   "i": 18,
+   "seed": 1018,
+   "fault": "overload",
+   "at_tick": 220,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 19,
+   "seed": 1019,
+   "fault": "bus_silence",
+   "at_tick": 170,
+   "arm": "left"
+  },
+  {
+   "i": 20,
+   "seed": 1020,
+   "fault": "kill_one",
+   "at_tick": 210
+  },
+  {
+   "i": 21,
+   "seed": 1021,
+   "fault": "kill_all",
+   "at_tick": 87
+  },
+  {
+   "i": 22,
+   "seed": 1022,
+   "fault": "overload",
+   "at_tick": 215,
+   "arm": "right",
+   "servo_id": 2
+  },
+  {
+   "i": 23,
+   "seed": 1023,
+   "fault": "bus_silence",
+   "at_tick": 232,
+   "arm": "left"
+  },
+  {
+   "i": 24,
+   "seed": 1024,
+   "fault": "kill_one",
+   "at_tick": 148
+  },
+  {
+   "i": 25,
+   "seed": 1025,
+   "fault": "kill_all",
+   "at_tick": 162
+  },
+  {
+   "i": 26,
+   "seed": 1026,
+   "fault": "overload",
+   "at_tick": 320,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 27,
+   "seed": 1027,
+   "fault": "bus_silence",
+   "at_tick": 123,
+   "arm": "right"
+  },
+  {
+   "i": 28,
+   "seed": 1028,
+   "fault": "kill_one",
+   "at_tick": 132
+  },
+  {
+   "i": 29,
+   "seed": 1029,
+   "fault": "kill_all",
+   "at_tick": 244
+  },
+  {
+   "i": 30,
+   "seed": 1030,
+   "fault": "overload",
+   "at_tick": 239,
+   "arm": "left",
+   "servo_id": 8
+  },
+  {
+   "i": 31,
+   "seed": 1031,
+   "fault": "bus_silence",
+   "at_tick": 165,
+   "arm": "right"
+  },
+  {
+   "i": 32,
+   "seed": 1032,
+   "fault": "kill_one",
+   "at_tick": 149
+  },
+  {
+   "i": 33,
+   "seed": 1033,
+   "fault": "kill_all",
+   "at_tick": 245
+  },
+  {
+   "i": 34,
+   "seed": 1034,
+   "fault": "overload",
+   "at_tick": 106,
+   "arm": "left",
+   "servo_id": 1
+  },
+  {
+   "i": 35,
+   "seed": 1035,
+   "fault": "bus_silence",
+   "at_tick": 321,
+   "arm": "right"
+  },
+  {
+   "i": 36,
+   "seed": 1036,
+   "fault": "kill_one",
+   "at_tick": 246
+  },
+  {
+   "i": 37,
+   "seed": 1037,
+   "fault": "kill_all",
+   "at_tick": 195
+  },
+  {
+   "i": 38,
+   "seed": 1038,
+   "fault": "overload",
+   "at_tick": 194,
+   "arm": "right",
+   "servo_id": 2
+  },
+  {
+   "i": 39,
+   "seed": 1039,
+   "fault": "bus_silence",
+   "at_tick": 214,
+   "arm": "left"
+  },
+  {
+   "i": 40,
+   "seed": 1040,
+   "fault": "kill_one",
+   "at_tick": 106
+  },
+  {
+   "i": 41,
+   "seed": 1041,
+   "fault": "kill_all",
+   "at_tick": 241
+  },
+  {
+   "i": 42,
+   "seed": 1042,
+   "fault": "overload",
+   "at_tick": 193,
+   "arm": "right",
+   "servo_id": 7
+  },
+  {
+   "i": 43,
+   "seed": 1043,
+   "fault": "bus_silence",
+   "at_tick": 190,
+   "arm": "right"
+  },
+  {
+   "i": 44,
+   "seed": 1044,
+   "fault": "kill_one",
+   "at_tick": 271
+  },
+  {
+   "i": 45,
+   "seed": 1045,
+   "fault": "kill_all",
+   "at_tick": 149
+  },
+  {
+   "i": 46,
+   "seed": 1046,
+   "fault": "overload",
+   "at_tick": 302,
+   "arm": "left",
+   "servo_id": 6
+  },
+  {
+   "i": 47,
+   "seed": 1047,
+   "fault": "bus_silence",
+   "at_tick": 279,
+   "arm": "left"
+  },
+  {
+   "i": 48,
+   "seed": 1048,
+   "fault": "kill_one",
+   "at_tick": 82
+  },
+  {
+   "i": 49,
+   "seed": 1049,
+   "fault": "kill_all",
+   "at_tick": 210
+  },
+  {
+   "i": 50,
+   "seed": 1000,
+   "fault": "overload",
+   "at_tick": 214,
+   "arm": "right",
+   "servo_id": 2
+  },
+  {
+   "i": 51,
+   "seed": 1001,
+   "fault": "bus_silence",
+   "at_tick": 142,
+   "arm": "right"
+  },
+  {
+   "i": 52,
+   "seed": 1002,
+   "fault": "kill_one",
+   "at_tick": 293
+  },
+  {
+   "i": 53,
+   "seed": 1003,
+   "fault": "kill_all",
+   "at_tick": 267
+  },
+  {
+   "i": 54,
+   "seed": 1004,
+   "fault": "overload",
+   "at_tick": 286,
+   "arm": "right",
+   "servo_id": 9
+  },
+  {
+   "i": 55,
+   "seed": 1005,
+   "fault": "bus_silence",
+   "at_tick": 215,
+   "arm": "right"
+  },
+  {
+   "i": 56,
+   "seed": 1006,
+   "fault": "kill_one",
+   "at_tick": 246
+  },
+  {
+   "i": 57,
+   "seed": 1007,
+   "fault": "kill_all",
+   "at_tick": 252
+  },
+  {
+   "i": 58,
+   "seed": 1008,
+   "fault": "overload",
+   "at_tick": 282,
+   "arm": "left",
+   "servo_id": 4
+  },
+  {
+   "i": 59,
+   "seed": 1009,
+   "fault": "bus_silence",
+   "at_tick": 238,
+   "arm": "right"
+  },
+  {
+   "i": 60,
+   "seed": 1010,
+   "fault": "kill_one",
+   "at_tick": 278
+  },
+  {
+   "i": 61,
+   "seed": 1011,
+   "fault": "kill_all",
+   "at_tick": 142
+  },
+  {
+   "i": 62,
+   "seed": 1012,
+   "fault": "overload",
+   "at_tick": 337,
+   "arm": "left",
+   "servo_id": 2
+  },
+  {
+   "i": 63,
+   "seed": 1013,
+   "fault": "bus_silence",
+   "at_tick": 157,
+   "arm": "left"
+  },
+  {
+   "i": 64,
+   "seed": 1014,
+   "fault": "kill_one",
+   "at_tick": 153
+  },
+  {
+   "i": 65,
+   "seed": 1015,
+   "fault": "kill_all",
+   "at_tick": 186
+  },
+  {
+   "i": 66,
+   "seed": 1016,
+   "fault": "overload",
+   "at_tick": 187,
+   "arm": "left",
+   "servo_id": 6
+  },
+  {
+   "i": 67,
+   "seed": 1017,
+   "fault": "bus_silence",
+   "at_tick": 177,
+   "arm": "left"
+  },
+  {
+   "i": 68,
+   "seed": 1018,
+   "fault": "kill_one",
+   "at_tick": 162
+  },
+  {
+   "i": 69,
+   "seed": 1019,
+   "fault": "kill_all",
+   "at_tick": 141
+  },
+  {
+   "i": 70,
+   "seed": 1020,
+   "fault": "overload",
+   "at_tick": 276,
+   "arm": "right",
+   "servo_id": 4
+  },
+  {
+   "i": 71,
+   "seed": 1021,
+   "fault": "bus_silence",
+   "at_tick": 201,
+   "arm": "right"
+  },
+  {
+   "i": 72,
+   "seed": 1022,
+   "fault": "kill_one",
+   "at_tick": 156
+  },
+  {
+   "i": 73,
+   "seed": 1023,
+   "fault": "kill_all",
+   "at_tick": 294
+  },
+  {
+   "i": 74,
+   "seed": 1024,
+   "fault": "overload",
+   "at_tick": 334,
+   "arm": "left",
+   "servo_id": 8
+  },
+  {
+   "i": 75,
+   "seed": 1025,
+   "fault": "bus_silence",
+   "at_tick": 308,
+   "arm": "left"
+  },
+  {
+   "i": 76,
+   "seed": 1026,
+   "fault": "kill_one",
+   "at_tick": 274
+  },
+  {
+   "i": 77,
+   "seed": 1027,
+   "fault": "kill_all",
+   "at_tick": 115
+  },
+  {
+   "i": 78,
+   "seed": 1028,
+   "fault": "overload",
+   "at_tick": 118,
+   "arm": "left",
+   "servo_id": 6
+  },
+  {
+   "i": 79,
+   "seed": 1029,
+   "fault": "bus_silence",
+   "at_tick": 344,
+   "arm": "left"
+  },
+  {
+   "i": 80,
+   "seed": 1030,
+   "fault": "kill_one",
+   "at_tick": 129
+  },
+  {
+   "i": 81,
+   "seed": 1031,
+   "fault": "kill_all",
+   "at_tick": 236
+  },
+  {
+   "i": 82,
+   "seed": 1032,
+   "fault": "overload",
+   "at_tick": 241,
+   "arm": "right",
+   "servo_id": 9
+  },
+  {
+   "i": 83,
+   "seed": 1033,
+   "fault": "bus_silence",
+   "at_tick": 136,
+   "arm": "left"
+  },
+  {
+   "i": 84,
+   "seed": 1034,
+   "fault": "kill_one",
+   "at_tick": 327
+  },
+  {
+   "i": 85,
+   "seed": 1035,
+   "fault": "kill_all",
+   "at_tick": 290
+  },
+  {
+   "i": 86,
+   "seed": 1036,
+   "fault": "overload",
+   "at_tick": 220,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 87,
+   "seed": 1037,
+   "fault": "bus_silence",
+   "at_tick": 311,
+   "arm": "right"
+  },
+  {
+   "i": 88,
+   "seed": 1038,
+   "fault": "kill_one",
+   "at_tick": 84
+  },
+  {
+   "i": 89,
+   "seed": 1039,
+   "fault": "kill_all",
+   "at_tick": 155
+  },
+  {
+   "i": 90,
+   "seed": 1040,
+   "fault": "overload",
+   "at_tick": 280,
+   "arm": "right",
+   "servo_id": 2
+  },
+  {
+   "i": 91,
+   "seed": 1041,
+   "fault": "bus_silence",
+   "at_tick": 339,
+   "arm": "left"
+  },
+  {
+   "i": 92,
+   "seed": 1042,
+   "fault": "kill_one",
+   "at_tick": 341
+  },
+  {
+   "i": 93,
+   "seed": 1043,
+   "fault": "kill_all",
+   "at_tick": 112
+  },
+  {
+   "i": 94,
+   "seed": 1044,
+   "fault": "overload",
+   "at_tick": 182,
+   "arm": "left",
+   "servo_id": 4
+  },
+  {
+   "i": 95,
+   "seed": 1045,
+   "fault": "bus_silence",
+   "at_tick": 278,
+   "arm": "left"
+  },
+  {
+   "i": 96,
+   "seed": 1046,
+   "fault": "kill_one",
+   "at_tick": 216
+  },
+  {
+   "i": 97,
+   "seed": 1047,
+   "fault": "kill_all",
+   "at_tick": 67
+  },
+  {
+   "i": 98,
+   "seed": 1048,
+   "fault": "overload",
+   "at_tick": 243,
+   "arm": "left",
+   "servo_id": 1
+  },
+  {
+   "i": 99,
+   "seed": 1049,
+   "fault": "bus_silence",
+   "at_tick": 132,
+   "arm": "left"
+  },
+  {
+   "i": 100,
+   "seed": 1000,
+   "fault": "kill_one",
+   "at_tick": 124
+  },
+  {
+   "i": 101,
+   "seed": 1001,
+   "fault": "kill_all",
+   "at_tick": 201
+  },
+  {
+   "i": 102,
+   "seed": 1002,
+   "fault": "overload",
+   "at_tick": 148,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 103,
+   "seed": 1003,
+   "fault": "bus_silence",
+   "at_tick": 271,
+   "arm": "right"
+  },
+  {
+   "i": 104,
+   "seed": 1004,
+   "fault": "kill_one",
+   "at_tick": 82
+  },
+  {
+   "i": 105,
+   "seed": 1005,
+   "fault": "kill_all",
+   "at_tick": 148
+  },
+  {
+   "i": 106,
+   "seed": 1006,
+   "fault": "overload",
+   "at_tick": 290,
+   "arm": "right",
+   "servo_id": 1
+  },
+  {
+   "i": 107,
+   "seed": 1007,
+   "fault": "bus_silence",
+   "at_tick": 165,
+   "arm": "left"
+  },
+  {
+   "i": 108,
+   "seed": 1008,
+   "fault": "kill_one",
+   "at_tick": 269
+  },
+  {
+   "i": 109,
+   "seed": 1009,
+   "fault": "kill_all",
+   "at_tick": 247
+  },
+  {
+   "i": 110,
+   "seed": 1010,
+   "fault": "overload",
+   "at_tick": 307,
+   "arm": "right",
+   "servo_id": 6
+  },
+  {
+   "i": 111,
+   "seed": 1011,
+   "fault": "bus_silence",
+   "at_tick": 164,
+   "arm": "left"
+  },
+  {
+   "i": 112,
+   "seed": 1012,
+   "fault": "kill_one",
+   "at_tick": 84
+  },
+  {
+   "i": 113,
+   "seed": 1013,
+   "fault": "kill_all",
+   "at_tick": 92
+  },
+  {
+   "i": 114,
+   "seed": 1014,
+   "fault": "overload",
+   "at_tick": 219,
+   "arm": "left",
+   "servo_id": 7
+  },
+  {
+   "i": 115,
+   "seed": 1015,
+   "fault": "bus_silence",
+   "at_tick": 344,
+   "arm": "right"
+  },
+  {
+   "i": 116,
+   "seed": 1016,
+   "fault": "kill_one",
+   "at_tick": 215
+  },
+  {
+   "i": 117,
+   "seed": 1017,
+   "fault": "kill_all",
+   "at_tick": 131
+  },
+  {
+   "i": 118,
+   "seed": 1018,
+   "fault": "overload",
+   "at_tick": 277,
+   "arm": "right",
+   "servo_id": 9
+  },
+  {
+   "i": 119,
+   "seed": 1019,
+   "fault": "bus_silence",
+   "at_tick": 201,
+   "arm": "left"
+  },
+  {
+   "i": 120,
+   "seed": 1020,
+   "fault": "kill_one",
+   "at_tick": 200
+  },
+  {
+   "i": 121,
+   "seed": 1021,
+   "fault": "kill_all",
+   "at_tick": 293
+  },
+  {
+   "i": 122,
+   "seed": 1022,
+   "fault": "overload",
+   "at_tick": 346,
+   "arm": "right",
+   "servo_id": 7
+  },
+  {
+   "i": 123,
+   "seed": 1023,
+   "fault": "bus_silence",
+   "at_tick": 126,
+   "arm": "right"
+  },
+  {
+   "i": 124,
+   "seed": 1024,
+   "fault": "kill_one",
+   "at_tick": 173
+  },
+  {
+   "i": 125,
+   "seed": 1025,
+   "fault": "kill_all",
+   "at_tick": 113
+  },
+  {
+   "i": 126,
+   "seed": 1026,
+   "fault": "overload",
+   "at_tick": 232,
+   "arm": "left",
+   "servo_id": 2
+  },
+  {
+   "i": 127,
+   "seed": 1027,
+   "fault": "bus_silence",
+   "at_tick": 275,
+   "arm": "left"
+  },
+  {
+   "i": 128,
+   "seed": 1028,
+   "fault": "kill_one",
+   "at_tick": 164
+  },
+  {
+   "i": 129,
+   "seed": 1029,
+   "fault": "kill_all",
+   "at_tick": 200
+  },
+  {
+   "i": 130,
+   "seed": 1030,
+   "fault": "overload",
+   "at_tick": 111,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 131,
+   "seed": 1031,
+   "fault": "bus_silence",
+   "at_tick": 93,
+   "arm": "right"
+  },
+  {
+   "i": 132,
+   "seed": 1032,
+   "fault": "kill_one",
+   "at_tick": 236
+  },
+  {
+   "i": 133,
+   "seed": 1033,
+   "fault": "kill_all",
+   "at_tick": 193
+  },
+  {
+   "i": 134,
+   "seed": 1034,
+   "fault": "overload",
+   "at_tick": 247,
+   "arm": "right",
+   "servo_id": 4
+  },
+  {
+   "i": 135,
+   "seed": 1035,
+   "fault": "bus_silence",
+   "at_tick": 169,
+   "arm": "left"
+  },
+  {
+   "i": 136,
+   "seed": 1036,
+   "fault": "kill_one",
+   "at_tick": 120
+  },
+  {
+   "i": 137,
+   "seed": 1037,
+   "fault": "kill_all",
+   "at_tick": 184
+  },
+  {
+   "i": 138,
+   "seed": 1038,
+   "fault": "overload",
+   "at_tick": 224,
+   "arm": "right",
+   "servo_id": 1
+  },
+  {
+   "i": 139,
+   "seed": 1039,
+   "fault": "bus_silence",
+   "at_tick": 340,
+   "arm": "left"
+  },
+  {
+   "i": 140,
+   "seed": 1040,
+   "fault": "kill_one",
+   "at_tick": 261
+  },
+  {
+   "i": 141,
+   "seed": 1041,
+   "fault": "kill_all",
+   "at_tick": 306
+  },
+  {
+   "i": 142,
+   "seed": 1042,
+   "fault": "overload",
+   "at_tick": 191,
+   "arm": "left",
+   "servo_id": 8
+  },
+  {
+   "i": 143,
+   "seed": 1043,
+   "fault": "bus_silence",
+   "at_tick": 131,
+   "arm": "right"
+  },
+  {
+   "i": 144,
+   "seed": 1044,
+   "fault": "kill_one",
+   "at_tick": 183
+  },
+  {
+   "i": 145,
+   "seed": 1045,
+   "fault": "kill_all",
+   "at_tick": 247
+  },
+  {
+   "i": 146,
+   "seed": 1046,
+   "fault": "overload",
+   "at_tick": 61,
+   "arm": "left",
+   "servo_id": 1
+  },
+  {
+   "i": 147,
+   "seed": 1047,
+   "fault": "bus_silence",
+   "at_tick": 92,
+   "arm": "left"
+  },
+  {
+   "i": 148,
+   "seed": 1048,
+   "fault": "kill_one",
+   "at_tick": 88
+  },
+  {
+   "i": 149,
+   "seed": 1049,
+   "fault": "kill_all",
+   "at_tick": 201
+  },
+  {
+   "i": 150,
+   "seed": 1000,
+   "fault": "overload",
+   "at_tick": 160,
+   "arm": "left",
+   "servo_id": 4
+  },
+  {
+   "i": 151,
+   "seed": 1001,
+   "fault": "bus_silence",
+   "at_tick": 68,
+   "arm": "left"
+  },
+  {
+   "i": 152,
+   "seed": 1002,
+   "fault": "kill_one",
+   "at_tick": 206
+  },
+  {
+   "i": 153,
+   "seed": 1003,
+   "fault": "kill_all",
+   "at_tick": 70
+  },
+  {
+   "i": 154,
+   "seed": 1004,
+   "fault": "overload",
+   "at_tick": 182,
+   "arm": "right",
+   "servo_id": 6
+  },
+  {
+   "i": 155,
+   "seed": 1005,
+   "fault": "bus_silence",
+   "at_tick": 323,
+   "arm": "right"
+  },
+  {
+   "i": 156,
+   "seed": 1006,
+   "fault": "kill_one",
+   "at_tick": 62
+  },
+  {
+   "i": 157,
+   "seed": 1007,
+   "fault": "kill_all",
+   "at_tick": 119
+  },
+  {
+   "i": 158,
+   "seed": 1008,
+   "fault": "overload",
+   "at_tick": 125,
+   "arm": "right",
+   "servo_id": 4
+  },
+  {
+   "i": 159,
+   "seed": 1009,
+   "fault": "bus_silence",
+   "at_tick": 306,
+   "arm": "left"
+  },
+  {
+   "i": 160,
+   "seed": 1010,
+   "fault": "kill_one",
+   "at_tick": 116
+  },
+  {
+   "i": 161,
+   "seed": 1011,
+   "fault": "kill_all",
+   "at_tick": 96
+  },
+  {
+   "i": 162,
+   "seed": 1012,
+   "fault": "overload",
+   "at_tick": 350,
+   "arm": "right",
+   "servo_id": 6
+  },
+  {
+   "i": 163,
+   "seed": 1013,
+   "fault": "bus_silence",
+   "at_tick": 132,
+   "arm": "left"
+  },
+  {
+   "i": 164,
+   "seed": 1014,
+   "fault": "kill_one",
+   "at_tick": 159
+  },
+  {
+   "i": 165,
+   "seed": 1015,
+   "fault": "kill_all",
+   "at_tick": 298
+  },
+  {
+   "i": 166,
+   "seed": 1016,
+   "fault": "overload",
+   "at_tick": 348,
+   "arm": "left",
+   "servo_id": 6
+  },
+  {
+   "i": 167,
+   "seed": 1017,
+   "fault": "bus_silence",
+   "at_tick": 315,
+   "arm": "left"
+  },
+  {
+   "i": 168,
+   "seed": 1018,
+   "fault": "kill_one",
+   "at_tick": 158
+  },
+  {
+   "i": 169,
+   "seed": 1019,
+   "fault": "kill_all",
+   "at_tick": 233
+  },
+  {
+   "i": 170,
+   "seed": 1020,
+   "fault": "overload",
+   "at_tick": 142,
+   "arm": "left",
+   "servo_id": 6
+  },
+  {
+   "i": 171,
+   "seed": 1021,
+   "fault": "bus_silence",
+   "at_tick": 256,
+   "arm": "left"
+  },
+  {
+   "i": 172,
+   "seed": 1022,
+   "fault": "kill_one",
+   "at_tick": 287
+  },
+  {
+   "i": 173,
+   "seed": 1023,
+   "fault": "kill_all",
+   "at_tick": 333
+  },
+  {
+   "i": 174,
+   "seed": 1024,
+   "fault": "overload",
+   "at_tick": 261,
+   "arm": "left",
+   "servo_id": 4
+  },
+  {
+   "i": 175,
+   "seed": 1025,
+   "fault": "bus_silence",
+   "at_tick": 290,
+   "arm": "right"
+  },
+  {
+   "i": 176,
+   "seed": 1026,
+   "fault": "kill_one",
+   "at_tick": 306
+  },
+  {
+   "i": 177,
+   "seed": 1027,
+   "fault": "kill_all",
+   "at_tick": 97
+  },
+  {
+   "i": 178,
+   "seed": 1028,
+   "fault": "overload",
+   "at_tick": 87,
+   "arm": "left",
+   "servo_id": 1
+  },
+  {
+   "i": 179,
+   "seed": 1029,
+   "fault": "bus_silence",
+   "at_tick": 144,
+   "arm": "left"
+  },
+  {
+   "i": 180,
+   "seed": 1030,
+   "fault": "kill_one",
+   "at_tick": 328
+  },
+  {
+   "i": 181,
+   "seed": 1031,
+   "fault": "kill_all",
+   "at_tick": 78
+  },
+  {
+   "i": 182,
+   "seed": 1032,
+   "fault": "overload",
+   "at_tick": 150,
+   "arm": "left",
+   "servo_id": 7
+  },
+  {
+   "i": 183,
+   "seed": 1033,
+   "fault": "bus_silence",
+   "at_tick": 279,
+   "arm": "right"
+  },
+  {
+   "i": 184,
+   "seed": 1034,
+   "fault": "kill_one",
+   "at_tick": 265
+  },
+  {
+   "i": 185,
+   "seed": 1035,
+   "fault": "kill_all",
+   "at_tick": 106
+  },
+  {
+   "i": 186,
+   "seed": 1036,
+   "fault": "overload",
+   "at_tick": 75,
+   "arm": "right",
+   "servo_id": 8
+  },
+  {
+   "i": 187,
+   "seed": 1037,
+   "fault": "bus_silence",
+   "at_tick": 276,
+   "arm": "left"
+  },
+  {
+   "i": 188,
+   "seed": 1038,
+   "fault": "kill_one",
+   "at_tick": 221
+  },
+  {
+   "i": 189,
+   "seed": 1039,
+   "fault": "kill_all",
+   "at_tick": 204
+  },
+  {
+   "i": 190,
+   "seed": 1040,
+   "fault": "overload",
+   "at_tick": 103,
+   "arm": "left",
+   "servo_id": 9
+  },
+  {
+   "i": 191,
+   "seed": 1041,
+   "fault": "bus_silence",
+   "at_tick": 219,
+   "arm": "right"
+  },
+  {
+   "i": 192,
+   "seed": 1042,
+   "fault": "kill_one",
+   "at_tick": 263
+  },
+  {
+   "i": 193,
+   "seed": 1043,
+   "fault": "kill_all",
+   "at_tick": 145
+  },
+  {
+   "i": 194,
+   "seed": 1044,
+   "fault": "overload",
+   "at_tick": 201,
+   "arm": "right",
+   "servo_id": 6
+  },
+  {
+   "i": 195,
+   "seed": 1045,
+   "fault": "bus_silence",
+   "at_tick": 177,
+   "arm": "left"
+  },
+  {
+   "i": 196,
+   "seed": 1046,
+   "fault": "kill_one",
+   "at_tick": 174
+  },
+  {
+   "i": 197,
+   "seed": 1047,
+   "fault": "kill_all",
+   "at_tick": 182
+  },
+  {
+   "i": 198,
+   "seed": 1048,
+   "fault": "overload",
+   "at_tick": 94,
+   "arm": "left",
+   "servo_id": 8
+  },
+  {
+   "i": 199,
+   "seed": 1049,
+   "fault": "bus_silence",
+   "at_tick": 162,
+   "arm": "right"
+  }
+ ]
+}

@@ -268,7 +268,7 @@ the run repeated from a new clone.
 After the fixes the whole path passes on the fresh install: armd 38/38, containment 22/22, Dynamixel 19/19, ONNX
 parity 2.98e-7, then `up-slm.sh` and 10 episodes over the servo buses (5/10, in line with the 50-seed runs).
 A final uninterrupted pass in another new distro, with all fixes in, ran clean from an empty distro to the
-10 episodes (7 of them copying the SDP in, 7 for setup.sh after its re-login stop) and passed everything again.
+10 episodes and passed everything again.
 
 ## Containment of the policy process (Dec 10)
 

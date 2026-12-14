@@ -22,4 +22,13 @@ $PY render_episode.py "$(cat $V/captures/status.episode)" $V/work/clips/run.mp4 
 $PY render_episode.py "$(cat $V/captures/failover.episode)" $V/work/clips/failover.mp4 --until 200 --fault $V/work/failover_fault.json
 $PY $V/term_render.py $V/captures/status.json $V/work/clips/term_status.mp4
 $PY $V/term_render.py $V/captures/failover.json $V/work/clips/term_failover.mp4
+# scenes of the Dec 14 block, rendered when their captures exist (scripts/night-captures.py)
+if [ -f $V/captures/killloop.json ]; then
+  $PY render_episode.py "$(cat $V/captures/killloop.episode)" $V/work/clips/killloop.mp4 --until 420 --kills $V/captures/killloop.kills.json
+  $PY $V/term_render.py $V/captures/killloop.json $V/work/clips/term_killloop.mp4
+fi
+for s in rogue rogue_control; do
+  [ -f $V/captures/$s.json ] && $PY $V/term_render.py $V/captures/$s.json $V/work/clips/term_$s.mp4
+done
+[ -f $V/captures/rogue.json ] && $PY render_episode.py "$(cat $V/captures/rogue.episode)" $V/work/clips/rogue.mp4 --until 200
 ls -la $V/work/clips

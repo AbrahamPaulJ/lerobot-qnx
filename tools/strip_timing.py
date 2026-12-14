@@ -6,7 +6,7 @@ What it removes, and nothing else:
 - text logs (*.log, *.txt): the figure in "loaded in N ms" lines and in "(expected N min)" and "N s" episode lines
 
 No rule of tools/check_invariants.py and no number of tools/claims.py reads any of these. Run it after new results
-are added; notes/preflight.sh fails if a timing field is left. usage: python tools/strip_timing.py [--check]
+are added; notes/preflight.sh fails if a timing field is left. usage: python tools/strip_timing.py [--check] [--tracked]
 """
 import json
 import re
@@ -32,7 +32,12 @@ def scrub(o):
 def main():
     check = "--check" in sys.argv
     left = 0
-    for f in sorted(RES.rglob("*")):
+    files = sorted(RES.rglob("*"))
+    if "--tracked" in sys.argv:  # only what git would publish (a working tree may hold ignored local logs)
+        import subprocess
+        out = subprocess.run(["git", "ls-files", "results"], cwd=RES.parent, capture_output=True, text=True).stdout
+        files = [RES.parent / x for x in out.splitlines()]
+    for f in files:
         if f.suffix == ".npz":
             with np.load(f, allow_pickle=True) as d:
                 if "wall" not in d.files:

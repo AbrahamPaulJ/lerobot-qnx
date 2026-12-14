@@ -1,0 +1,10 @@
+{"i": 0, "seed": 1000, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184019_seed1000.npz", "success_polled": true, "final_tick": 331, "held": 0, "producer_switches": 0}
+{"i": 1, "seed": 1001, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184029_seed1001.npz", "success_polled": false, "final_tick": 444, "held": 0, "producer_switches": 0}
+{"i": 2, "seed": 1002, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184040_seed1002.npz", "success_polled": false, "final_tick": 445, "held": 0, "producer_switches": 0}
+{"i": 3, "seed": 1003, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184050_seed1003.npz", "success_polled": false, "final_tick": 416, "held": 0, "producer_switches": 0}
+{"i": 4, "seed": 1004, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184059_seed1004.npz", "success_polled": true, "final_tick": 377, "held": 0, "producer_switches": 0}
+{"i": 5, "seed": 1005, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184108_seed1005.npz", "success_polled": true, "final_tick": 366, "held": 0, "producer_switches": 0}
+{"i": 6, "seed": 1006, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184117_seed1006.npz", "success_polled": true, "final_tick": 336, "held": 0, "producer_switches": 0}
+{"i": 7, "seed": 1007, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184127_seed1007.npz", "success_polled": false, "final_tick": 408, "held": 0, "producer_switches": 0}
+{"i": 8, "seed": 1008, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184136_seed1008.npz", "success_polled": false, "final_tick": 400, "held": 0, "producer_switches": 0}
+{"i": 9, "seed": 1009, "fault": "rogue_secure_nolock", "log": "results/episodes/20261214-184143_seed1009.npz", "success_polled": true, "final_tick": 372, "held": 0, "producer_switches": 0}

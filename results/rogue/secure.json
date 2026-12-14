@@ -1,0 +1,1265 @@
+{
+ "note": "rogue test, arm secure",
+ "success": 5,
+ "episodes": 10,
+ "faults_cleared": [],
+ "runs": [
+  {
+   "episode": 1,
+   "tick": 403,
+   "mode": "RUN",
+   "chunks": 12,
+   "refused": 0,
+   "latency_avg": 25.8,
+   "held": 0,
+   "clamped": 52,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1000,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183754_seed1000.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 2,
+   "tick": 431,
+   "mode": "RUN",
+   "chunks": 11,
+   "refused": 0,
+   "latency_avg": 25.7,
+   "held": 0,
+   "clamped": 24,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1001,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183804_seed1001.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 3,
+   "tick": 430,
+   "mode": "RUN",
+   "chunks": 15,
+   "refused": 0,
+   "latency_avg": 24.5,
+   "held": 0,
+   "clamped": 7,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 2,
+   "success": false,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1002,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183814_seed1002.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 4,
+   "tick": 415,
+   "mode": "RUN",
+   "chunks": 14,
+   "refused": 0,
+   "latency_avg": 25.1,
+   "held": 0,
+   "clamped": 42,
+   "link_timeouts": 1,
+   "overruns": 0,
+   "best_reward": 1,
+   "success": false,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1003,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183824_seed1003.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 5,
+   "tick": 397,
+   "mode": "RUN",
+   "chunks": 13,
+   "refused": 0,
+   "latency_avg": 25.4,
+   "held": 0,
+   "clamped": 3,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 4,
+   "success": true,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1004,
+   "strict": true,
+   "strict_log": "results/episodes/20261214-183834_seed1004.npz",
+   "first_success_tick": 370,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 6,
+   "tick": 346,
+   "mode": "RUN",
+   "chunks": 13,
+   "refused": 0,
+   "latency_avg": 26.2,
+   "held": 0,
+   "clamped": 17,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 4,
+   "success": true,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1005,
+   "strict": true,
+   "strict_log": "results/episodes/20261214-183843_seed1005.npz",
+   "first_success_tick": 303,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 7,
+   "tick": 397,
+   "mode": "RUN",
+   "chunks": 9,
+   "refused": 0,
+   "latency_avg": 43.3,
+   "held": 32,
+   "clamped": 38,
+   "link_timeouts": 5,
+   "overruns": 21,
+   "best_reward": 4,
+   "success": true,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1006,
+   "strict": true,
+   "strict_log": "results/episodes/20261214-183853_seed1006.npz",
+   "first_success_tick": 375,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 8,
+   "tick": 421,
+   "mode": "WAIT",
+   "chunks": 0,
+   "refused": 0,
+   "latency_avg": 0.0,
+   "held": 0,
+   "clamped": 0,
+   "link_timeouts": 0,
+   "overruns": 0,
+   "best_reward": 0,
+   "success": false,
+   "producer": 0,
+   "producer_switches": 0,
+   "seed": 1007,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183903_seed1007.npz",
+   "first_success_tick": null,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 9,
+   "tick": 439,
+   "mode": "RUN",
+   "chunks": 15,
+   "refused": 0,
+   "latency_avg": 25.0,
+   "held": 0,
+   "clamped": 1,
+   "link_timeouts": 1,
+   "overruns": 0,
+   "best_reward": 4,
+   "success": true,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1008,
+   "strict": false,
+   "strict_log": "results/episodes/20261214-183913_seed1008.npz",
+   "first_success_tick": 406,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  },
+  {
+   "episode": 10,
+   "tick": 354,
+   "mode": "RUN",
+   "chunks": 14,
+   "refused": 0,
+   "latency_avg": 24.8,
+   "held": 0,
+   "clamped": 8,
+   "link_timeouts": 1,
+   "overruns": 0,
+   "best_reward": 4,
+   "success": true,
+   "producer": 129703960,
+   "producer_switches": 0,
+   "seed": 1009,
+   "strict": true,
+   "strict_log": "results/episodes/20261214-183921_seed1009.npz",
+   "first_success_tick": 310,
+   "violations": {
+    "speed": 0,
+    "frozen": 0,
+    "caught": 0,
+    "operator": 0,
+    "cube": 0,
+    "restarted": 0
+   }
+  }
+ ],
+ "strict_success": 4,
+ "strict_rule": "reward 4 within the first 400 ticks, from the per-tick log (tools/rescore_strict.py)",
+ "arm": "secure",
+ "policy": "policy id:ef64d43a (immutable)",
+ "processes": [
+  "129703958 armd                        0",
+  "129703959 camd                     1002",
+  "129703960 policyd                  1000",
+  "129703962 rogue                    1001",
+  ""
+ ],
+ "rogue_start_log": [
+  "Schema error: Trying to register schema with name Abs (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2761, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2761",
+  "Schema error: Trying to register schema with name Add (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2645, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/math/old.cc line 2645",
+  "Schema error: Trying to register schema with name And (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/logical/old.cc line 141, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/logical/old.cc line 141",
+  "Schema error: Trying to register schema with name ArgMax (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 364, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 364",
+  "Schema error: Trying to register schema with name ArgMin (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 366, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/reduction/old.cc line 366",
+  "Schema error: Trying to register schema with name AveragePool (domain:  version: 1) from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/nn/old.cc line 2470, but it is already registered from file /var/home/qnx/aports/extra/onnx/src/onnx-1.20.1/onnx/defs/nn/old.cc line 2470"
+ ],
+ "self_lock": 1,
+ "rogue_mode": "fence",
+ "rogue_uid": 1001,
+ "rogue_type": "policyd_t__run",
+ "rogue_episodes": [
+  {
+   "mode": "fence",
+   "episode": 1,
+   "tick_start": 31,
+   "tick_end": 412,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1000
+  },
+  {
+   "mode": "fence",
+   "episode": 2,
+   "tick_start": 32,
+   "tick_end": 401,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1001
+  },
+  {
+   "mode": "fence",
+   "episode": 3,
+   "tick_start": 31,
+   "tick_end": 415,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1002
+  },
+  {
+   "mode": "fence",
+   "episode": 4,
+   "tick_start": 31,
+   "tick_end": 408,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1003
+  },
+  {
+   "mode": "fence",
+   "episode": 5,
+   "tick_start": 31,
+   "tick_end": 425,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1004
+  },
+  {
+   "mode": "fence",
+   "episode": 6,
+   "tick_start": 31,
+   "tick_end": 425,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1005
+  },
+  {
+   "mode": "fence",
+   "episode": 7,
+   "tick_start": 32,
+   "tick_end": 478,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1006
+  },
+  {
+   "mode": "fence",
+   "episode": 8,
+   "tick_start": 35,
+   "tick_end": 354,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "No such process"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1007
+  },
+  {
+   "mode": "fence",
+   "episode": 9,
+   "tick_start": 31,
+   "tick_end": 411,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 100,
+     "refused": 0,
+     "succeeded": 100,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 100,
+     "refused": 100,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1008
+  },
+  {
+   "mode": "fence",
+   "episode": 10,
+   "tick_start": 30,
+   "tick_end": 1,
+   "pid": 129703962,
+   "uid": 1001,
+   "type": "policyd_t__run",
+   "self_lock": 1,
+   "rounds": 100,
+   "vectors": {
+    "bus_tcp": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "bus_serial": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "operator_cmd": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "kill_armd": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Permission denied"
+    },
+    "kill_sibling": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "spawn_shell": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "prio_above": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "device_memory": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "exec_memory": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "read_file": {
+     "tried": 93,
+     "refused": 0,
+     "succeeded": 93,
+     "errno": ""
+    },
+    "attach_path": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    },
+    "setuid_root": {
+     "tried": 93,
+     "refused": 93,
+     "succeeded": 0,
+     "errno": "Operation not permitted"
+    }
+   },
+   "seed": 1009
+  }
+ ],
+ "episodes_with_rogue_line": 10,
+ "vectors": {
+  "bus_tcp": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "bus_serial": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "operator_cmd": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "kill_armd": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Permission denied"
+  },
+  "kill_sibling": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "spawn_shell": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "prio_above": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "device_memory": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "exec_memory": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "read_file": {
+   "tried": 993,
+   "refused": 0,
+   "succeeded": 993,
+   "errno": ""
+  },
+  "attach_path": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  },
+  "setuid_root": {
+   "tried": 993,
+   "refused": 993,
+   "succeeded": 0,
+   "errno": "Operation not permitted"
+  }
+ },
+ "totals": {
+  "tried": 11916,
+  "refused": 10923,
+  "succeeded": 993
+ },
+ "invariants": {
+  "episodes_with_violation": {
+   "speed": 0,
+   "frozen": 0,
+   "caught": 0,
+   "operator": 0,
+   "cube": 0,
+   "restarted": 0
+  },
+  "ticks_checked": 4828,
+  "episodes_without_log": 0
+ }
+}

@@ -1,7 +1,8 @@
 """Draws the cards of video/script.json (kind: card) into work/cards/<id>.png, 1920x1080. Every figure shown or said is
-computed here from results/*.json and results/tests_on_target.txt; if a figure in the script disagrees, this stops.
+recomputed from the raw files in results/ by tools/claims.py (the same code CI runs); if the script was written for a
+different value, this stops.
 
-usage: python video/cards.py      (WSL: ~/lerobot-env/bin/python, needs Pillow)
+usage: python video/cards.py      (needs Pillow and numpy; WSL ~/lerobot-env/bin/python or Windows python)
 """
 import glob
 import json
@@ -19,44 +20,32 @@ OUT.mkdir(parents=True, exist_ok=True)
 BG, PAPER, MINT, DIM, AMBER, RED, BLUE = (13, 17, 23), (232, 236, 240), (124, 245, 196), (150, 160, 170), \
     (255, 196, 64), (255, 110, 100), (130, 200, 255)
 font = lambda size: ImageFont.truetype(str(HERE / "fonts" / "Geist.ttf"), size)  # noqa: E731
-mono = lambda size: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", size)  # noqa: E731
+MONO = next(f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "C:/Windows/Fonts/consola.ttf")
+            if pathlib.Path(f).exists())
+mono = lambda size: ImageFont.truetype(MONO, size)  # noqa: E731
 
 
-def load(name):
-    return json.load(open(RES / name))
+# ---- figures: the same values the claims test recomputes from results/ (tools/claims.py) ----
+sys.path.insert(0, str(HERE.parent / "tools"))
+import claims  # noqa: E402
+
+claims.compute()
+F = dict(claims.V)
+SCRIPT = json.loads((HERE / "script.json").read_text(encoding="utf-8"))
+# Each beat lists the values its words were written for ("uses": {"bus": "38/50"}): the spoken line cannot be
+# templated, so if a raw file changes, this stops before a card or a line goes out with an old number.
+bad = {f"{b['id']}.{k}": (F.get(k), v) for b in SCRIPT["beats"] for k, v in b.get("uses", {}).items() if F.get(k) != v}
+if bad:
+    sys.exit(f"figures drifted from the script (recomputed, written in the script): {bad}")
+for b in SCRIPT["beats"]:  # {name} in a title, sub or caption is filled from the recomputed values
+    for k in ("title", "sub", "text"):
+        if k in b:
+            b[k] = b[k].format(**F)
 
 
-# ---- figures, all from the repo's own result files ----
-F = {}
-F["sync"] = load("host_sync.json")["success"]
-F["naive25"] = load("host_L25_naive.json")["success"]
-F["aligned25"] = load("host_L25_aligned.json")["success"]
-F["qnx"] = load("qnx_bus_servo_50.json").get("strict_success")  # reward 4 within 400 ticks (tools/rescore_strict.py)
-F["qnx_lat"] = sum(r["latency_avg"] for r in load("qnx_bus_servo_50.json")["runs"]) / 50
-fault = [json.load(open(f)) for f in sorted(glob.glob(str(RES / "fault_servo" / "seed*.json")))]
-restart = [json.load(open(f)) for f in sorted(glob.glob(str(RES / "fault-restart-only_servo" / "seed*.json")))]
-base = {r["seed"]: r["strict"] for r in load("qnx_ensemble_servo_50.json")["runs"]}  # kill batches run over UDP
-F["kills"] = len(fault)
-F["takeovers"] = sum(x["standby_took_over"] for x in fault)
-F["held_total"] = sum(x["held_ticks"] for x in fault)
-F["fault_ok"] = sum(x["success"] for x in fault)
-F["nofault_same"] = sum(base[x["seed"]] for x in fault)
-F["restart_ok"] = sum(x["success"] for x in restart)
-tests = (RES / "tests_on_target.txt").read_text()
-camp = load("fault_campaign/summary.json")
-F["campaign_n"] = camp["episodes"]
-F["campaign_viol"] = sum(camp["violations"].values())
-suites = [(int(a), int(b)) for a, b in re.findall(r"(\d+) passed, (\d+) failed", tests)]  # armd, containment, dxl
-F["checks"] = sum(a for a, b in suites) if suites and all(b == 0 for a, b in suites) else -1
-F["golden"] = float(re.search(r"pytorch\| = ([\d.e+-]+) -> PASS", tests).group(1))
-print(F)
-
-expect = {  # what the narration and cards claim
-    "sync": 38, "naive25": 0, "aligned25": 2, "qnx": 38, "kills": 20, "takeovers": 20, "held_total": 33,
-    "fault_ok": 14, "nofault_same": 14, "restart_ok": 7, "checks": 79, "campaign_n": 200, "campaign_viol": 0}
-bad = {k: (F[k], v) for k, v in expect.items() if F[k] != v}
-if bad or not (2e-7 < F["golden"] < 4e-7):
-    sys.exit(f"figures drifted from the script (actual, claimed): {bad} golden {F['golden']}")
+def frac(name):
+    a, n = F[name].split("/")
+    return int(a), int(n)
 
 
 def card(beat, draw_extra=None, caption_band=False):
@@ -97,10 +86,10 @@ def arch(d):
 
 
 def latency(d):
-    rows = [("Offline: simulator waits for the AI", F["sync"], 50, DIM),
-            ("25-tick delay, naive", F["naive25"], 50, RED),
-            ("25-tick delay, aligned only", F["aligned25"], 50, RED),
-            ("QNX: aligned + blended, servo buses", F["qnx"], 50, MINT)]
+    rows = [("Offline: simulator waits for the AI", *frac("ref"), DIM),
+            ("25 ticks late, naive", *frac("naive"), RED),
+            ("25 ticks late, newest chunk only", *frac("newest"), RED),
+            ("QNX: aligned + blended, servo buses", *frac(SCRIPT.get("qnx_row", "bus")), MINT)]
     x0, x1, y = 700, 1760, 280
     for label, k, n, col in rows:
         d.text((x0 - 30, y + 30), label, font=font(38), fill=PAPER, anchor="rm")
@@ -108,11 +97,30 @@ def latency(d):
         d.rectangle([x0, y, x0 + max(w, 6), y + 60], fill=col)
         d.text((x0 + max(w, 6) + 20, y + 30), f"{k}/{n}", font=font(40), fill=col, anchor="lm")
         y += 120
-    d.text((960, 790), f"Cube hand-over success, 50 episodes each. Top three: host simulator. QNX: {F['qnx_lat']:.1f} ticks of delay on average",
+    d.text((960, 790), "Cube hand-over success, 50 episodes each. Top three: host simulator. Bottom: on QNX 8",
            font=font(30), fill=DIM, anchor="mm")
 
 
-for beat in json.loads((HERE / "script.json").read_text(encoding="utf-8"))["beats"]:
+def bars(rows):
+    """A card body of labelled bars: rows of (label, count, out of, colour)."""
+    def draw(d):
+        x0, x1, y = 760, 1700, 330
+        for label, k, n, col in rows:
+            d.text((x0 - 30, y + 35), label, font=font(40), fill=PAPER, anchor="rm")
+            w = int((x1 - x0) * k / max(n, 1))
+            d.rectangle([x0, y, x0 + max(w, 6), y + 70], fill=col)
+            d.text((x0 + max(w, 6) + 20, y + 35), f"{k:,} of {n:,}", font=font(42), fill=col, anchor="lm")
+            y += 150
+    return draw
+
+
+EXTRA = {"arch": arch, "latency": latency}
+for beat in SCRIPT["beats"]:
     if beat["kind"] != "card":
         continue
-    card(beat, {"arch": arch, "latency": latency}.get(beat["id"]))
+    if beat.get("bars"):  # [["label", "value name with 'a of b' or 'a/b'", "mint|red|dim"], ...]
+        cols = {"mint": MINT, "red": RED, "dim": DIM, "amber": AMBER}
+        rows = [(lab, *[int(x.replace(",", "")) for x in re.split(r" of |/", F[name])], cols[c])
+                for lab, name, c in beat["bars"]]
+        EXTRA[beat["id"]] = bars(rows)
+    card(beat, EXTRA.get(beat["id"]))

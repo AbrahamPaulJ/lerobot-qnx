@@ -9,7 +9,7 @@ of the same runs, drawn from the per-tick log that the robot simulator wrote whi
 | Words | `script.json` | One beat per scene: `kind` card or clip, `text` (caption), `say` (what the voice reads) | Any line changes |
 | Film | `capture_all.sh` → `term_capture.py` | `captures/<session>.json`: each command run on QNX over ssh, its exact output and when it ran; plus the episode log of that run | The QNX side changed |
 | Render | `render_clips.sh` → `term_render.py`, `../sim/render_episode.py` | `work/clips/*.mp4`: the terminal sessions drawn from the captures, and the robot replayed from the logs (MuJoCo, real time, 50 fps) | After filming |
-| Cards | `cards.py` | `work/cards/*.png`. Every figure is read from `../results/` and the script stops if one disagrees with the narration | A card changes |
+| Cards | `cards.py` | `work/cards/*.png`. Every figure is recomputed from `../results/` by `../tools/claims.py` (the code CI runs); each scene lists the values its words were written for (`uses`), and the script stops if a raw file no longer gives them | A card changes |
 | Voice | `tts.py` | `work/audio/*.wav`, a local Kokoro voice (`af_heart`); unchanged lines are kept | Words change |
 | Cut | `assemble.py <ffmpeg-skill>` | `lerobot-qnx-demo.mp4` + `.srt`: scenes in order, music ducked under the voice, -16 LUFS, word-by-word captions below the picture | Always last |
 
@@ -27,8 +27,9 @@ Notes
   status session (the `run` replay) is the fourth take: three on seed 1006 failed, and 1006 fails in 3 of the 4
   50-episode QNX runs, so the Dec 8 video's success on it was a lucky take. It now uses seed 1045, which succeeds
   in all four runs. How often the task survives a kill (14 of 20) is on the proof card, from `results/fault_servo/`.
-- The campaign card (200 random faults, 0 violations) and the tests card (79 checks) read their figures from
-  `results/fault_campaign/summary.json` and `results/tests_on_target.txt`; `cards.py` stops if they drift.
+- Dec 14: the script was rewritten for the re-cut (the arm on screen from the first frame; late, then dead; no
+  wall-clock figures, only counts and control ticks). The clips listed above are still the Dec 10 takes until the
+  scenes are filmed again on the final image.
 - `term_capture.py` waits for the new episode after `reset` (it used to read the previous episode's tick and
   film a stale page) and polls the target every 0.5 s.
 - `scripts/target/kill-active-at` polls the status page every 250 ms. An earlier version polled every 20 ms and

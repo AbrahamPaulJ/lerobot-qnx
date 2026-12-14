@@ -1,110 +1,102 @@
 {
  "voice": "af_heart",
  "speed": 1.05,
- "note": "One scene per beat. kind: card (drawn by cards.py) or clip (work/clips/<id>.mp4 from render_clips.sh: replays of captured QNX runs, captured terminal sessions). text is the caption, say what the voice reads where it needs help. Every figure comes from results/*.json; cards.py checks the figures in text against them and stops if they drift.",
+ "note": "One scene per beat. kind: card (drawn by cards.py) or clip (work/clips/<id>.mp4 from render_clips.sh: replays of captured QNX runs, captured terminal sessions). text is the caption, say what the voice reads. {name} in a title, sub or text is filled from the values tools/claims.py recomputes from results/; 'uses' lists the values a beat's words were written for, and cards.py stops if a raw file no longer gives them. No wall-clock figures: counts and control ticks only.",
  "beats": [
   {
-   "id": "hook",
-   "kind": "card",
-   "captions": false,
-   "title": "0 out of 50",
-   "sub": "A robot policy that works 38 times in 50, | run beside a real-time control loop the naive way.",
-   "text": "This robot policy succeeds 38 times in 50. Run it beside a real-time control loop the naive way, and it succeeds 0 times in 50.",
-   "say": "This robot policy succeeds thirty eight times in fifty. Run it beside a real time control loop the naive way, and it succeeds zero times in fifty."
+   "id": "run",
+   "kind": "clip",
+   "text": "A neural network is steering this robot. It is a learned policy from Hugging Face LeRobot, and it runs on QNX 8. The arm is simulated. Everything that decides how it moves runs on QNX.",
+   "say": "A neural network is steering this robot. It is a learned policy, from Hugging Face LeRobot, and it runs on QNX eight. The arm is simulated. Everything that decides how it moves, runs on QNX."
   },
   {
    "id": "title",
    "kind": "card",
    "captions": false,
    "title": "lerobot-qnx",
-   "sub": "Hugging Face LeRobot policies on QNX 8, | safe when the AI is slow, late or dead.",
-   "text": "This is lerobot QNX: Hugging Face LeRobot policies on QNX 8, safe when the AI is slow, late, or dead.",
-   "say": "This is LeRobot on QNX. Hugging Face LeRobot policies, on QNX eight, safe when the AI is slow, late, or dead."
+   "sub": "QNX keeps the robot safe | when the AI is late or dead.",
+   "text": "This is LeRobot on QNX: QNX keeps the robot safe when the AI is late or dead.",
+   "say": "This is LeRobot on QNX. QNX keeps the robot safe, when the AI is late, or dead."
   },
   {
-   "id": "run",
-   "kind": "clip",
-   "text": "A pretrained LeRobot ACT policy hands a cube from one arm to the other. The arm is simulated. Everything that decides how it moves runs on QNX 8.",
-   "say": "A pretrained LeRobot act policy hands a cube from one arm to the other. The arm is simulated. Everything that decides how it moves runs on QNX eight."
+   "id": "latency",
+   "kind": "card",
+   "captions": true,
+   "title": "Late: {naive} the naive way",
+   "uses": {
+    "ref": "38/50",
+    "naive": "0/50",
+    "newest": "2/50",
+    "bus": "38/50"
+   },
+   "text": "Late first. This policy succeeds 38 times in 50 when the simulator waits for it. Beside a 50 Hz loop, its answers arrive about 25 control ticks late, and the naive way it succeeds 0 to 2 times in 50. So armd stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: 38 of 50, the same as offline.",
+   "say": "Late first. This policy succeeds thirty eight times in fifty, when the simulator waits for it. Beside a fifty hertz loop, its answers arrive about twenty five control ticks late. The naive way, it succeeds zero to two times in fifty. So arm D stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: thirty eight of fifty. The same as offline."
   },
   {
    "id": "arch",
    "kind": "card",
    "captions": true,
    "title": "How it is built",
-   "text": "The policy runs in its own process, at normal priority, as an unprivileged user. A 50 Hz controller at FIFO priority 50 owns the arm. They talk only through QNX message passing, on a resource manager: /dev/robot/arm0.",
-   "say": "The policy runs in its own process, at normal priority, as an unprivileged user. A fifty hertz controller, at fife oh priority fifty, owns the arm. They talk only through QNX message passing, on a resource manager: dev, robot, arm zero."
+   "text": "The policy is an unprivileged process. A 50 Hz controller at FIFO priority 50 owns the arm. They talk only through QNX message passing, on a resource manager: /dev/robot/arm0.",
+   "say": "The policy is an unprivileged process. A fifty hertz controller, at fife oh priority fifty, owns the arm. They talk only through QNX message passing, on a resource manager: dev, robot, arm zero."
   },
   {
    "id": "term_status",
    "kind": "clip",
-   "text": "The live system: the control thread at priority 50, two policy processes as user 1000, and the arm's status page, read with cat.",
-   "say": "The live system. The control thread at priority fifty. Two policy processes, as user one thousand. And the arm's status page, read with cat."
-  },
-  {
-   "id": "latency",
-   "kind": "card",
-   "captions": true,
-   "title": "Half a second late",
-   "text": "Inference takes half a second: about 25 control ticks. So armd stamps every action chunk with the tick it was observed at, and blends overlapping chunks. Naive: 0 to 4 percent. On QNX, driving the servo buses: 38 of 50, the same as offline.",
-   "say": "Inference takes half a second. About twenty five control ticks. So arm D stamps every action chunk with the tick it was observed at, and blends the chunks that overlap. Naive: zero to four percent. On QNX, driving the servo buses: thirty eight of fifty. The same as offline."
+   "text": "The live system on the QNX target: the control thread at priority 50, two policy processes as user 1000, and the arm's status page, read with cat.",
+   "say": "The live system, on the QNX target. The control thread at priority fifty. Two policy processes, as user one thousand. And the arm's status page, read with cat."
   },
   {
    "id": "term_failover",
    "kind": "clip",
-   "text": "Now kill the active policy process. armd learns which process sent each chunk from the kernel. The standby, already loaded, takes over before the chunk runs out. SLM restarts the dead one as the new standby.",
-   "say": "Now kill the active policy process. Arm D learns which process sent each chunk from the kernel itself. The standby, already loaded, takes over before the chunk runs out. And S L M restarts the dead one, as the new standby."
+   "text": "Dead next. Kill the active policy process. armd learns which process sent each chunk from the kernel. The standby, already loaded, takes over. SLM restarts the dead one as the new standby.",
+   "say": "Dead next. Kill the active policy process. Arm D learns which process sent each chunk, from the kernel itself. The standby, already loaded, takes over. And S L M restarts the dead one, as the new standby."
   },
   {
    "id": "failover",
    "kind": "clip",
-   "text": "The same run, replayed in real time from its per-tick log. The active policy dies mid-reach. The standby's next chunk is already on its way, so the arm never stops, and the cube still changes hands.",
-   "say": "The same run, replayed in real time from its log. The active policy dies, mid reach. The standby's next chunk is already on its way. So the arm never stops. And the cube still changes hands."
-  },
-  {
-   "id": "proof",
-   "kind": "card",
-   "captions": false,
-   "title": "20 kills, 20 takeovers",
-   "sub": "33 paused ticks in total. | Task done 14/20, the same as with no fault. | With a restart alone: 7/20.",
-   "text": "Twenty kills, twenty takeovers, thirty three paused ticks in total. The task still finished fourteen times in twenty, the same as with no fault. With a restart alone, seven.",
-   "say": "Twenty kills. Twenty takeovers. Thirty three paused ticks, in total. The task still finished fourteen times in twenty. The same as with no fault. With a restart alone, seven."
+   "uses": {
+    "sb_took": "20/20",
+    "sb": "14/20",
+    "nofault": "14/20"
+   },
+   "text": "The same run, replayed from its per-tick log. The active policy dies mid-reach. The arm never stops, and the cube still changes hands. Over 20 kills: 20 takeovers, and the task done 14 times, the same as with no fault.",
+   "say": "The same run, replayed from its log. The active policy dies, mid reach. The arm never stops, and the cube still changes hands. Over twenty kills: twenty takeovers, and the task done fourteen times. The same as with no fault."
   },
   {
    "id": "campaign",
    "kind": "card",
    "captions": false,
-   "title": "200 random faults, 0 violations",
-   "sub": "Kills, servo overloads, a silent bus, at random ticks. | Every control tick checked: no joint faster than its servo.",
-   "text": "Then two hundred random faults: kills, servo overloads, a silent bus. Every control tick was checked, and there were zero safety violations.",
-   "say": "Then two hundred random faults. Kills, servo overloads, a silent bus. Every control tick checked. Zero safety violations."
+   "title": "{camp_n} faults, {camp_viol} violations",
+   "uses": {
+    "camp_n": "200",
+    "camp_viol": "0",
+    "doctored": "7 of 7"
+   },
+   "sub": "Kills, servo overloads, a silent bus, at random ticks. | Every control tick checked against six safety rules. | The checker fails {doctored} tampered logs.",
+   "text": "Then 200 faults: kills, servo overloads, a silent bus. Every control tick checked against six safety rules: 0 violations. And the checker is tested too: it fails 7 of 7 tampered logs.",
+   "say": "Then two hundred faults. Kills, servo overloads, a silent bus. Every control tick checked against six safety rules. Zero violations. And the checker is tested too: it fails seven of seven tampered logs."
   },
   {
    "id": "tests",
    "kind": "card",
    "captions": false,
-   "title": "79 checks on the target",
-   "sub": "armd, the policy's lockdown and the servo protocol, | tested on QNX. The policy matches PyTorch to 3e-7.",
-   "text": "Seventy nine checks run on the QNX target, including the policy's lockdown, and the policy on QNX matches PyTorch to three parts in ten million.",
-   "say": "Seventy nine checks run on the QNX target, including the policy's lockdown. And the policy on QNX matches PyTorch to three parts in ten million."
-  },
-  {
-   "id": "why",
-   "kind": "card",
-   "captions": false,
-   "title": "Why QNX",
-   "sub": "Timer pulses. A resource manager. SLM. | Message passing that tells you who sent it.",
-   "text": "Learned policies are slow, and they crash. QNX lets the real-time side own the robot anyway.",
-   "say": "Learned policies are slow, and they crash. QNX lets the real time side own the robot anyway."
+   "title": "{t_all} checks on the QNX target",
+   "uses": {
+    "t_all": "79"
+   },
+   "sub": "Every number in the README is recomputed | from raw logs on every push.",
+   "text": "79 checks run on the QNX target. And every number in the README is recomputed from the raw logs on every push.",
+   "say": "Seventy nine checks run on the QNX target. And every number in the read me is recomputed from the raw logs, on every push."
   },
   {
    "id": "outro",
    "kind": "card",
    "captions": false,
    "title": "lerobot-qnx",
-   "sub": "Code, tests, results and a codelab on GitHub. | Apache-2.0.",
-   "text": "lerobot QNX. Code, tests, results, and a codelab, on GitHub.",
-   "say": "LeRobot on QNX. Code, tests, results, and a codelab, on GitHub."
+   "sub": "Learned policies are slow, and they crash. | QNX lets the real-time side own the robot anyway. | Code, logs and a codelab on GitHub. Apache-2.0.",
+   "text": "Learned policies are slow, and they crash. QNX lets the real-time side own the robot anyway. Code, logs, and a codelab, on GitHub.",
+   "say": "Learned policies are slow, and they crash. QNX lets the real time side own the robot anyway. Code, logs, and a codelab, on GitHub."
   }
  ]
 }

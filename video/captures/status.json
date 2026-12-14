@@ -12,13 +12,13 @@
    "t": 0.537,
    "done": 1.019,
    "cmd": "cat /dev/robot/arm0",
-   "out": "lerobot-qnx armd   episode 9   tick 130 (2.60 s)   mode RUN\npolicy : chunks accepted 4, refused 1; latency 26 ticks (avg 25.8); last inference 406 ms; chunk age 26/100; ensemble 2; producer pid 3629079 (switches 0)\nsafety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 1; loop overruns 0\ntask   : reward 0 (best 0) \nbus    : left  tcp:192.168.122.1:7300  servos answering 7/7; crc errors 0, timeouts 562, bad packets 503\nbus    : right tcp:192.168.122.1:7301  servos answering 7/7; crc errors 0, timeouts 1376, bad packets 1353\nbus    : servo replies missed 1477; faults 0\nqpos   : -0.014 -0.847 1.190 -0.015 -0.359 -0.005 0.202 -0.009 -0.324 1.161 -0.009 0.034 0.083 0.963"
+   "out": "lerobot-qnx armd   episode 9   tick 130 (2.60 s)   mode RUN\npolicy : chunks accepted 4, refused 1; latency 26 ticks (avg 25.8); chunk age 26/100; ensemble 2; producer pid 3629079 (switches 0)\nsafety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 1; loop overruns 0\ntask   : reward 0 (best 0) \nbus    : left  tcp:192.168.122.1:7300  servos answering 7/7; crc errors 0, timeouts 562, bad packets 503\nbus    : right tcp:192.168.122.1:7301  servos answering 7/7; crc errors 0, timeouts 1376, bad packets 1353\nbus    : servo replies missed 1477; faults 0\nqpos   : -0.014 -0.847 1.190 -0.015 -0.359 -0.005 0.202 -0.009 -0.324 1.161 -0.009 0.034 0.083 0.963"
   },
   {
    "t": 2.52,
    "done": 2.997,
    "cmd": "cat /dev/robot/arm0",
-   "out": "lerobot-qnx armd   episode 9   tick 229 (4.58 s)   mode RUN\npolicy : chunks accepted 8, refused 1; latency 24 ticks (avg 25.1); last inference 395 ms; chunk age 25/100; ensemble 3; producer pid 3629079 (switches 0)\nsafety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 3; loop overruns 0\ntask   : reward 2 (best 2) \nbus    : left  tcp:192.168.122.1:7300  servos answering 7/7; crc errors 0, timeouts 567, bad packets 507\nbus    : right tcp:192.168.122.1:7301  servos answering 7/7; crc errors 0, timeouts 1383, bad packets 1359\nbus    : servo replies missed 1498; faults 0\nqpos   : -0.017 -0.342 0.919 -0.112 -0.653 -0.103 0.835 -0.044 -0.479 0.899 -0.397 -0.388 -1.000 0.674"
+   "out": "lerobot-qnx armd   episode 9   tick 229 (4.58 s)   mode RUN\npolicy : chunks accepted 8, refused 1; latency 24 ticks (avg 25.1); chunk age 25/100; ensemble 3; producer pid 3629079 (switches 0)\nsafety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 3; loop overruns 0\ntask   : reward 2 (best 2) \nbus    : left  tcp:192.168.122.1:7300  servos answering 7/7; crc errors 0, timeouts 567, bad packets 507\nbus    : right tcp:192.168.122.1:7301  servos answering 7/7; crc errors 0, timeouts 1383, bad packets 1359\nbus    : servo replies missed 1498; faults 0\nqpos   : -0.017 -0.342 0.919 -0.112 -0.653 -0.103 0.835 -0.044 -0.479 0.899 -0.397 -0.388 -1.000 0.674"
   }
  ]
 }

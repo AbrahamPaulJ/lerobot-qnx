@@ -33,7 +33,7 @@ Same exported model, same 50 seeds, TransferCube:
 | asynchronous, 25-tick latency, naive | 0/50 (0%) |
 | asynchronous, 50-tick latency, latency-aligned | 1/50 (2%) |
 
-Frequent chunk switching is not the problem; acting on observations that are 0.5 s old is.
+Frequent chunk switching is not the problem; acting on observations that are 25 ticks old is.
 
 **Fix: ACT temporal ensembling in armd, latency-aligned** (each chunk indexed from its own observation tick, all
 chunks covering a tick averaged with weights exp(-0.01 i)), plus 4 vCPUs / 4 inference threads:
@@ -46,7 +46,7 @@ chunks covering a tick averaged with weights exp(-0.01 i)), plus 4 vCPUs / 4 inf
 
 QNX run (results/qnx_ensemble_50.json): mean latency 22.7 ticks (max 37.2), 168 held ticks over 50 episodes,
 16 rate clamps, 101 robot-link timeouts (host-side Python jitter, ~2 per episode). 29 seeds succeed on both.
-The latency cliff (~30 ticks) is the design constraint: keep policy latency under 0.6 s or the task fails.
+The latency cliff (~30 ticks) is the design constraint: keep policy latency under about 30 ticks or the task fails.
 
 ## Fault tolerance (Dec 8)
 **Restart only** (one policyd under SLM; `kill -9` at tick ~100, in practice 100 to 119; `results/fault-restart-only/`): safety 20/20 (arm held
@@ -70,7 +70,7 @@ Hot-standby batch (20 seeds, `kill -9` of the producing policyd at tick ~100, in
 kill tick (tick 100, about 2 s), so the kill lands a few ticks later: ticks 100 to 121 across the four kill
 batches (mean 106 to 110, `kill_at` in each seed file). That loop competes with the policy for CPU, so if anything it makes the fault
 results above slightly worse. While filming the video, a 20 ms loop (`scripts/target/kill-active-at`, since changed
-to 250 ms) raised the policy's inference time to about 1 s and the task failed. Lesson: never poll the target
+to 250 ms) slowed the policy until its chunks arrived too late, and the task failed. Lesson: never poll the target
 tightly while measuring.
 
 ## Servo bus (Dec 9)
@@ -213,7 +213,7 @@ joints): per-joint servo limits and the takeover ramp, `test_armd` 36/36 on QNX 
 
 Every QNX result above was measured with the first armd (one 0.25 rad/tick envelope, no takeover ramp).
 `scripts/rerun-servo.sh` reran all of them with the current armd, same seeds and configurations, VM at 2 GB, idle
-PC, 33 min in all (log `results/rerun-servo.log`). The README reports these numbers; the sections above keep the
+PC (log `results/rerun-servo.log`). The README reports these numbers; the sections above keep the
 first-armd numbers as the record of how the design got here.
 
 | Run (strict scoring; kill rows 900 ticks) | First armd | Current armd | Files (current) |
@@ -267,7 +267,7 @@ the run repeated from a new clone.
 
 After the fixes the whole path passes on the fresh install: armd 38/38, containment 22/22, Dynamixel 19/19, ONNX
 parity 2.98e-7, then `up-slm.sh` and 10 episodes over the servo buses (5/10, in line with the 50-seed runs).
-A final uninterrupted pass in another new distro, with all fixes in, took 20 minutes from an empty distro to the
+A final uninterrupted pass in another new distro, with all fixes in, ran clean from an empty distro to the
 10 episodes (7 of them copying the SDP in, 7 for setup.sh after its re-login stop) and passed everything again.
 
 ## Containment of the policy process (Dec 10)
@@ -302,7 +302,7 @@ random tick between 60 and 350, cycling four kinds: `kill -9` of the active poli
 a silent bus for 0.5 s (operator `run` 1 s later). Checkpointed (`results/fault_campaign/episodes.jsonl`).
 `tools/check_invariants.py` then checks every tick of every episode's log (`results/fault_campaign/summary.json`).
 
-Run on the fresh-install system (QEMU VM with 4 GB, see "Fresh-install test"), 200 episodes, 66 min:
+Run on the fresh-install system (QEMU VM with 4 GB, see "Fresh-install test"), 200 episodes:
 
 | Fault (50 each) | Task done within 700 ticks | Held ticks | Standby takeover | Violations |
 |---|---|---|---|---|

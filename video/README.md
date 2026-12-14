@@ -34,8 +34,8 @@ Notes
   film a stale page) and polls the target every 0.5 s.
 - `scripts/target/kill-active-at` polls the status page every 250 ms. An earlier version polled every 20 ms and
   slowed the policy enough to fail the task, so don't poll the target tightly while measuring.
-- The terminal clips show the captured output as it was, with one field cut by `term_render.py`: the status page's
-  "last inference NNN ms" (the QNX licence does not let us publish timings of QNX's ONNX Runtime package).
+- The terminal clips show the captured output as it was, with one field cut, in the committed captures and again by
+  `term_render.py`: the status page's "last inference NNN ms" (the QNX licence does not let us publish timings of QNX's ONNX Runtime package).
 - `sim/render_episode.py --kills kills.json` captions an episode with several kills: the kill count comes from the
   kill script's own record, the takeover count from the producer pid in the per-tick log.
 - The voice is synthetic (Kokoro, run locally). The music is made from sine waves by `music.py` (no licence of its

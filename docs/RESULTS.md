@@ -5,7 +5,7 @@ Every row names its raw file in `results/`. `make check` recomputes each number 
 committed in `results/logs/` or `results/fault_campaign/episodes/`; the others from the per-episode result files.
 
 The task is the cube hand-over (ALOHA TransferCube) unless noted. Host rows have no armd. QNX rows were run twice:
-with the current armd (each joint limited to its Dynamixel servo's real speed, 0.063 or 0.096 rad per tick, and a
+with the current armd (each arm joint limited to its Dynamixel servo's real speed, 0.063 or 0.096 rad per tick, and a
 25-tick blend whenever a policy takes over), and before that with armd's first motion limit (one 0.25 rad per tick
 envelope for every joint). The first limit let the arm snap up to 0.40 rad in one tick, which in the simulator
 could throw the cube (`docs/DESIGN.md`, "Motion smoothness").
@@ -44,7 +44,8 @@ standby, the servo limits) or against the policy's own offline reference on the 
 Timings are of our own software and are given in control ticks.
 
 The second policy (`lerobot/act_aloha_sim_insertion_human`, peg into socket) shows that the QNX side is not tied to
-one model: it runs on the same armd, policyd and SLM configuration by swapping the model file. Its success rate is
+one model: it runs on the same armd, policyd and SLM configuration by swapping the model file and the simulator's
+task, with no code change. Its success rate is
 the policy's own: LeRobot reports 20.6% for this checkpoint
 ([model card](https://huggingface.co/lerobot/act_aloha_sim_insertion_human)).
 

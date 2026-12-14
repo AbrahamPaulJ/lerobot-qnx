@@ -12,13 +12,13 @@ files you can lift as they are, which you adapt, and which belong to our simulat
 | The same policy check on the target | `src/ort_golden.c` | nothing: it compares the model's output on QNX with a saved PyTorch output |
 | The chunk hand-over | `src/lerobot_qnx.h` | `ARM_DOF`, `ARM_CHUNK_MAX`; the message carries the tick the observation was taken at (`t0`), which is the whole trick |
 
-A second policy (peg insertion) runs here by swapping the model file, with no code change.
+A second policy (peg insertion) runs here by swapping the model file and the simulator's task, with no code change.
 
 ## If you have a different robot
 
 | You want | Take | Change |
 |---|---|---|
-| A fixed-rate control loop on a kernel timer pulse, with locked memory and a late-pulse counter | `src/armd.c` `control_thread`, `main` | the rate (`ARM_HZ`) |
+| A fixed-rate control loop on a kernel timer pulse, with locked memory and a late-pulse counter | `src/armd.c` `control_thread`, `main` | the rate (`ARM_HZ` in `src/lerobot_qnx.h`) |
 | Latency-aligned chunk playback, blending of overlapping chunks, hold when nothing fresh is left, a ramp when a policy takes over | `src/armd.c` `control_step`, `policy_msg` | the per-joint speed limits (`SERVO_STEP`) |
 | The robot as a file: a status page on `cat`, `stop` / `run` / `reset` on `echo` | `src/armd.c` `io_read`, `io_write`, `format_status` | the words on the page |
 | Two policy processes as hot standbys, told apart by the pid the kernel reports for each message | `src/armd.c` `policy_msg` (`ctp->info.pid`), the standby check in `src/policyd.c`, `config/lerobot.slm.xml` | the takeover threshold (60 ticks here) |

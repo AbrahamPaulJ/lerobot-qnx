@@ -56,7 +56,7 @@ a QEMU image with `mkqnximage` (4 vCPU, 4 GB), and the build, deploy and on-targ
 
 ```bash
 git clone --branch v1.0 https://github.com/AbrahamPaulJ/lerobot-qnx && cd lerobot-qnx
-scripts/setup.sh                              # about 20 minutes on a fresh Ubuntu 24.04
+scripts/setup.sh                              # from a fresh Ubuntu 24.04
 scripts/up-slm.sh                             # robot simulator on the host + SLM (armd, 2 x policyd) on QNX
 python3 sim/run_episodes.py --episodes 1      # one episode; success is read from armd's own status page
 ```
@@ -65,7 +65,7 @@ Then, on the target, `cat /dev/robot/arm0` shows armd's live status page. Its fi
 
 ```
 lerobot-qnx armd   episode 9   tick 130 (2.60 s)   mode RUN
-policy : chunks accepted 4, refused 1; latency 26 ticks (avg 25.8); last inference 406 ms; chunk age 26/100; ensemble 2; producer pid 3629079 (switches 0)
+policy : chunks accepted 4, refused 1; latency 26 ticks (avg 25.8); chunk age 26/100; ensemble 2; producer pid 3629079 (switches 0)
 safety : held 0 ticks; rate-clamped 3 joint steps; robot-link timeouts 1; loop overruns 0
 ```
 
@@ -163,7 +163,7 @@ echo reset 1004 > /dev/robot/arm0
 Duration: 8:00
 
 The policy (`policyd`, normal priority) loops: `MsgSend(ARM_GET_OBS)` → camera frame → inference →
-`MsgSend(ARM_PUT_CHUNK)`. Inference takes about half a second, so by the time a chunk arrives, the world has moved on
+`MsgSend(ARM_PUT_CHUNK)`. A chunk arrives about 25 control ticks after its observation, so by the time a chunk arrives, the world has moved on
 by about 25 ticks. Two rules make this work:
 
 1. **Align**: action *k* of a chunk computed from the observation at tick *t0* is meant for tick *t0 + k*. armd

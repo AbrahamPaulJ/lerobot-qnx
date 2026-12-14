@@ -36,9 +36,9 @@ emulated servos): see [What is real and what is not](#what-is-real-and-what-is-n
 
 | Criterion | Where it is answered | Code |
 |---|---|---|
-| Technological Implementation | Ten QNX mechanisms, each with its file, its reason and the test that shows it ([How it works](#how-it-works)). 79 checks on the QNX target ([`results/tests_on_target.txt`](results/tests_on_target.txt)). `make check` recomputes this page's numbers from raw logs | resource manager [`io_read`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L576-L588), [`io_write`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L590-L613); timer-pulse loop [`control_thread`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L424-L480); kernel sender identity [`policy_msg`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L484-L540); abilities lock [`lq_lock_abilities`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/lq_secure.h#L32-L44) |
+| Technological Implementation | Ten QNX mechanisms, each with its file and its reason, and the test that shows it where there is one ([How it works](#how-it-works)). 79 checks on the QNX target ([`results/tests_on_target.txt`](results/tests_on_target.txt)). `make check` recomputes this page's numbers from raw logs | resource manager [`io_read`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L576-L588), [`io_write`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L590-L613); timer-pulse loop [`control_thread`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L424-L480); kernel sender identity [`policy_msg`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L484-L540); abilities lock [`lq_lock_abilities`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/lq_secure.h#L32-L44) |
 | Design | One command to set up, checked on a fresh install. The failure paths are the demo: kill, overload, silent bus. The operator has `stop` and `run`. The limits are stated ([What is real](#what-is-real-and-what-is-not)) | [`scripts/setup.sh`](scripts/setup.sh), [`tests/bus-faults.sh`](tests/bus-faults.sh), [`enter_fault`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L220-L231) |
-| Potential Impact | QNX is packaging LeRobot itself ([qnx-ports/aports#846](https://github.com/qnx-ports/aports/pull/846), label `high`). This is the part that comes after the port: running such a policy without letting it endanger the robot. Two issues filed on QNX's ONNX Runtime package, a codelab, a DynamixelSDK port recipe | [`docs/REUSE.md`](docs/REUSE.md): what a robotics team takes, file by file |
+| Potential Impact | QNX is packaging LeRobot itself ([qnx-ports/aports#846](https://github.com/qnx-ports/aports/pull/846), label `high`). This is the part that comes after the port: running such a policy without letting it endanger the robot. Two issues filed on QNX's ONNX Runtime package, and a codelab | [`docs/REUSE.md`](docs/REUSE.md): what a robotics team takes, file by file |
 | Innovation & AI Creativity | A learned robot policy doing its task on QNX, with the latency finding below: the same policy goes from 76% to 0 to 4% when it is bolted onto a 50 Hz loop naively, and back to 76% on QNX with armd | ensembling and limits [`control_step`](https://github.com/AbrahamPaulJ/lerobot-qnx/blob/v1.0/src/armd.c#L331-L422); the policy process [`policyd.c`](src/policyd.c) |
 
 ## Why a real-time controller, in one finding
@@ -114,7 +114,7 @@ modelled on those ideas; **nothing here is certified or safety-rated**, and the 
 
 | # | Rule | In robot-safety words (modelled on, not certified) | Checked by (`tools/check_invariants.py`) | 200-fault campaign |
 |---|---|---|---|---|
-| 1 | No command moves a joint faster than its servo (0.063 or 0.096 rad per tick) | speed limiting on every axis | `speed` | 0 |
+| 1 | No command moves a joint faster than its servo (0.063 or 0.096 rad per tick; a gripper 0.25 of its normalised range) | speed limiting on every axis | `speed` | 0 |
 | 2 | Nothing moves while armd holds, is stopped or is faulted | a category 2 stop: a controlled stop with power kept on the actuators, the position held at a standstill | `frozen` | 0 |
 | 3 | Every bus fault (servo overload, silent bus) puts the arm in FAULT | a stop on a detected fault, and a safe hold when the servo bus is lost | `caught` | 0 |
 | 4 | FAULT is left only after the operator writes `run` | a manual reset: the fault clearing does not restart motion by itself | `operator` | 0 |
@@ -136,18 +136,22 @@ $ make check
 verify: recomputed from the per-tick logs, identical to the committed summary.json
 doctored logs caught: 7 of 7
 claims: ... values recomputed from raw files ... all backed
+code links: ... all point at the function they name
 ```
 
-`make check` needs Python 3 and numpy, and runs on every push (`.github/workflows/check.yml`). It does three things:
+`make check` needs Python 3 and numpy, and runs on every push (`.github/workflows/check.yml`). It does four things:
 
 1. **Reruns the safety checker** on the per-tick logs of all 200 campaign runs and fails if the result differs from
    the committed summary.
 2. **Tampers with real logs** (a joint that jumps, a command that creeps during FAULT, an overload that never
    reaches FAULT, a second FAULT exit, the cube through the table, the cube off the table, an old-format log) and
-   fails unless the checker catches all seven.
+   fails unless the checker catches all seven. An eighth case tampers with a run's record (only one policy back
+   after a kill) for rule 6.
 3. **Recomputes every result number on this page and in [`docs/RESULTS.md`](docs/RESULTS.md)** from the raw files
    and fails if a page says anything else, or contains a result number with no raw file behind it
    (`tools/claims.py`, sentences in `tools/claims_text.py`).
+4. **Checks the code links** in the judges' table: each must point at the lines of the function it names
+   (`tools/permalinks.py`).
 
 What it cannot do: run the 79 on-target checks. They need a QNX target, and QNX's licence keeps QNX out of public
 CI. Their captured output is in [`results/tests_on_target.txt`](results/tests_on_target.txt); rerun them with
@@ -163,7 +167,8 @@ emulator of the protocol). No QNX board and no physical arm were used; we had ne
   written and **not tested on hardware**.
 - QNX runs in QEMU with KVM. Inference is CPU-only. The policy stops working above about 30 ticks of latency even
   with ensembling, so a real board's inference speed decides whether this model fits.
-- The second policy (peg insertion) runs with no code change (`MODEL=insertion.onnx scripts/up-slm.sh`) but scores
+- The second policy (peg insertion) runs with no code change (export it, start the simulator with the insertion
+  task, `MODEL=insertion.onnx scripts/up-slm.sh`; `scripts/rerun-servo.sh` has the steps) but scores
   0/20 on QNX and 4/20 on the host (its own model card reports 20.6%).
 - The policy process is contained by QNX abilities it locks itself, and by running unprivileged under SLM. The
   on-target test also prints what that does not cover: a non-root process can still raise its own priority within

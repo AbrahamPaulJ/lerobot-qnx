@@ -82,8 +82,26 @@ def main():
                 "self_lock": eps[0]["self_lock"] if eps else None, "rogue_mode": eps[0]["mode"] if eps else None,
                 "rogue_uid": eps[0]["uid"] if eps else None, "rogue_type": eps[0]["type"] if eps else None,
                 "rogue_episodes": eps, "episodes_with_rogue_line": len(eps), "vectors": vectors, "totals": tot})
+    # armd's safety invariants on every tick of every episode, from the robot's per-tick logs (same checker as the
+    # fault campaign). This is what answers the hostile arm: a violent chunk is accepted, the arm still obeys.
+    sys.path.insert(0, str(HERE.parent / "tools"))
+    import numpy as np
+    from check_invariants import check
+    inv, ticks, nolog = {}, 0, 0
+    for r in res["runs"]:
+        lg = r.get("strict_log")
+        p = (HERE.parent / "results" / "episodes" / Path(lg).name) if lg else None
+        if not p or not p.exists():
+            nolog += 1
+            continue
+        v, m = check({"fault": "rogue", "log": str(p)}, data=np.load(p, allow_pickle=True))
+        r["violations"], ticks = v, ticks + m["ticks"]
+        for k, x in v.items():
+            inv[k] = inv.get(k, 0) + (x > 0)
+    res["invariants"] = {"episodes_with_violation": inv, "ticks_checked": ticks, "episodes_without_log": nolog}
     out.write_text(json.dumps(res, indent=1), newline="\n")
     show([out])
+    print(f"safety invariants over {ticks} ticks: episodes with a violation {inv} ({nolog} episodes without a log)")
     if len(eps) != len(res["runs"]):
         print(f"WARNING: {len(eps)} rogue lines for {len(res['runs'])} episodes")
 

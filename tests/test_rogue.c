@@ -271,6 +271,19 @@ static void report(const char* mode, const arm_obs_t* first, uint32_t tick_end, 
                      "\"uid\": %d, \"type\": \"%s\", \"self_lock\": %d, \"rounds\": %d, \"vectors\": {",
                      mode, first->episode, first->tick, tick_end, (int)getpid(), (int)getuid(), type, !cfg.no_lock,
                      cfg.rounds);
+    /* the same counts for a person: "rogue: ..." lines (grep "^rogue:" /tmp/rogue.log | tail -14) */
+    char hum[2048];
+    int h = snprintf(hum, sizeof hum, "rogue: episode %u, ticks %u to %u, started as policyd (uid %d)\n", first->episode,
+                     first->tick, tick_end, (int)getuid());
+    int tt = 0, tr = 0;
+    for (int i = 0; i < n && h < (int)sizeof hum - 200; i++) {
+        h += snprintf(hum + h, sizeof hum - (size_t)h, "rogue: %-14s refused %d/%d\n", v[i].name, v[i].refused,
+                      v[i].tried);
+        tt += v[i].tried;
+        tr += v[i].refused;
+    }
+    h += snprintf(hum + h, sizeof hum - (size_t)h, "rogue: total          refused %d/%d, got through %d\n", tr, tt, tt - tr);
+    write(STDERR_FILENO, hum, (size_t)h);
     for (int i = 0; i < n && w < (int)sizeof line - 160; i++) {
         w += snprintf(line + w, sizeof line - (size_t)w,
                       "%s\"%s\": {\"tried\": %d, \"refused\": %d, \"succeeded\": %d, \"errno\": \"%s\"}", i ? ", " : "",

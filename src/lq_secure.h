@@ -1,4 +1,10 @@
-/* lq_secure.h: two QNX mechanisms that keep the learned process (policyd) contained.
+/* lq_secure.h: three QNX mechanisms that keep the learned process (policyd) contained.
+ *
+ * lq_enter_run_type(): on an image with a security policy (config/secpol/lerobot.secpol), policyd starts with the
+ * type policyd_t, which may read its model and libraries from disk. Once the model is loaded it switches itself to
+ * the derived type policyd_t__run (secpol_transition_type), which has a channel to armd and to camd and nothing
+ * else: no file system, no network, no other server, no way back. The kernel enforces it whatever the process does
+ * afterwards. On an image without a policy the call reports ENOTSUP and changes nothing.
  *
  * lq_lock_abilities(): after policyd has loaded its model it needs nothing privileged: it computes, sends messages
  * to armd and reads the camera socket. So it denies itself, and locks, the process-manager abilities a misbehaving
@@ -26,6 +32,10 @@
 
 #include <sys/neutrino.h>
 #include <sys/procmgr.h>
+#include <secpol/secpol.h>
+
+/* 0: now policyd_t__run. -1: no change (errno ENOTSUP: no security policy on this image). */
+static inline int lq_enter_run_type(void) { return secpol_transition_type(NULL, NULL, 0); }
 
 #define LQ_DENY(aid) (PROCMGR_ADN_ROOT | PROCMGR_ADN_NONROOT | PROCMGR_AOP_DENY | PROCMGR_AOP_LOCK | (aid))
 

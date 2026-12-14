@@ -9,7 +9,7 @@ OUT=~/lerobot-qnx/bin
 qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -I$Q/src $Q/tests/test_armd.c -o $OUT/test_armd -lsocket -lm
 qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -Wno-unused-parameter -I$Q/src $Q/src/armd.c $Q/src/dxl.c -o $OUT/armd -lsocket -lm
 qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -I$Q/src $Q/tests/test_dxl.c $Q/src/dxl.c -o $OUT/test_dxl -lsocket
-qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -I$Q/src $Q/tests/test_secure.c -o $OUT/test_secure -lsocket
+qcc -Vgcc_ntox86_64 -std=gnu11 -O2 -Wall -Wextra -I$Q/src $Q/tests/test_secure.c -o $OUT/test_secure -lsocket -lsecpol
 $VM ssh 'mkdir -p /data/lerobot/tests'
 $VM put $OUT/test_armd /data/lerobot/tests/
 $VM put $OUT/armd /data/lerobot/tests/armd
@@ -21,7 +21,10 @@ $VM ssh 'cd /data/lerobot/tests
   tp=$!   # only the test instance: the live armd keeps running
   sleep 1; ./test_armd /dev/robot/test0 7100; rc=$?
   echo "== policyd containment (lq_secure.h: abilities locked, MsgSend timeouts)"
-  ./test_secure /dev/robot/test0 || rc=1
+  cap=$(sed -n "s/.*procnto.* -P \([0-9]*\).*/\1/p" /proc/boot/.script 2>/dev/null | head -1)
+  [ -n "$cap" ] || cap=$(pidin -p 1 arg 2>/dev/null | sed -n "s/.* -P \([0-9]*\).*/\1/p" | head -1)
+  echo "   image: procnto -P ${cap:-default}"
+  ./test_secure /dev/robot/test0 $cap || rc=1
   kill $tp
   echo "== Dynamixel Protocol 2.0 (src/dxl.c)"
   ./test_dxl | tail -1; [ $? = 0 ] && ./test_dxl >/dev/null || rc=1

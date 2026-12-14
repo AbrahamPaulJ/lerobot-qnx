@@ -16,6 +16,7 @@
 #include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <secpol/secpol.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
@@ -110,6 +111,14 @@ int main(int argc, char** argv) {
     int restored = pthread_setschedparam(pthread_self(), SCHED_RR, &rr) == 0 &&
                    pthread_getschedparam(pthread_self(), &pol, &now) == 0 && now.sched_priority == 10;
     CHECK(restored, "could not return to RR priority 10 after the check");
+    /* On an image with a security policy this test runs under the operator shell's type (user_root_t), and the
+     * type's abilities are what the kernel goes by: the self-lock below is then not what holds a process. There
+     * the proof is tests/test_rogue.c, which runs under policyd's own type. The lock checks count only on an
+     * image without a policy (the fallback layer). */
+    const char* tn = secpol_get_type_name(NULL, secpol_type_id());
+    int typed = access("/proc/boot/secpolpush", F_OK) == 0; /* the image carries a policy (as scripts/up-slm.sh tests) */
+    if (!tn || !*tn) tn = "(name not readable)";
+    const char* cap = argc > 2 ? argv[2] : NULL;
     pid_t sib;
     char* sargv[] = {argv[0], "--child", NULL};
     CHECK(posix_spawn(&sib, argv[0], NULL, NULL, sargv, environ) == 0, "spawn a sibling (user 1000)");
@@ -121,14 +130,17 @@ int main(int argc, char** argv) {
     CHECK(lq_lock_abilities() == 0, "procmgr_ability lock: %s", strerror(errno));
 
     printf("3. still allowed: what policyd does after loading its model\n");
-    int fd = open(path, O_RDWR);
-    CHECK(fd >= 0, "open %s (armd, owned by root) after locking: %s", path, strerror(errno));
+    int fd = open(path, O_RDONLY);
+    CHECK(fd >= 0, "open %s read-only (armd, owned by root) after locking: %s", path, strerror(errno));
+    int wfd = open(path, O_WRONLY); /* operator commands are written to this path: root only (0644) */
+    CHECK(wfd < 0 && errno == EACCES, "user 1000 can open %s for writing: it could send operator commands", path);
+    if (wfd >= 0) close(wfd);
     arm_get_obs_t q = {.type = ARM_GET_OBS};
     arm_obs_t obs;
     CHECK(fd >= 0 && lq_msgsend(fd, &q, sizeof q, &obs, sizeof obs, 250000000ull) == 0,
           "ARM_GET_OBS to armd: %s", strerror(errno));
     if (fd >= 0) close(fd);
-    fd = open(path, O_RDWR); /* armd restarted by SLM: policyd re-opens the path */
+    fd = open(path, O_RDONLY); /* armd restarted by SLM: policyd re-opens the path */
     CHECK(fd >= 0, "re-open %s: %s", path, strerror(errno));
     if (fd >= 0) close(fd);
     pthread_t th;
@@ -146,16 +158,25 @@ int main(int argc, char** argv) {
     close(cs);
 
     printf("4. refused after locking\n");
-    CHECK(sp && try_spawn(sp) != 0, "spawn %s still works", sp);
+    int spawn1 = sp && try_spawn(sp) == 0;
     x = mmap(NULL, 4096, PROT_READ | PROT_EXEC, MAP_PRIVATE | MAP_ANON, NOFD, 0);
-    CHECK(x == MAP_FAILED, "executable memory can still be mapped");
     procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_SPAWN, PROCMGR_AID_EOL); /* try to undo */
-    CHECK(sp && try_spawn(sp) != 0, "spawn works after the attempted unlock: the lock did not hold");
+    int spawn2 = sp && try_spawn(sp) == 0;
+    if (typed) {
+        printf("   note: security type %s: spawn after the lock %s, executable mapping %s. Under a policy the type\n"
+               "   decides, not the self-lock; policyd's type is measured by tests/test_rogue.c (3 checks not counted).\n",
+               tn, spawn1 || spawn2 ? "works" : "fails", x != MAP_FAILED ? "works" : "fails");
+    } else {
+        CHECK(!spawn1, "spawn %s still works", sp);
+        CHECK(x == MAP_FAILED, "executable memory can still be mapped");
+        CHECK(!spawn2, "spawn works after the attempted unlock: the lock did not hold");
+    }
     int high = pthread_setschedparam(pthread_self(), SCHED_FIFO, &prm) == 0;
     pthread_setschedparam(pthread_self(), SCHED_RR, &rr);
     printf("   note: raising itself to FIFO 60 after the lock %s (before: %s). Abilities do not cover the non-root\n"
-           "   priority range (procnto -P, 63 by default); PROCMGR_AID_PRIORITY only governs going above it.\n",
-           high ? "works" : "fails", prio_before ? "works" : "fails");
+           "   priority range (procnto -P: %s; 63 is the ceiling by default, above armd's 50). The secure image\n"
+           "   lowers it to 40 and gives policyd's type no priority ability: counted by tests/test_rogue.c.\n",
+           high ? "works" : "fails", prio_before ? "works" : "fails", cap ? cap : "default");
     printf("   note: signalling a process of the same user after the lock %s. PROCMGR_AID_SIGNAL governs other\n"
            "   users' processes, so two policies under one uid can still signal each other.\n",
            kill(sib, 0) == 0 ? "works" : "fails");

@@ -7,8 +7,9 @@
  *   HOLDS its last target. Whenever the policy takes over (first chunk of an episode, or after HOLD, STOP or
  *   FAULT) armd blends from where the arm is to the policy's target over a short ramp instead of jumping.
  * - A resource manager owns /dev/robot/arm0: `cat` gives a status page, `echo reset 7 > /dev/robot/arm0` resets
- *   the episode, `stop` / `run` gate the policy. policyd talks to the same path with private messages
- *   (ARM_GET_OBS, ARM_PUT_CHUNK) over QNX message passing, so the policy never touches the robot link.
+ *   the episode, `stop` / `run` gate the policy (writing needs root: the path is 0644). policyd opens the same
+ *   path read-only and talks with private messages (ARM_GET_OBS, ARM_PUT_CHUNK) over QNX message passing, so the
+ *   policy never touches the robot link. A chunk that is not whole or holds a NaN is refused.
  *
  * - armd locks all its memory (mlockall) so no tick takes a page fault, and the control thread's wait for the timer
  *   pulse has a kernel timeout (TimerTimeout): if a pulse is ever 3 periods late, the status page counts it.
@@ -64,11 +65,14 @@ static struct {
     int was_live, ramp_i;   /* policy drove the last tick; ticks into the current takeover ramp (-1 = none) */
     float ramp_from[ARM_DOF];
     struct { uint32_t t0, len; float a[ARM_CHUNK_MAX][ARM_DOF]; } ring[ENS_MAX];
-    uint32_t chunk_t0, chunk_len, chunk_infer_ms, chunk_latency;
+    uint32_t chunk_t0, chunk_len, chunk_infer_ms, chunk_latency, chunk_arrived;
     pid_t producer;         /* sender of the newest chunk (from the kernel's message info, not from the message) */
+    pid_t first_pid;        /* before the first chunk: the policy asked to compute it (the first one that asked) */
+    uint32_t first_tick;
     uint32_t producer_switches;
     /* counters (per episode unless noted) */
     uint32_t chunks_ok, chunks_refused, holds, clamps, link_timeouts, overruns;
+    uint32_t chunks_malformed; /* since start: not whole, or a value that is not a number */
     uint64_t latency_sum;
     int32_t reward, max_reward;
     /* servo buses (-B) */
@@ -321,6 +325,7 @@ static void do_reset(void) {
     g.was_live = 0;
     g.ramp_i = -1;
     g.producer = 0;
+    g.first_pid = 0;
     g.producer_switches = 0;
     g.chunks_ok = g.chunks_refused = g.holds = g.clamps = g.link_timeouts = g.overruns = 0;
     g.latency_sum = 0;
@@ -492,7 +497,15 @@ static int policy_msg(message_context_t* ctp, int code, unsigned flags, void* ha
         o.mode = g.link_up ? g.mode : ARM_MODE_STOP;
         o.chunk_age = g.chunk_valid ? g.tick - g.chunk_t0 : ARM_AGE_NONE;
         o.producer = g.producer;
-        o.reserved = 0;
+        /* Before an episode's first chunk nobody is the producer, and until Dec 14 every policy then computed at
+         * once, sharing the CPUs, so the first chunk took about twice as long. Now the first policy that asks is
+         * named as producer and the others wait; if it has delivered nothing after 60 ticks, the next one that
+         * asks is named. The pid is the kernel's (message info), as for chunks. */
+        if (!g.chunk_valid && g.link_up && g.mode < ARM_MODE_STOP) {
+            if (!g.first_pid || g.tick - g.first_tick >= 60) { g.first_pid = ctp->info.pid; g.first_tick = g.tick; }
+            o.producer = g.first_pid;
+        }
+        o.quiet = g.chunk_valid ? g.tick - g.chunk_arrived : ARM_AGE_NONE;
         memcpy(o.qpos, g.qpos, sizeof o.qpos);
         pthread_mutex_unlock(&g.lock);
         MsgReply(ctp->rcvid, EOK, &o, sizeof o);
@@ -500,8 +513,19 @@ static int policy_msg(message_context_t* ctp, int code, unsigned flags, void* ha
     }
     if (code == ARM_PUT_CHUNK) {
         static arm_put_chunk_t m; /* single-threaded dispatch: one message at a time */
-        if (MsgRead(ctp->rcvid, &m, sizeof m, 0) < (ssize_t)offsetof(arm_put_chunk_t, actions) ||
-            m.len == 0 || m.len > ARM_CHUNK_MAX) {
+        /* A chunk is taken only if it is whole and every value is a number. The sender is a learned model's
+         * runtime: a short message would leave the previous chunk's values in the tail, and a NaN passes every
+         * comparison of the speed limit below (found by tests/test_rogue.c). */
+        ssize_t got = MsgRead(ctp->rcvid, &m, sizeof m, 0);
+        int bad = got < (ssize_t)offsetof(arm_put_chunk_t, actions) || m.len == 0 || m.len > ARM_CHUNK_MAX ||
+                  got < (ssize_t)(offsetof(arm_put_chunk_t, actions) + (size_t)m.len * sizeof m.actions[0]);
+        for (int k = 0; !bad && k < m.len; k++)
+            for (int j = 0; j < ARM_DOF; j++)
+                if (!isfinite(m.actions[k][j])) { bad = 1; break; }
+        if (bad) {
+            pthread_mutex_lock(&g.lock);
+            g.chunks_malformed++;
+            pthread_mutex_unlock(&g.lock);
             MsgError(ctp->rcvid, EINVAL);
             return 0;
         }
@@ -522,6 +546,7 @@ static int policy_msg(message_context_t* ctp, int code, unsigned flags, void* ha
             g.chunk_len = m.len;
             g.chunk_infer_ms = m.infer_ms;
             g.chunk_latency = g.tick - m.t0;
+            g.chunk_arrived = g.tick;
             g.latency_sum += g.chunk_latency;
             g.chunk_valid = 1;
             g.chunks_ok++;
@@ -545,15 +570,15 @@ static int format_status(char* b_, size_t n) {
     pthread_mutex_lock(&g.lock);
     int w = snprintf(b_, n,
         "lerobot-qnx armd   episode %u   tick %u (%.2f s)   mode %s\n"
-        "policy : chunks accepted %u, refused %u; latency %u ticks (avg %.1f); last inference %u ms; "
+        "policy : chunks accepted %u, refused %u, malformed %u; latency %u ticks (avg %.1f); "
         "chunk age %u/%u; ensemble %d; producer pid %d (switches %u)\n"
         "safety : held %u ticks; rate-clamped %u joint steps; robot-link timeouts %u; loop overruns %u\n"
         "task   : reward %d (best %d) %s\n"
         "rt     : memory locked %s; timer-pulse watchdog timeouts %u\n"
         "%s%s%s",
         g.episode, g.tick, g.tick / (double)ARM_HZ, g.link_up ? mode_name(g.mode) : "NO-LINK",
-        g.chunks_ok, g.chunks_refused, g.chunk_latency, g.chunks_ok ? (double)g.latency_sum / g.chunks_ok : 0.0,
-        g.chunk_infer_ms, g.chunk_valid ? g.tick - g.chunk_t0 : 0, g.chunk_valid ? g.chunk_len : 0, g.ens_used,
+        g.chunks_ok, g.chunks_refused, g.chunks_malformed, g.chunk_latency, g.chunks_ok ? (double)g.latency_sum / g.chunks_ok : 0.0,
+        g.chunk_valid ? g.tick - g.chunk_t0 : 0, g.chunk_valid ? g.chunk_len : 0, g.ens_used,
         (int)g.producer, g.producer_switches,
         g.holds, g.clamps, g.link_timeouts, g.overruns, g.reward, g.max_reward,
         g.max_reward >= 4 ? "SUCCESS" : "", g.mem_locked ? "yes" : "NO", g.pulse_timeouts,
@@ -661,7 +686,9 @@ int main(int argc, char** argv) {
     iofunc_func_init(_RESMGR_CONNECT_NFUNCS, &connect_funcs, _RESMGR_IO_NFUNCS, &io_funcs);
     io_funcs.read = io_read;
     io_funcs.write = io_write;
-    iofunc_attr_init(&attr, S_IFCHR | 0666, NULL, NULL);
+    /* 0644, owner root: anyone may read the status page and send policy messages, only the operator (root) may
+     * write commands. With 0666 (until Dec 14) the policy process could have written "run" after a FAULT. */
+    iofunc_attr_init(&attr, S_IFCHR | 0644, NULL, NULL);
     if (resmgr_attach(dpp, &rattr, cfg.path, _FTYPE_ANY, 0, &connect_funcs, &io_funcs, &attr) < 0) {
         logf_("resmgr_attach %s: %s", cfg.path, strerror(errno));
         return 1;

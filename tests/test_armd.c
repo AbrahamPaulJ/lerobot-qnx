@@ -126,8 +126,9 @@ int main(int argc, char** argv) {
     arm_obs_t o = obs();
     CHECK(o.episode == ep0 + 1, "episode %u, expected %u", o.episode, ep0 + 1);
     CHECK(o.mode == ARM_MODE_WAIT, "mode %u, expected WAIT", o.mode);
-    CHECK(o.producer == 0 && o.chunk_age == ARM_AGE_NONE, "producer %d / chunk age %u before any chunk", o.producer,
-          o.chunk_age);
+    /* before any chunk, the first policy that asks is named to compute it (here: this test) */
+    CHECK(o.producer == getpid() && o.chunk_age == ARM_AGE_NONE, "producer %d / chunk age %u before any chunk",
+          o.producer, o.chunk_age);
     int ok = 1;
     for (int t = 0; t < 10; t++) for (int j = 0; j < ARM_DOF; j++) ok &= near(targets[t][j], start_pose[j]);
     CHECK(ok, "targets moved before any chunk");

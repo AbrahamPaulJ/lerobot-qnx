@@ -1,17 +1,18 @@
 /* policyd: the learned half of lerobot-qnx.
  *
  * Loop forever: ask armd for the current observation (ARM_GET_OBS over QNX message passing on /dev/robot/arm0),
- * grab a camera frame, run the exported LeRobot policy (ONNX Runtime C API), and hand the 100-step action chunk
+ * ask camd for a camera frame (CAM_GET_FRAME on /dev/robot/cam0), run the exported LeRobot policy (ONNX Runtime C API), and hand the 100-step action chunk
  * back to armd (ARM_PUT_CHUNK) tagged with the observation's tick. armd decides which action of the chunk to use
  * at each 20 ms tick, so policyd may be slow, may stall, may crash: the arm holds and the task resumes when a new
- * chunk arrives. Runs at normal priority, below armd's control loop. Once the model is loaded it denies and locks
+ * chunk arrives. Runs at normal priority, below armd's control loop. It has no network and, once the model is loaded,
+ * no file system: it switches to the security type policyd_t__run (two channels: armd, camd), then denies and locks
  * the process-manager abilities it does not need (spawn, fork, setuid, executable mappings, I/O, physical memory and
- * more: lq_secure.h), and every message to armd has a kernel timeout (TimerTimeout).
+ * more: lq_secure.h). Every message to armd and camd has a kernel timeout (TimerTimeout).
  *
  * Plain C on purpose: ONNX Runtime from QNX's apk repo carries its own libc++; a C caller avoids mixing two C++
  * runtimes in one process.
  *
- * usage: policyd -m act.onnx [-c cam_ip] [-C cam_port] [-t threads] [-P prio] [-S extra_ms] [-n max_chunks] [-O]
+ * usage: policyd -m act.onnx [-t threads] [-P prio] [-S extra_ms] [-n max_chunks] [-T takeover_ticks] [-O]
  *   -O: optimise the model graph once and save it as <model>.opt (later starts load it, much faster)
  */
 #include <errno.h>
@@ -23,31 +24,23 @@
 #include <time.h>
 #include <unistd.h>
 
-#include <arpa/inet.h>
-#include <netinet/in.h>
-#include <netinet/tcp.h>
 #include <sys/neutrino.h>
-#include <sys/socket.h>
 
 #include <onnxruntime_c_api.h>
 
 #include "lerobot_qnx.h"
 #include "lq_secure.h"
 
-#define CAM_MAGIC 0x434d4147u /* "GAMC" */
-#define IMG_H 480
-#define IMG_W 640
-#define ARM_TIMEOUT_NS 250000000ull /* armd answers at once; no answer in 250 ms means it is stuck */
-
-typedef struct {
-    uint32_t magic, tick, h, w;
-} cam_hdr_t;
+#define IMG_H CAM_H
+#define IMG_W CAM_W
+#define ARM_TIMEOUT_NS 250000000ull  /* armd answers at once; no answer in 250 ms means it is stuck */
+#define CAM_TIMEOUT_NS 2000000000ull /* camd fetches a frame from the camera first */
 
 static const OrtApi* ort;
 static struct {
-    const char *model, *cam_ip;
-    int cam_port, threads, prio, extra_ms, max_chunks, optimize_only, takeover;
-} cfg = {NULL, "192.168.122.1", 7001, 2, 10, 0, 0, 0, 60};
+    const char* model;
+    int threads, prio, extra_ms, max_chunks, optimize_only, takeover;
+} cfg = {NULL, 2, 10, 0, 0, 0, 40};
 
 #define CHECK(expr)                                                                                 \
     do {                                                                                            \
@@ -64,40 +57,26 @@ static double now_ms(void) {
     return ts.tv_sec * 1e3 + ts.tv_nsec / 1e6;
 }
 
-/* ---------------- camera (TCP from the robot side) ---------------- */
+/* ---------------- camera (frames from camd over message passing; policyd has no network) ---------------- */
 
 static int cam_fd = -1;
-static unsigned char frame[IMG_H * IMG_W * 3];
-
-static int read_full(int fd, void* p, size_t n) {
-    unsigned char* b = p;
-    while (n) {
-        ssize_t r = recv(fd, b, n, 0);
-        if (r <= 0) return -1;
-        b += r;
-        n -= (size_t)r;
-    }
-    return 0;
-}
+static struct {
+    cam_frame_hdr_t h;
+    unsigned char px[IMG_H * IMG_W * 3];
+} cam;
+#define frame cam.px
 
 static int cam_grab(uint32_t* tick) {
     for (int attempt = 0; attempt < 2; attempt++) {
-        if (cam_fd < 0) {
-            cam_fd = socket(AF_INET, SOCK_STREAM, 0);
-            struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons((uint16_t)cfg.cam_port)};
-            inet_pton(AF_INET, cfg.cam_ip, &a.sin_addr);
-            int one = 1;
-            setsockopt(cam_fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof one);
-            if (connect(cam_fd, (struct sockaddr*)&a, sizeof a) < 0) { close(cam_fd); cam_fd = -1; return -1; }
-        }
-        uint32_t req = CAM_MAGIC;
-        cam_hdr_t h;
-        if (send(cam_fd, &req, sizeof req, 0) == (ssize_t)sizeof req && read_full(cam_fd, &h, sizeof h) == 0 &&
-            h.magic == CAM_MAGIC && h.h == IMG_H && h.w == IMG_W && read_full(cam_fd, frame, sizeof frame) == 0) {
-            *tick = h.tick;
+        if (cam_fd < 0 && (cam_fd = open(CAM_PATH, O_RDONLY)) < 0) return -1;
+        cam_get_frame_t q = {.type = CAM_GET_FRAME};
+        if (lq_msgsend(cam_fd, &q, sizeof q, &cam, sizeof cam, CAM_TIMEOUT_NS) == 0 && cam.h.magic == CAM_MAGIC &&
+            cam.h.h == IMG_H && cam.h.w == IMG_W) {
+            *tick = cam.h.tick;
             return 0;
         }
-        close(cam_fd);
+        if (errno == EIO) return -1; /* camd is there, the camera is not */
+        close(cam_fd);               /* camd restarted: open its path again */
         cam_fd = -1;
     }
     return -1;
@@ -107,11 +86,9 @@ static int cam_grab(uint32_t* tick) {
 
 int main(int argc, char** argv) {
     int opt;
-    while ((opt = getopt(argc, argv, "m:c:C:t:P:S:n:OT:")) != -1) {
+    while ((opt = getopt(argc, argv, "m:t:P:S:n:OT:")) != -1) {
         switch (opt) {
         case 'm': cfg.model = optarg; break;
-        case 'c': cfg.cam_ip = optarg; break;
-        case 'C': cfg.cam_port = atoi(optarg); break;
         case 't': cfg.threads = atoi(optarg); break;
         case 'P': cfg.prio = atoi(optarg); break;
         case 'S': cfg.extra_ms = atoi(optarg); break;
@@ -119,8 +96,8 @@ int main(int argc, char** argv) {
         case 'O': cfg.optimize_only = 1; break;
         case 'T': cfg.takeover = atoi(optarg); break;
         default:
-            fprintf(stderr, "usage: policyd -m act.onnx [-c cam_ip] [-C cam_port] [-t threads] [-P prio] "
-                            "[-S extra_ms] [-n max_chunks] [-O]\n");
+            fprintf(stderr, "usage: policyd -m act.onnx [-t threads] [-P prio] [-S extra_ms] [-n max_chunks] [-T ticks] "
+                            "[-O]\n");
             return 2;
         }
     }
@@ -155,11 +132,6 @@ int main(int argc, char** argv) {
             cfg.threads, cfg.prio);
     if (cfg.optimize_only) { fprintf(stderr, "policyd: wrote %s\n", opt_path); return 0; }
 
-    /* From here on the process only computes and talks: deny and lock what it does not need (lq_secure.h). */
-    if (lq_lock_abilities() == 0)
-        fprintf(stderr, "policyd: process-manager abilities locked (no spawn, fork, setuid, exec mappings, I/O)\n");
-    else fprintf(stderr, "policyd: procmgr_ability lock failed: %s\n", strerror(errno));
-
     OrtMemoryInfo* mem;
     CHECK(ort->CreateCpuMemoryInfo(OrtArenaAllocator, OrtMemTypeDefault, &mem));
     static float image[3 * IMG_H * IMG_W];
@@ -172,11 +144,24 @@ int main(int argc, char** argv) {
                                               ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &inputs[1]));
     const char* in_names[] = {"image", "state"};
     const char* out_names[] = {"actions"};
+    /* One inference on zeros before the door closes: whatever the runtime allocates, maps or opens on its first
+     * run, it does now, while the process may still read files. */
+    OrtValue* warm = NULL;
+    CHECK(ort->Run(session, NULL, in_names, (const OrtValue* const*)inputs, 2, out_names, 1, &warm));
+    ort->ReleaseValue(warm);
+
+    /* From here on the process only computes and talks to armd and camd. Two layers say so (lq_secure.h):
+     * the security policy's run type (kernel-enforced, cannot be undone), then the ability lock. */
+    if (lq_enter_run_type() == 0) fprintf(stderr, "policyd: security type policyd_t__run (channels: armd, camd)\n");
+    else fprintf(stderr, "policyd: no type change: %s\n", errno == ENOTSUP ? "no security policy on this image" : strerror(errno));
+    if (lq_lock_abilities() == 0)
+        fprintf(stderr, "policyd: process-manager abilities locked (no spawn, fork, setuid, exec mappings, I/O)\n");
+    else fprintf(stderr, "policyd: procmgr_ability lock failed: %s\n", strerror(errno));
 
     int arm = -1, was_active = -1;
     static arm_put_chunk_t put;
     for (int n = 0; cfg.max_chunks == 0 || n < cfg.max_chunks;) {
-        if (arm < 0 && (arm = open(ARM_PATH, O_RDWR)) < 0) { usleep(200000); continue; }
+        if (arm < 0 && (arm = open(ARM_PATH, O_RDONLY)) < 0) { usleep(200000); continue; }
 
         arm_get_obs_t q = {.type = ARM_GET_OBS};
         arm_obs_t obs;
@@ -187,13 +172,18 @@ int main(int argc, char** argv) {
         if (obs.episode == 0 || obs.mode >= ARM_MODE_STOP) { usleep(100000); continue; } /* STOP or FAULT */
 
         /* Hot standby: several policyd may run. Only the producer of the newest chunk keeps computing; the others
-         * wait, model loaded, and take over when the newest chunk gets older than -T ticks (producer dead or
-         * stuck). armd learns the producer from the kernel's message info, so no election protocol is needed. */
+         * wait, model loaded, and take over when no chunk has ARRIVED at armd for -T ticks (producer dead or
+         * stuck). armd learns the producer from the kernel's message info, so no election protocol is needed.
+         * Until Dec 14 the cue was the age of the newest chunk's observation (60 ticks). That age is about twice
+         * the chunk delay even when all is well, so one slow inference woke the standby, two policies then shared
+         * the CPUs, every chunk took twice as long, and both stayed active for good. Arrivals do not have that
+         * trap: with two policies computing, chunks arrive more often, and the one that is not the producer
+         * goes back to waiting. */
         int active = obs.producer == 0 || obs.producer == getpid() ||
-                     (obs.chunk_age != ARM_AGE_NONE && obs.chunk_age >= (uint32_t)cfg.takeover);
+                     (obs.quiet != ARM_AGE_NONE && obs.quiet >= (uint32_t)cfg.takeover);
         if (active != was_active) {
-            fprintf(stderr, "policyd[%d]: %s (producer %d, chunk age %u)\n", getpid(),
-                    active ? "ACTIVE" : "standby", obs.producer, obs.chunk_age);
+            fprintf(stderr, "policyd[%d]: %s (producer %d, last chunk arrived %u ticks ago)\n", getpid(),
+                    active ? "ACTIVE" : "standby", obs.producer, obs.quiet);
             was_active = active;
         }
         if (!active) { usleep(20000); continue; }

@@ -1,0 +1,20 @@
+# Recomputes the numbers in README.md and docs/RESULTS.md from the raw logs in results/ on every push.
+# No QNX here: the QNX licence keeps QNX out of public CI. The on-target checks are run by tests/run-on-target.sh.
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.3.3
+      - run: make check

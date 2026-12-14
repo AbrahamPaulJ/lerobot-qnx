@@ -1,147 +1,143 @@
 1
-00:00:00,350 --> 00:00:03,167
+00:00:00,350 --> 00:00:03,213
 A neural network is steering this robot.
 
 2
-00:00:03,167 --> 00:00:06,617
+00:00:03,213 --> 00:00:06,721
 It is a learned policy from Hugging Face LeRobot,
 
 3
-00:00:06,617 --> 00:00:08,096
+00:00:06,721 --> 00:00:08,224
 and it runs on QNX 8.
 
 4
-00:00:08,096 --> 00:00:12,039
-As far as we could find, no other public entry runs one.
-
-5
-00:00:12,039 --> 00:00:13,518
+00:00:08,224 --> 00:00:09,728
 The arm is simulated.
 
-6
-00:00:13,518 --> 00:00:16,969
+5
+00:00:09,728 --> 00:00:13,235
 Everything that decides how it moves runs on QNX.
 
-7
-00:00:25,410 --> 00:00:26,193
+6
+00:00:21,676 --> 00:00:22,459
 Late first.
 
-8
-00:00:26,193 --> 00:00:30,465
+7
+00:00:22,459 --> 00:00:26,731
 This policy succeeds 38 times in 50 when the simulator waits
 
-9
-00:00:30,465 --> 00:00:30,964
+8
+00:00:26,731 --> 00:00:27,230
 for it.
 
-10
-00:00:30,964 --> 00:00:35,378
+9
+00:00:27,230 --> 00:00:31,644
 Beside a 50 Hz loop, its answers arrive about 25 control ticks
 
-11
-00:00:35,378 --> 00:00:39,294
+10
+00:00:31,644 --> 00:00:35,560
 late, and the naive way it succeeds 0 to 2 times in 50.
 
-12
-00:00:39,294 --> 00:00:43,779
+11
+00:00:35,560 --> 00:00:40,045
 So armd stamps every action chunk with the tick it was observed
 
-13
-00:00:43,779 --> 00:00:45,702
+12
+00:00:40,045 --> 00:00:41,968
 at, and blends the overlap.
 
-14
-00:00:45,702 --> 00:00:47,767
+13
+00:00:41,968 --> 00:00:44,033
 On QNX, over the servo buses:
 
-15
-00:00:47,767 --> 00:00:48,407
+14
+00:00:44,033 --> 00:00:44,673
 37 of 50.
 
-16
-00:00:49,257 --> 00:00:52,845
+15
+00:00:45,523 --> 00:00:49,111
 A 50 Hz controller at FIFO priority 50 owns the arm.
 
-17
-00:00:52,845 --> 00:00:55,467
+16
+00:00:49,111 --> 00:00:51,733
 The policy is an unprivileged process.
 
-18
-00:00:55,467 --> 00:00:59,539
+17
+00:00:51,733 --> 00:00:55,805
 It reaches the controller and the camera driver through QNX
 
-19
-00:00:59,539 --> 00:01:03,817
+18
+00:00:55,805 --> 00:01:00,083
 message passing, and the kernel's security policy closes every
 
-20
-00:01:03,817 --> 00:01:06,025
+19
+00:01:00,083 --> 00:01:02,291
 other way out we tried, but one.
 
-21
-00:01:06,875 --> 00:01:07,598
+20
+00:01:03,141 --> 00:01:03,864
 Dead next.
 
-22
-00:01:07,598 --> 00:01:11,213
+21
+00:01:03,864 --> 00:01:07,479
 On the QNX target, kill the active policy process.
 
-23
-00:01:11,213 --> 00:01:15,407
+22
+00:01:07,479 --> 00:01:11,673
 armd learns which process sent each chunk from the kernel.
 
-24
-00:01:15,407 --> 00:01:18,299
+23
+00:01:11,673 --> 00:01:14,565
 The standby, already loaded, takes over.
 
-25
-00:01:18,299 --> 00:01:21,552
+24
+00:01:14,565 --> 00:01:17,818
 SLM restarts the dead one as the new standby.
 
-26
-00:01:22,402 --> 00:01:26,162
+25
+00:01:18,668 --> 00:01:22,428
 Now kill whichever policy is active, again and again.
 
-27
-00:01:26,162 --> 00:01:30,278
+26
+00:01:22,428 --> 00:01:26,544
 This run, replayed from its per-tick log, takes two kills,
 
-28
-00:01:30,278 --> 00:01:32,619
+27
+00:01:26,544 --> 00:01:28,885
 and the cube still changes hands.
 
-29
-00:01:32,619 --> 00:01:34,180
+28
+00:01:28,885 --> 00:01:30,446
 Over 20 such episodes:
 
-30
-00:01:34,180 --> 00:01:38,295
+29
+00:01:30,446 --> 00:01:34,561
 35 kills, 0 safety violations, and the task done 14 times.
 
-31
-00:01:39,145 --> 00:01:40,018
+30
+00:01:35,411 --> 00:01:36,284
 Hostile last.
 
-32
-00:01:40,018 --> 00:01:44,046
+31
+00:01:36,284 --> 00:01:40,312
 This process starts exactly as the policy does and loads the
 
-33
-00:01:44,046 --> 00:01:44,785
+32
+00:01:40,312 --> 00:01:41,051
 real model.
 
-34
-00:01:44,785 --> 00:01:46,463
+33
+00:01:41,051 --> 00:01:42,729
 Then it tries to get out:
 
-35
-00:01:46,463 --> 00:01:50,156
+34
+00:01:42,729 --> 00:01:46,422
 open the servo bus, kill the controller, start a shell,
 
-36
-00:01:50,156 --> 00:01:53,714
+35
+00:01:46,422 --> 00:01:49,980
 climb above the control loop's priority, become root.
 
-37
-00:01:53,714 --> 00:01:56,937
+36
+00:01:49,980 --> 00:01:53,203
 12 ways, again and again, during a real episode.

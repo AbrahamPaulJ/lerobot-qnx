@@ -8,7 +8,7 @@ readable file).
 
 [![check: numbers recomputed from raw logs](https://github.com/AbrahamPaulJ/lerobot-qnx/actions/workflows/check.yml/badge.svg)](https://github.com/AbrahamPaulJ/lerobot-qnx/actions/workflows/check.yml) ![QNX 8.0](https://img.shields.io/badge/QNX-8.0-1f6feb) ![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue) ![200 planned faults: 0 safety violations](https://img.shields.io/badge/200_planned_faults-0_safety_violations-2ea043) ![rogue policy: 11 of 12 escape routes refused](https://img.shields.io/badge/rogue_policy-11_of_12_escape_routes_refused-2ea043) ![77 checks on the QNX target](https://img.shields.io/badge/on_the_QNX_target-77_checks-2ea043)
 
-**Demo video (2:48): YOUTUBE_URL_PLACEHOLDER** · **[Replay site](https://lerobot-qnx.longtail-apps.workers.dev)** · [Results](docs/RESULTS.md) · [Design notes](docs/DESIGN.md) · [Codelab](docs/codelab/lerobot-policy-on-qnx.md) · [Reuse it](docs/REUSE.md)
+**Demo video (2:44): YOUTUBE_URL_PLACEHOLDER** · **[Replay site](https://lerobot-qnx.longtail-apps.workers.dev)** · [Results](docs/RESULTS.md) · [Design notes](docs/DESIGN.md) · [Codelab](docs/codelab/lerobot-policy-on-qnx.md) · [Reuse it](docs/REUSE.md)
 
 ![The active policy process is killed with kill -9 mid-task; the hot standby takes over and the arm finishes the hand-over](docs/media/failover.gif)
 

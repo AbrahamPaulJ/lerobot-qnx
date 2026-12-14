@@ -1,6 +1,6 @@
 # How the demo video is made
 
-`lerobot-qnx-demo.mp4` (2:48) is built scene by scene, so any part can be redone without the rest.
+`lerobot-qnx-demo.mp4` (2:44) is built scene by scene, so any part can be redone without the rest.
 Nothing in it is staged: the terminal scenes are real sessions on the QNX target, and the robot scenes are replays
 of the same runs, drawn from the per-tick log that the robot simulator wrote while QNX was driving it.
 

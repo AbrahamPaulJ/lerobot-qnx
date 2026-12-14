@@ -6,8 +6,8 @@
   {
    "id": "run",
    "kind": "clip",
-   "text": "A neural network is steering this robot. It is a learned policy from Hugging Face LeRobot, and it runs on QNX 8. As far as we could find, no other public entry runs one. The arm is simulated. Everything that decides how it moves runs on QNX.",
-   "say": "A neural network is steering this robot. It is a learned policy, from Hugging Face LeRobot, and it runs on QNX eight. As far as we could find, no other public entry runs one. The arm is simulated. Everything that decides how it moves, runs on QNX."
+   "text": "A neural network is steering this robot. It is a learned policy from Hugging Face LeRobot, and it runs on QNX 8. The arm is simulated. Everything that decides how it moves runs on QNX.",
+   "say": "A neural network is steering this robot. It is a learned policy, from Hugging Face LeRobot, and it runs on QNX eight. The arm is simulated. Everything that decides how it moves, runs on QNX."
   },
   {
    "id": "title",

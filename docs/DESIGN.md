@@ -19,8 +19,10 @@ Protocol: `src/lerobot_qnx.h` (private messages above `_IO_MAX`, UDP packets of 
 - **Hold, don't guess**: if the newest chunk has no action for this tick (policy late, crashed, restarting), the
   arm holds its last target. A missing policy is a pause, not a crash.
 - Done since: SLM restarts policyd ("Fault tolerance"); policyd denies and locks the process-manager abilities it
-  does not need with `procmgr_ability()` (`src/lq_secure.h`, "Containment"), not secpol. Known gap: a non-root
-  policyd can still raise its own priority up to 63 (procnto -P) and signal a process of the same user.
+  does not need with `procmgr_ability()` (`src/lq_secure.h`, "Containment"). Until Dec 14 that was all (no secpol),
+  with a known gap: a non-root policyd could raise its own priority up to 63 (procnto -P) and signal a process of
+  the same user. Since Dec 14 the image enforces a security policy, starts `procnto -P 40` and runs the two
+  policies as two users, which closes both: see "The final image (Dec 14)".
 
 ## Finding (host simulation, Dec 8): ACT is very sensitive to inference latency
 Same exported model, same 50 seeds, TransferCube:
@@ -58,7 +60,8 @@ So ACT does not recover well from a long pause mid-motion: a pause is safe, but 
 **Hot standby** (fix): two policyd under SLM (`policyd-a`, `policyd-b`), both with the model loaded. armd records the
 sender of the newest chunk from the kernel's message info (`ctp->info.pid`) and reports it with the chunk age in
 `ARM_GET_OBS`. A policyd computes only if it produced the newest chunk, if there is none, or if the newest chunk is
-older than 60 ticks (normal maximum is about 2x latency, ~50). When the producer dies, the standby takes over before
+older than 60 ticks (normal maximum is about 2x latency, ~50; this was the rule until Dec 14, the current one
+waits for 40 ticks without a chunk ARRIVING and armd names the first producer: "The final image (Dec 14)"). When the producer dies, the standby takes over before
 the 100-tick chunk runs out, so the arm does not pause. SLM restarts the dead process, which comes back as standby.
 First trial (seed 1002, kill at tick 105): standby took over at chunk age 60, 0 held ticks, SUCCESS at tick 371.
 Hot-standby batch (20 seeds, `kill -9` of the producing policyd at tick ~100, in practice 100 to 117, `results/fault/`): standby took over
@@ -328,3 +331,147 @@ limit). Its first runs then found three things:
    cannot reach by design (1.98x step on the other arm). Now only rebooted joints are re-seated.
 3. **The log recorded the servo goal, not armd's command**, so a lost Sync Write looked like an armd violation
    (1.29x). `sim/robot_server.py` now also logs `cmd_target`, and the invariants are checked on armd's commands.
+
+## The final image (Dec 14)
+
+Until Dec 14 the containment of the policy was the process's own doing (`lq_lock_abilities`). A process that is
+compromised before it locks itself, or a build that forgets the call, is then not contained at all. The final image
+moves the rule out of the process: a QNX security policy compiled into the boot image and enforced by the kernel.
+Every number the README reports was measured on this image (`scripts/night-block.sh`, log `results/night/night.log`).
+
+### How the policy was made: recorded, then cut down
+1. `scripts/sec-image.sh develop` builds the image with `mkqnximage --secpol=develop`; `secpolgenerate` then watches
+   every process type and writes down what it uses.
+2. `scripts/sec-record.sh` makes the system do everything it legitimately does, once: start under SLM, run
+   episodes, lose and regain each process (`kill -9` of the active policy, of both, of camd, of armd), servo-bus
+   faults with the operator's `run`, the single-policy configuration, the on-target tests. The rogue test is NOT
+   part of the recording, so nothing it tries can end up allowed.
+3. The draft is kept unchanged as `config/secpol/generated.secpol`. `config/secpol/lerobot.secpol` is the policy in
+   force: the draft with four hand-written sections, each marked `HAND-WRITTEN` (diff the two files to see exactly
+   what a human decided). The system services of the stock image are the draft, untouched.
+4. `scripts/sec-image.sh secure` builds the image with `--secpol=secure --policy=lerobot.secpol`. On it the policy
+   is immutable (`secpol -Q` prints the policy id and "immutable") and there is no `/dev/secpolgenerate`.
+
+The types: `lerobot_slm_t` (SLM: may start the three programs under their types and users), `armd_t` (as recorded:
+its path, memory lock, priority up to 50, the network stack for the robot link), `camd_t` (as recorded), `policyd_t`
+and `policyd_t__run` (below), `user_root_t` (the operator's root shell over ssh, see the limits).
+
+### camd: why a second resource manager
+policyd used to open the camera's TCP socket itself. Its type would then have needed a channel to the network stack,
+and the servo buses are TCP in the simulation, so a policy with a network is a policy with a route to the servos.
+`src/camd.c` owns the camera link, attaches `/dev/robot/cam0`, gives up root for good (uid 1002) and serves frames
+by message (`CAM_GET_FRAME`). The learned process now has no network at all: it asks armd for joints and camd for a
+frame, both by MsgSend with a kernel timeout. If camd dies SLM restarts it and policyd reopens the path.
+
+### The run type
+policyd starts as `policyd_t`: it may read files (its model and libraries) and map them. After the model is loaded
+and one warm-up inference has run, it calls `lq_enter_run_type()` (`secpol_transition_type`) and becomes
+`policyd_t__run`. That type's whole rule is two channels: armd and camd. No file system, no network stack, no serial
+driver, no spawn, no executable mappings, no priority ability, no path registration, and no rule to change type
+again, so there is no way back. It is identical to what the recording saw a healthy policyd use after start-up.
+The warm-up inference is there for that reason: ONNX Runtime must have finished everything that needs a file or an
+executable mapping before the switch.
+
+### Two users and the priority ceiling
+Both gaps named in "Containment of the policy process" are closed in the image, not in the process:
+- **Two users.** SLM starts `policyd-a` as uid 1000 and `policyd-b` as uid 1001, so plain Unix permissions already
+  stop one policy from signalling the other; the policy type has no signal ability on top.
+- **`procnto -P 40`.** A process without the priority ability cannot go above the non-root ceiling, and abilities
+  do not cover moves below it. With the default ceiling of 63 a policy could reach FIFO 60, above armd's control
+  thread at 50. The image starts the kernel with `-P 40`, so the ceiling sits below armd.
+- **`/dev/robot/arm0` is 0644, owner root.** Anyone may read the status page and send the policy messages (those
+  need only a read-only open); the operator's commands (`reset`, `stop`, `run`) are writes and need root. Before,
+  the path was 0666, so a policy could have written `run` after a FAULT.
+
+### Malformed chunks
+armd already refused chunks for the wrong episode, stale ones and ones from the future. It now also refuses, and
+counts separately on the status page (`malformed`), a message that is not whole (says 100 actions, carries fewer),
+an impossible length, and any value that is not a number. A whole, valid chunk that asks for violent motion is
+accepted on purpose: the rate limit is the defence there, and the per-tick logs are checked for it.
+
+### The standby rule, and what went wrong with the old one
+The old rule (above, Dec 8): a policy computes if it produced the newest chunk, if there is none, or if the newest
+chunk's observation is older than 60 ticks. On the final image it failed in two ways.
+- **Both policies computed the first chunk.** "There is none" is true for both at the start of an episode. Two
+  inferences at once share the same cores, so the chunk latency roughly doubled and went past the latency cliff
+  (about 30 ticks), and episodes failed that should not have. It showed on the first runs of the secure image;
+  why it had shown less before was not measured.
+- **The age of an observation is the wrong clock.** A chunk's observation is already one latency old when it
+  arrives, so "older than 60" mixed the producer's normal rhythm with its silence, and the margin to the end of a
+  100-tick chunk depended on the latency of the day.
+
+The current rule:
+- **First chunk: armd arbitrates.** Before an episode has a chunk, armd names the first policy that asks as the
+  producer and tells every asker that pid (`first_pid` in `src/armd.c`). If the named policy delivers nothing for
+  60 ticks, the next asker is named. The pid comes from the kernel's message info, as before.
+- **Takeover: 40 ticks without a chunk arriving.** `ARM_GET_OBS` now carries `quiet`, the ticks since the newest
+  chunk ARRIVED at armd. A standby computes when `quiet` reaches 40 (`policyd -T`). A healthy producer delivers
+  more often than that, and 40 leaves the standby one inference before the active chunk runs out. 32 was tried
+  first and was too close to the producer's normal rhythm (standbys computed needlessly).
+
+With both changes the chunk latency on the final image is back where it was on the plain one (the README's average),
+and the kill-loop test (`scripts/target/kill-loop`, `sim/kill_loop.py`) kills each new producer in turn to
+exercise the takeover repeatedly inside one episode.
+
+### The harness change
+`reset` used to be sent on its own. If a policy was in the middle of an inference at that moment, its chunk for the
+OLD episode came back after the reset, was refused, and the new episode's first chunk was late by that much (held
+ticks near tick 100 in the first runs on this image). The harness now sends `stop`, waits, then `reset <seed>`
+(`RESET` in `sim/run_episodes.py`, shared by the fault campaign and the kill loop). It also clears a FAULT left by
+the previous episode and records that it did (`faults_cleared` in each result file), so one host stall cannot
+poison the episodes after it. The first episode after bring-up is still slow (one episode of 50 in the reference).
+
+### What the rogue test found
+`tests/test_rogue.c` is built from policyd's own start-up: same binary path under SLM, same user, same type, real
+model loaded, same switch to the run type. Then, during real episodes next to a working policy, it tries 12 ways
+out, counted per vector (`sim/rogue_run.py`, `results/rogue/`). Six arms: the secure image with the self-lock,
+without it (`-n`: the policy alone), and sending hostile chunks (`-H`); the same three on the image without a policy.
+- Under the policy, 11 of 12 vectors were refused on every one of 993 tries, with or without the self-lock.
+- **Reading a file was not refused** (0 of 993). See the limits.
+- The control arm (no policy, no self-lock) shows what the vectors are worth: opening the serial port, starting a
+  shell, raising priority above armd, mapping executable memory and reading a file all worked on every try. With
+  the self-lock alone, the shell and the executable mapping are refused; the serial port and the priority are not.
+  So the policy and `-P 40` are what refuse the serial port and the priority.
+- On the image without a policy nothing in QNX forbids the TCP connection to the servo bus. The emulated bus serves
+  one client, so nearly all of the rogue's connections there did not complete; that is the emulator being busy, not
+  containment, and the result files say which is which.
+- Hostile chunks are armd's fence, not the policy's: the same result on both images (eight kinds refused every
+  time, the violent one accepted and rate-limited, 0 invariant violations in the per-tick logs).
+- A finding about the self-lock: on an image with a policy, a process whose type GRANTS an ability keeps it after
+  `procmgr_ability(... DENY | LOCK)`: spawn and an executable mapping still worked from the operator's type after
+  the lock. Under a policy the type decides. `tests/test_secure.c` therefore prints those three checks as a note
+  on a policy image (20 counted checks there, 23 on the image without a policy).
+
+### Stated limits
+1. **`read_file`: the run type can still open and read a world-readable file.** The type has no channel to the
+   file-system server in its rule, yet the open works. The cause is not established (the likely one: the
+   connection the process already holds from start-up, when it read its model). Nothing secret is on the image and
+   the type cannot write, but it is a way out that the policy was meant to close and does not.
+2. **`user_root_t` is wide.** The operator's root shell over ssh is the test harness's way in (start, stop,
+   `kill -9` for the fault tests, the on-target tests), so its type is widened by hand and confines nothing useful.
+   A product image would not have that shell.
+3. **No per-port rule.** secpol grants a channel to the network stack or not. armd and camd have it, and nothing
+   in the policy says which address or port they may use. Keeping the learned process off the network entirely is
+   the answer here; a rule per port would need a packet filter beside the policy.
+
+### What did not work
+- **Letting sshd's type hand out the policy types.** `secpolcompile` refuses a `settypeid` that would give the
+  target abilities the source lacks. The operator's type therefore keeps the recorded two-block form, is widened
+  only in its second block, and may switch only to `lerobot_slm_t` (`on -T lerobot_slm_t slm ...` in
+  `scripts/up-slm.sh`); SLM hands out the rest.
+- **Checking the priority ceiling from the operator's shell.** Its type has the priority ability up to 63, so a
+  test run from there passes straight through `-P 40`. The ceiling is measured where it matters, from the rogue's
+  type (`prio_above`).
+- **Asking the kernel for the process's type name** to detect a policy image: `secpol_get_type_name` returned no
+  name. The tests look for `/proc/boot/secpolpush` instead.
+- **Takeover at 32 ticks**, and the old 60-tick age rule (above).
+- **The fallback image was not needed.** The plan kept the plain image as the shipped one if the policy broke SLM
+  or ONNX Runtime. Neither broke: the gate (secure image boots, SLM starts armd, camd and both policies, a
+  10-episode run completes) passed, and the plain image is now only the control arm.
+
+### Pre-registration
+`faults/plan.json` (200 faults: kind, seed and tick of each, the pass rule, and the hashes of the checker, the
+driver and the policy) was committed and pushed before the campaign ran, and `sim/fault_campaign.py --plan` refuses
+to start unless the plan is committed, unmodified and on the remote. `preregistration.json` beside the results
+records the plan's commit. The reference run's valid band (32 to 44 of 50) was written into the runner before the
+run for the same reason: the block would have stopped, not been rerun, outside it.

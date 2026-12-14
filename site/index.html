@@ -6,20 +6,21 @@
 <title>LeRobot on QNX: recorded runs</title>
 <meta name="description" content="A Hugging Face LeRobot policy driving a simulated robot arm from QNX 8, with a real-time controller that keeps the arm safe when the policy is slow, late or killed. Real recorded runs and every measured result.">
 <style>
+:root { color-scheme: light dark; }
 .viz-root {
   color-scheme: light;
   --surface-0: #f5f5f2; --surface-1: #ffffff; --surface-2: #f0f0ec; --border: #e2e2dc;
-  --text-primary: #17181a; --text-secondary: #5f6166; --text-faint: #8b8d92; --grid: #ececea;
+  --text-primary: #17181a; --text-secondary: #55575c; --text-faint: #65676c; --grid: #ececea;
   --series-1: #2272d9; --series-1-soft: #e6effb; --host: #9fb6d6;
-  --good: #0f9d2c; --warning: #e9a400; --serious: #ef7d45; --critical: #d63a3b; --neutral: #b4b4ae;
+  --good: #0f9d2c; --warning: #e9a400; --serious: #ef7d45; --critical: #d63a3b; --link: #1d63bf; --neutral: #b4b4ae;
   --event: #6a4ce2; --shadow: 0 1px 2px rgba(20,20,30,.05), 0 6px 20px rgba(20,20,30,.05);
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .viz-root {
     color-scheme: dark;
     --surface-0: #0f1012; --surface-1: #17181b; --surface-2: #1e2024; --border: #2a2c31;
-    --text-primary: #eeeff1; --text-secondary: #a3a6ad; --text-faint: #767a82; --grid: #24262a;
-    --series-1: #4b9af0; --series-1-soft: #172638; --host: #3e5677; --neutral: #55575c; --event: #9c8bf2;
+    --text-primary: #eeeff1; --text-secondary: #a9acb3; --text-faint: #8e929a; --grid: #24262a;
+    --series-1: #4b9af0; --series-1-soft: #172638; --host: #3e5677; --critical: #f0706f; --link: #6fb0f5; --neutral: #55575c; --event: #9c8bf2;
     --shadow: none;
   }
 }
@@ -29,7 +30,7 @@ body { margin: 0; }
 .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-a { color: var(--series-1); text-decoration: none; }
+a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 code { font: 0.92em ui-monospace, "SF Mono", Consolas, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
 
@@ -37,7 +38,7 @@ code { font: 0.92em ui-monospace, "SF Mono", Consolas, monospace; background: va
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface-0) 88%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .top .wrap { display: flex; align-items: center; gap: 22px; height: 54px; }
-.brand { font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); display: flex; align-items: center; gap: 9px; }
+.brand { min-height: 44px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); display: flex; align-items: center; gap: 9px; }
 .brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--series-1); display: grid; place-items: center; }
 .brand-mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--surface-1); }
 .top nav { display: flex; gap: 18px; font-size: 14px; }
@@ -51,9 +52,9 @@ code { font: 0.92em ui-monospace, "SF Mono", Consolas, monospace; background: va
 
 /* hero */
 .hero { padding-top: 54px; padding-bottom: 30px; }
-.eyebrow { font-size: 13px; font-weight: 600; color: var(--series-1); letter-spacing: .02em; margin: 0 0 12px; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--link); letter-spacing: .02em; margin: 0 0 12px; }
 h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; max-width: 880px; }
-.lede { font-size: 17px; color: var(--text-secondary); max-width: 760px; margin: 0; }
+.lede { font-size: 17px; color: var(--text-secondary); margin: 0; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
 @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .stat { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
@@ -75,10 +76,10 @@ h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0; }
 .node { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface-0); }
 .node.rt { border-color: var(--series-1); background: var(--series-1-soft); }
 .node h3 { font-size: 15px; margin: 0 0 2px; }
-.node .plat { font-size: 12px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+.node .plat { font-size: 12.5px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
 .node ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: var(--text-secondary); }
 .node li { margin: 2px 0; }
-.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--text-faint); min-width: 74px; text-align: center; }
+.arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12.5px; color: var(--text-faint); min-width: 74px; text-align: center; }
 .arrow svg { width: 44px; height: 14px; }
 .arch-note { font-size: 13.5px; color: var(--text-secondary); margin: 14px 2px 0; }
 
@@ -92,7 +93,7 @@ h2 { font-size: 23px; letter-spacing: -0.01em; margin: 0; }
 .pick:hover { border-color: var(--text-faint); }
 .pick[aria-pressed="true"] { border-color: var(--series-1); box-shadow: 0 0 0 1px var(--series-1); }
 .pick:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
-.pill { align-self: flex-start; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px;
+.pill { align-self: flex-start; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px;
   background: var(--surface-2); color: var(--text-secondary); }
 .pill.fault { background: color-mix(in srgb, var(--critical) 14%, transparent); color: var(--critical); }
 .pill.ok { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good); }
@@ -116,7 +117,7 @@ video { width: 100%; aspect-ratio: 16 / 9; border-radius: 9px; background: #000;
 .story h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
 .outcome { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
 .blurb { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
-.tl-title { font-size: 12px; font-weight: 700; color: var(--text-faint); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.tl-title { font-size: 12.5px; font-weight: 700; color: var(--text-faint); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
 .timeline li { position: relative; padding-left: 24px; }
@@ -147,21 +148,22 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 
 /* results */
 .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.groups .group:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .groups { grid-template-columns: 1fr; } }
 .group { padding: 18px 20px 16px; }
 .group h3 { margin: 0; font-size: 16.5px; }
 .group .q { font-size: 13.5px; color: var(--text-secondary); margin: 4px 0 12px; }
 .bar-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 54px; gap: 10px; align-items: center; padding: 6px 0; }
 .bar-row + .bar-row { border-top: 1px dashed var(--border); }
-.where { font-size: 11px; font-weight: 700; padding: 2px 0; border-radius: 5px; text-align: center; letter-spacing: .02em; }
-.where.qnx { background: var(--series-1); color: #fff; }
+.where { font-size: 12.5px; font-weight: 700; padding: 2px 0; border-radius: 5px; text-align: center; letter-spacing: .02em; }
+.where.qnx { background: #1d63bf; color: #fff; }
 .where.host { background: var(--surface-2); color: var(--text-secondary); }
 .bar-lbl { font-size: 13.5px; line-height: 1.35; margin-bottom: 4px; }
 .track { height: 9px; background: var(--grid); border-radius: 5px; overflow: hidden; }
 .fill { height: 100%; border-radius: 5px; background: var(--host); }
 .fill.qnx { background: var(--series-1); }
 .val { font: 600 14px system-ui; font-variant-numeric: tabular-nums; text-align: right; }
-.val small { color: var(--text-faint); font-weight: 500; }
+.val small { color: var(--text-faint); font-weight: 500; font-size: 12.5px; }
 .group .foot { font-size: 12.5px; color: var(--text-faint); margin-top: 10px; }
 .fine { font-size: 13px; color: var(--text-secondary); margin-top: 16px; max-width: 900px; }
 
@@ -169,7 +171,7 @@ footer { border-top: 1px solid var(--border); padding: 26px 0 40px; margin-top: 
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
 
 .tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
-  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.5;
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.5;
   box-shadow: 0 6px 18px rgba(0,0,0,.18); display: none; z-index: 20; max-width: 320px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -187,7 +189,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
 <main>
   <div class="wrap hero">
     <p class="eyebrow">QNX Global Hackathon · Robotics &amp; Medical</p>
-    <h1>A learned robot policy on QNX&nbsp;8, with a real-time controller that keeps the arm safe when the AI is slow, late or killed.</h1>
+    <h1>A learned robot policy on QNX&nbsp;8, with a real-time controller that keeps the arm safe when the AI is late, killed or hostile.</h1>
     <p class="lede">A Hugging Face LeRobot policy drives a simulated ALOHA robot arm from QNX 8. Everything below is
       a real recorded run or a measured result: QNX drove the arm, every 20 ms control tick was logged, and each video
       is that log replayed. Failed runs are included.</p>
@@ -205,8 +207,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
             <h3>policyd, two copies</h3>
             <ul>
               <li>The ACT policy on ONNX Runtime</li>
-              <li>Runs as an unprivileged user</li>
-              <li>Locks itself down after loading: no spawn, no exec memory, no I/O</li>
+              <li>Two unprivileged users, one per copy</li>
+              <li>After loading, the kernel's security policy leaves it two message channels (the controller, the camera driver) and nothing else</li>
               <li>One active, one hot standby, both under SLM</li>
             </ul>
           </div>
@@ -232,7 +234,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: 
             </ul>
           </div>
         </div>
-        <p class="arch-note">QNX 8 runs in QEMU/KVM; the robot and its servos are simulated on the host. The runs on this page were recorded on Dec 10, before the security policy of the final image; the final numbers are in the repository's README. 77 checks run on the QNX target itself, and the policy's output on QNX matches PyTorch to 3e-7.</p>
+        <p class="arch-note">QNX 8 runs in QEMU/KVM; the robot and its servos are simulated on the host. Each run says when it was recorded: Dec 10, or Dec 14 on the final image, where the security policy is enforced. On that image 77 checks run on the QNX target itself (80 on the image without a security policy), and the policy's output on QNX matches PyTorch to 3e-7.</p>
       </div>
     </div>
   </section>
@@ -302,11 +304,12 @@ const MODE_NOTE = {WAIT: "Waiting for the policy's first chunk.", RUN: "Followin
   FAULT: "Servo fault: holding the arm until the operator writes run."};
 const GROUPS = {
   cube: ["Does the policy still do its job on QNX?", "Cube hand-over, 50 seeds."],
-  kill: ["What if the policy is killed mid-task?", "kill -9 shortly after tick 100 (ticks 100 to 121), 20 seeds, 900 ticks allowed."],
-  campaign: ["Does the arm ever move unsafely?", "200 faults at random ticks. Every tick checked: no joint faster than its servo, no motion while holding, every fault caught, every killed policy restarted. Bar: runs with 0 violations."],
+  kill: ["What if the policy is killed mid-task?", "Dec 10 rows: one kill -9 shortly after tick 100, 20 seeds, 900 ticks allowed. Final image: the active policy killed again and again, 20 seeds."],
+  rogue: ["What if the policy process turns hostile?", "A process started exactly as the policy is, real model loaded, tries 12 ways out during real episodes. Bar: ways refused every single time. The one still open on the final image is reading a world-readable file."],
+  campaign: ["Does the arm ever move unsafely?", "200 faults, written down and pushed before the run. Every tick checked: no joint faster than its servo, no motion while holding, every fault caught, every killed policy restarted. Bar: runs with 0 violations."],
   insertion: ["A second, harder policy", "Peg insertion, 20 seeds. LeRobot's model card reports 20.6% for this checkpoint; on QNX the servo speed limits slow it, and its two insertions came just after the 400-tick limit, at ticks 412 and 429."],
 };
-const ORDER = ["cube", "kill", "campaign", "insertion"];
+const ORDER = ["cube", "kill", "rogue", "campaign", "insertion"];
 const $ = id => document.getElementById(id);
 const css = n => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
 const NS = "http://www.w3.org/2000/svg";
@@ -431,7 +434,7 @@ function show(id) {
   $("timeline").querySelectorAll("button").forEach(b => b.onclick = () => { seekTick(+b.dataset.tick); video.play().catch(() => {}); });
   charts = [drawMode($("c-mode")),
             drawLine($("c-age"), "chunk_age", {ymax: 120, grid: [0, 50, 100], area: true,
-              refs: [{v: 60, label: "60: the standby starts computing"}, {v: 100, label: "100: the chunk runs out"}]}),
+              refs: (/Dec 14/.test(run.blurb) ? [] : [{v: 60, label: "60: the standby starts computing"}]).concat([{v: 100, label: "100: the chunk runs out"}])}),
             drawLine($("c-reward"), "reward", {ymax: 4, grid: [0, 2, 4], step: true})];
   charts.forEach(addEvents);
   $("events").innerHTML = "<tr><th>Tick</th><th>Time</th><th>Event</th></tr>" + (run.events.length ? run.events.map(e =>
@@ -440,9 +443,9 @@ function show(id) {
 
 function drawStats(s) {
   const tiles = [];
-  if (s.bus) tiles.push([`${s.bus.ok}<small>/${s.bus.n}</small>`, "cube hand-overs with QNX driving the servo buses, the same as the reference run without QNX"]);
-  if (s.standby) tiles.push([`${s.standby.ok}<small>/${s.standby.n}</small>`, "completed with the active policy killed mid-task: the hot standby takes over"]);
-  if (s.campaign) tiles.push([`${s.campaign.violations}`, `safety violations in ${s.campaign.episodes} random faults (${s.campaign.ticks.toLocaleString("en")} control ticks checked)`]);
+  if (s.bus) tiles.push([`${s.bus.ok}<small>/${s.bus.n}</small>`, `cube hand-overs with QNX driving the servo buses (the reference run without QNX: ${s.bus.ref}/${s.bus.n})`]);
+  if (s.rogue) tiles.push([`${s.rogue.closed}<small>/${s.rogue.n}</small>`, `ways out refused every time, ${s.rogue.each} tries each, when the policy process turns hostile`]);
+  if (s.campaign) tiles.push([`${s.campaign.violations}`, `safety violations in ${s.campaign.episodes} faults planned before the run (${s.campaign.ticks.toLocaleString("en")} control ticks checked)`]);
   if (s.tests) tiles.push([`${s.tests.passed}`, `checks passing on the QNX target${s.tests.failed ? ` (${s.tests.failed} failing)` : ""}`]);
   $("stats").innerHTML = tiles.map(([v, k]) => `<div class="stat"><div class="v">${v}</div><div class="k">${k}</div></div>`).join("");
 }

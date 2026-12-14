@@ -71,25 +71,27 @@ def box(d, xy, title, lines, col):
 
 
 def arch(d):
-    box(d, (90, 230, 760, 560), "policyd  x2 (hot standby)",
-        ["ONNX Runtime, LeRobot ACT", "SCHED_RR 10, uid qnxuser", "MsgSend(ARM_GET_OBS)", "MsgSend(ARM_PUT_CHUNK)"], BLUE)
-    box(d, (1160, 230, 1830, 560), "armd",
-        ["50 Hz timer pulse", "SCHED_FIFO 50", "/dev/robot/arm0", "align + blend chunks", "hold if no chunk"], MINT)
-    d.line([(775, 380), (1135, 380)], fill=PAPER, width=5)
-    d.polygon([(1135, 366), (1135, 394), (1155, 380)], fill=PAPER)
-    d.text((960, 340), "message passing", font=font(32), fill=DIM, anchor="mm")
-    d.text((960, 425), "sender pid from", font=font(28), fill=DIM, anchor="mm")
-    d.text((960, 460), "the kernel", font=font(28), fill=DIM, anchor="mm")
-    d.rounded_rectangle((470, 640, 1450, 780), 18, outline=AMBER, width=4)
-    d.text((960, 685), "SLM: starts armd, then both policies; restarts the dead", font=font(34), fill=AMBER, anchor="mm")
-    d.text((960, 735), "robot link: UDP, 50 Hz, lockstep with QNX's clock", font=font(30), fill=DIM, anchor="mm")
+    box(d, (70, 215, 700, 470), "policyd  x2 (hot standby)",
+        ["ONNX Runtime, LeRobot ACT", "SCHED_RR 10, two users", "type policyd_t__run:", "two channels, nothing else"], BLUE)
+    box(d, (1220, 215, 1850, 470), "armd",
+        ["50 Hz timer pulse, SCHED_FIFO 50", "/dev/robot/arm0", "align + blend chunks", "hold if no chunk"], MINT)
+    box(d, (70, 520, 700, 690), "camd", ["/dev/robot/cam0", "owns the camera link"], BLUE)
+    d.line([(715, 340), (1195, 340)], fill=PAPER, width=5)
+    d.polygon([(1195, 326), (1195, 354), (1215, 340)], fill=PAPER)
+    d.text((960, 300), "message passing", font=font(32), fill=DIM, anchor="mm")
+    d.text((960, 385), "sender pid from the kernel", font=font(28), fill=DIM, anchor="mm")
+    d.line([(385, 475), (385, 515)], fill=PAPER, width=5)
+    d.rounded_rectangle((760, 540, 1850, 690), 18, outline=AMBER, width=4)
+    d.text((1305, 590), "SLM: starts each in its security type; restarts the dead", font=font(32), fill=AMBER, anchor="mm")
+    d.text((1305, 640), "security policy compiled into the boot image", font=font(30), fill=DIM, anchor="mm")
+    d.text((960, 760), "armd drives 2 x 9 servos over Dynamixel Protocol 2.0, every tick", font=font(30), fill=DIM, anchor="mm")
 
 
 def latency(d):
     rows = [("Offline: simulator waits for the AI", *frac("ref"), DIM),
             ("25 ticks late, naive", *frac("naive"), RED),
             ("25 ticks late, newest chunk only", *frac("newest"), RED),
-            ("QNX: aligned + blended, servo buses", *frac(SCRIPT.get("qnx_row", "bus")), MINT)]
+            ("QNX: aligned + blended, servo buses", *frac("sec"), MINT)]
     x0, x1, y = 700, 1760, 280
     for label, k, n, col in rows:
         d.text((x0 - 30, y + 30), label, font=font(38), fill=PAPER, anchor="rm")

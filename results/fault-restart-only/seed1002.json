@@ -19,8 +19,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730372.845559
+   "success": false
   },
   {
    "episode": 9,
@@ -34,8 +33,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730373.765189
+   "success": false
   },
   {
    "episode": 9,
@@ -49,8 +47,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730374.9933546
+   "success": false
   },
   {
    "episode": 9,
@@ -64,8 +61,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730375.8517601
+   "success": false
   },
   {
    "episode": 9,
@@ -79,8 +75,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730376.8292427
+   "success": false
   },
   {
    "episode": 9,
@@ -94,8 +89,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730377.6452913
+   "success": false
   },
   {
    "episode": 9,
@@ -109,8 +103,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730379.6747146
+   "success": false
   },
   {
    "episode": 9,
@@ -124,8 +117,7 @@
    "link_timeouts": 3,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730381.634341
+   "success": false
   },
   {
    "episode": 9,
@@ -139,8 +131,7 @@
    "link_timeouts": 3,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730383.5267265
+   "success": false
   },
   {
    "episode": 9,
@@ -154,8 +145,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730385.6004052
+   "success": false
   },
   {
    "episode": 9,
@@ -169,8 +159,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730387.6935606
+   "success": false
   },
   {
    "episode": 9,
@@ -184,8 +173,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 1,
-   "success": false,
-   "wall": 1796730389.572217
+   "success": false
   }
  ]
 }

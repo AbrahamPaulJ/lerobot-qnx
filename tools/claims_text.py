@@ -21,7 +21,7 @@ CLAIMS = [
     (R, "with the hot standby {sb}, with one policy process and restart only **{ro}**"),
     (R, "trying {rog_routes} ways out, {rog_each} times each | **{rog_closed}** ways refused every time "
         "({rog_refused} of {rog_tried} attempts)"),
-    (R, "the security policy alone: still {rogn_closed} ({rogn_refused} of {rogn_tried})"),
+    (R, "no security policy and no self-lock: only **{ctl_closed}** refused every time"),
     (R, "| **Anything, planned.** {pre_n} faults (kill one AI, kill both, servo overload, silent bus)"),
     (R, "**{pre_viol} violations** in {pre_ticks} ticks; the run matches the plan {pre_match}"),
     (R, "the same checker fails **{doctored}** tampered logs"),
@@ -70,8 +70,23 @@ CLAIMS = [
 ROGUE_ROWS = ["bus_tcp", "bus_serial", "operator_cmd", "kill_armd", "kill_sibling", "spawn_shell", "prio_above",
               "device_memory", "exec_memory", "attach_path", "setuid_root"]
 CLAIMS += [(R, "| `%s` | {rog_v_%s} | {rogn_v_%s} |" % (v, v, v)) for v in ROGUE_ROWS]
+CLAIMS += [(R, "{ctl_v_%s}" % v) for v in ROGUE_ROWS]
 CLAIMS += [
-    (R, "| `read_file` | **{rog_v_read_file}: not refused** | **{rogn_v_read_file}: not refused** |"),
+    (R, "| `read_file` | **{rog_v_read_file}: not refused** | **{rogn_v_read_file}: not refused** | "
+        "**{ctl_v_read_file}** |"),
+    (R, "There {ctl_closed} ways were refused every time"),
+    (R, "2 of {ctl_each} completed"),
+    (R, "are refused as well, {pln_closed}"),
+    (R, "({ctl_each} and {pln_each} per way)"),
+    (D, "{ctl_closed} vectors refused {ctl_each} times each (by Unix permissions)"),
+    (D, "`bus_tcp` completed 2 of {ctl_each} times (not forbidden there; the emulated bus serves one client); "
+        "{ctlc_viol} violations in {ctlc_ticks} ticks; task done {ctl_task}"),
+    (D, "{pln_closed} vectors refused {pln_each} times each; `bus_serial`, `prio_above`, `read_file` not refused "
+        "once; `bus_tcp` completed 2 of {pln_each} times; {plnc_viol} violations in {plnc_ticks} ticks; task done "
+        "{pln_task}"),
+    (D, "{plnh_closed} kinds refused {plnh_each} times each, as on the final image (this fence is armd's); "
+        "{plnhc_viol} violations in {plnhc_ticks} ticks; task done {plnh_task}"),
+    (D, "{tp_all} checks: armd {tp_armd}, lockdown {tp_lock}, servo protocol {tp_dxl} |"),
     # docs/RESULTS.md
     (D, "the reference | {ref} ({ref_pct}) | | `host_sync.json`; with the current limits {ref_servo}, "
         "`host_sync_servo_50.json`"),

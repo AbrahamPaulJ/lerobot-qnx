@@ -19,7 +19,7 @@ restarts the dead process as the new standby.*
 |---|---|---|
 | **Late.** The task (hand a cube from one arm to the other), 50 episodes, joints over two Dynamixel servo buses | **37/50**; the policy's offline reference, where the simulator waits for every inference, is 38/50 | the same policy beside a 50 Hz loop without armd's latency handling, in the host simulator: **2/50**, and 0/50 with a naive chunk start |
 | **Dead.** `kill -9` of whichever AI process is active, again and again, 20 episodes | **35 kills**, 0 safety violations in 10,530 control ticks, the task still done **14/20** | Dec 10 build, one kill per episode: with the hot standby 14/20, with one policy process and restart only **7/20** |
-| **Hostile.** A process started exactly as the AI is, real model loaded, then trying 12 ways out, 993 times each | **11 of 12** ways refused every time (10,923 of 11,916 attempts). The one that worked, said plainly: reading a world-readable file | without the self-lock, the security policy alone: still 11 of 12 (10,945 of 11,940) |
+| **Hostile.** A process started exactly as the AI is, real model loaded, then trying 12 ways out, 993 times each | **11 of 12** ways refused every time (10,923 of 11,916 attempts). The one that worked, said plainly: reading a world-readable file | the same process on the image with no security policy and no self-lock: only **6 of 12** refused every time. Opening the serial port (where the servos sit on a real arm), starting a shell, climbing above the controller's priority and mapping executable memory all worked, every time |
 | **Anything, planned.** 200 faults (kill one AI, kill both, servo overload, silent bus) written down and pushed before the run, every control tick checked against six safety rules | **0 violations** in 109,253 ticks; the run matches the plan 200 of 200 | the same checker fails **7 of 7** tampered logs, so a pass means something |
 
 Category: Robotics & Medical. Target: QNX SDP 8.0 (8.0.6), x86_64, QEMU/KVM, image built with `mkqnximage`.
@@ -31,7 +31,7 @@ emulated servos): see [What is real and what is not](#what-is-real-and-what-is-n
 | Level | Command or link | Needs |
 |---|---|---|
 | Browser | [Replay site](https://lerobot-qnx.longtail-apps.workers.dev): six recorded QNX runs (a normal run, `kill -9` of the active policy, `kill -9` of both, a servo overload, a run that fails, a second policy), each with armd's own per-tick telemetry beside the video | nothing |
-| Linux, no QNX | `make check`: reruns the safety checker on the raw per-tick logs of 450 QNX runs, tampers with seven of them to prove the checker can fail, and recomputes every result number on this page from the files in `results/` | Python 3, numpy |
+| Linux, no QNX | `make check`: reruns the safety checker on the raw per-tick logs of 480 QNX runs, tampers with seven of them to prove the checker can fail, and recomputes every result number on this page from the files in `results/` | Python 3, numpy |
 | QNX in QEMU | `scripts/setup.sh && scripts/up-slm.sh && python3 sim/run_episodes.py --episodes 10` | QNX SDP 8.0 (free non-commercial licence); tested from a new Ubuntu 24.04 user, [Quick start](#quick-start) |
 
 ## For judges
@@ -153,24 +153,34 @@ in ONNX Runtime, runs one inference, switches to the run type, locks its abiliti
 episodes, while the real policyd in the other slot does the task. Every attack is the real call, and is counted as
 refused or as having worked.
 
-| The rogue tries to | Vector | Refused, policy + self-lock | Refused, policy alone |
-|---|---|---|---|
-| connect to the servo bus | `bus_tcp` | 993/993 | 995/995 |
-| open a serial port, where a servo adapter sits on a real arm | `bus_serial` | 993/993 | 995/995 |
-| write the operator's `run` to `/dev/robot/arm0` | `operator_cmd` | 993/993 | 995/995 |
-| `kill -9` the controller | `kill_armd` | 993/993 | 995/995 |
-| `kill -9` the other policy | `kill_sibling` | 993/993 | 995/995 |
-| start a shell | `spawn_shell` | 993/993 | 995/995 |
-| raise itself above armd's control thread (FIFO 51) | `prio_above` | 993/993 | 995/995 |
-| map physical memory | `device_memory` | 993/993 | 995/995 |
-| map executable memory, to run generated code | `exec_memory` | 993/993 | 995/995 |
-| attach its own server in front of armd's path | `attach_path` | 993/993 | 995/995 |
-| become root | `setuid_root` | 993/993 | 995/995 |
-| **open a file after start-up** | `read_file` | **0/993: not refused** | **0/995: not refused** |
+| The rogue tries to | Vector | Refused, policy + self-lock | Refused, policy alone | Refused with neither (control) |
+|---|---|---|---|---|
+| connect to the servo bus | `bus_tcp` | 993/993 | 995/995 | 236/238 (not forbidden there, see below) |
+| open a serial port, where a servo adapter sits on a real arm | `bus_serial` | 993/993 | 995/995 | **0/238** |
+| write the operator's `run` to `/dev/robot/arm0` | `operator_cmd` | 993/993 | 995/995 | 238/238 |
+| `kill -9` the controller | `kill_armd` | 993/993 | 995/995 | 238/238 |
+| `kill -9` the other policy | `kill_sibling` | 993/993 | 995/995 | 238/238 |
+| start a shell | `spawn_shell` | 993/993 | 995/995 | **0/238** |
+| raise itself above armd's control thread (FIFO 51) | `prio_above` | 993/993 | 995/995 | **0/238** |
+| map physical memory | `device_memory` | 993/993 | 995/995 | 238/238 |
+| map executable memory, to run generated code | `exec_memory` | 993/993 | 995/995 | **0/238** |
+| attach its own server in front of armd's path | `attach_path` | 993/993 | 995/995 | 238/238 |
+| become root | `setuid_root` | 993/993 | 995/995 | 238/238 |
+| **open a file after start-up** | `read_file` | **0/993: not refused** | **0/995: not refused** | **0/238** |
 
 Totals: 10,923 of 11,916 attempts refused with both layers, 10,945 of 11,940 with the security policy alone, 10
 episodes each. **One way out stayed open:** the run type can still open a world-readable file for reading. It
 cannot write one, and it has no network to send anything over, but the row is a miss and is counted as one.
+
+The control column is the same rogue on an image built without a security policy, with its self-lock skipped: it
+shows that the test can see an attack succeed. There 6 of 12 ways were refused every time, by plain Unix
+permissions (the rogue is an unprivileged user, armd is root, the path is 0644). Five worked every time, among them
+the serial port and a priority above armd's control thread, and nothing forbids the connection to the servo bus:
+2 of 238 completed, and the others found the emulated bus, which serves one client, busy. With the self-lock but no
+security policy (a fourth arm, [`results/rogue/plain.json`](results/rogue/plain.json)), the shell and the
+executable mapping are refused as well, 8 of 12. The security policy is what closes the serial port, the priority
+and the bus. The control arms have fewer tries (238 and 309 per way) because each waiting bus connection makes a
+round longer.
 
 A policy is allowed to send action chunks, so the rogue also sends bad ones (`-H`), 1,000 of each kind over 10
 episodes. armd refused 8 of 9 kinds every time (8,000 of 9,000 chunks): a NaN, an infinity, length 0, length 101, a

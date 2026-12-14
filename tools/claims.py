@@ -222,7 +222,8 @@ def compute():
             V[pre + "_task"] = f"{sum(int(V[k].split('/')[0]) for k in V if k.startswith(pre + 'c_') and '/' in V[k])}/{V[pre + 'c_n']}"
             SRC[pre + "_task"] = SRC[pre + "c_n"]
 
-    put("checked_runs", str(sum(int(V[k]) for k in ("camp_n", "pre_n", "loop_n", "rogc_n", "rognc_n", "roghc_n"))),
+    put("checked_runs", str(sum(int(V[k]) for k in ("camp_n", "pre_n", "loop_n", "rogc_n", "rognc_n", "roghc_n", "ctlc_n",
+                                                    "plnc_n", "plnhc_n"))),
         "episodes.jsonl of every campaign folder the checker reads")
     caught, total, _ = test_doctored.run(quiet=True)
     put("doctored", f"{caught} of {total}", "tools/test_doctored.py on real campaign logs")
@@ -235,6 +236,11 @@ def compute():
     put("t_armd", str(passed[0]), src)
     put("t_lock", str(passed[1]), src)
     put("t_dxl", str(passed[2]), src)
+    ptxt = (RES / "night" / "on-target-plain.txt").read_text()
+    pp = [int(x) for x in re.findall(r"^(\d+) passed, 0 failed", ptxt, re.M)]
+    assert len(pp) == 3 and not re.search(r", [1-9]\d* failed", ptxt)
+    for k, v in zip(("tp_all", "tp_armd", "tp_lock", "tp_dxl"), (sum(pp), *pp)):
+        put(k, str(v), "results/night/on-target-plain.txt (image without a security policy)")
     put("golden", re.search(r"= ([0-9.e-]+) -> PASS", txt).group(1), src)
 
 

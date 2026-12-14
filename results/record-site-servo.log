@@ -1,7 +1,7 @@
 up (2G): 192.168.122.206
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/act.onnx.opt loaded in 4387 ms (4 threads, priority 10)
-policyd: model /data/lerobot/act.onnx.opt loaded in 4255 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
 armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)

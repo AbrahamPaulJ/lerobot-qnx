@@ -18,17 +18,12 @@ json.dump({"kill_at": int(m.group(1)), "killed_pid": m.group(2), "timeline": tim
 print("kill at tick", m.group(1), "pid", m.group(2), "timeline", timeline)
 PY
 cd $V/../sim
-$PY render_episode.py "$(cat $V/captures/status.episode)" $V/work/clips/run.mp4 --until 200
-$PY render_episode.py "$(cat $V/captures/failover.episode)" $V/work/clips/failover.mp4 --until 200 --fault $V/work/failover_fault.json
-$PY $V/term_render.py $V/captures/status.json $V/work/clips/term_status.mp4
+# the replay log of each captured session is named in results/night/captures.json (kept takes of the Dec 14 block)
+log() { $PY -c "import json,sys;print('$V/../'+json.load(open('$V/../results/night/captures.json'))[sys.argv[1]]['replay_log'])" $1; }
+# the kill-loop replay is the 20-episode run's seed 1004 (two kills before the task is done), not the captured take
+KL=20261214-183311_seed1004
+$PY render_episode.py "$(log status)" $V/work/clips/run.mp4 --until 200
+$PY render_episode.py $V/../results/kill_loop/episodes/$KL.npz $V/work/clips/killloop.mp4 --until 60 --kills $V/../results/kill_loop/kills/$KL.json
 $PY $V/term_render.py $V/captures/failover.json $V/work/clips/term_failover.mp4
-# scenes of the Dec 14 block, rendered when their captures exist (scripts/night-captures.py)
-if [ -f $V/captures/killloop.json ]; then
-  $PY render_episode.py "$(cat $V/captures/killloop.episode)" $V/work/clips/killloop.mp4 --until 420 --kills $V/captures/killloop.kills.json
-  $PY $V/term_render.py $V/captures/killloop.json $V/work/clips/term_killloop.mp4
-fi
-for s in rogue rogue_control; do
-  [ -f $V/captures/$s.json ] && $PY $V/term_render.py $V/captures/$s.json $V/work/clips/term_$s.mp4
-done
-[ -f $V/captures/rogue.json ] && $PY render_episode.py "$(cat $V/captures/rogue.episode)" $V/work/clips/rogue.mp4 --until 200
+$PY $V/term_render.py $V/captures/rogue.json $V/work/clips/term_rogue.mp4
 ls -la $V/work/clips

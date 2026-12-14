@@ -28,8 +28,7 @@
    "best_reward": 0,
    "success": false,
    "producer": 0,
-   "producer_switches": 0,
-   "wall": 1796829009.8011043
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -45,8 +44,7 @@
    "best_reward": 0,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829010.720031
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -62,8 +60,7 @@
    "best_reward": 0,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829011.689982
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -79,8 +76,7 @@
    "best_reward": 0,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829012.299995
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -96,8 +92,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829012.8844995
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -113,8 +108,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829013.5066774
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -130,8 +124,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829014.0977724
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -147,8 +140,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829014.6757572
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -164,8 +156,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21340180,
-   "producer_switches": 0,
-   "wall": 1796829015.2759025
+   "producer_switches": 0
   },
   {
    "episode": 10,
@@ -181,8 +172,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21721108,
-   "producer_switches": 1,
-   "wall": 1796829016.0640767
+   "producer_switches": 1
   },
   {
    "episode": 10,
@@ -198,8 +188,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21721108,
-   "producer_switches": 1,
-   "wall": 1796829017.0454745
+   "producer_switches": 1
   },
   {
    "episode": 10,
@@ -215,8 +204,7 @@
    "best_reward": 2,
    "success": false,
    "producer": 21721108,
-   "producer_switches": 1,
-   "wall": 1796829017.6523843
+   "producer_switches": 1
   },
   {
    "episode": 10,
@@ -232,8 +220,7 @@
    "best_reward": 4,
    "success": true,
    "producer": 21721108,
-   "producer_switches": 1,
-   "wall": 1796829018.4554243
+   "producer_switches": 1
   }
  ]
 }

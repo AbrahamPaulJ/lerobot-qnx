@@ -1,39 +1,39 @@
 up (2G): 192.168.122.206
 [01:24:12] 1/6 UDP 50
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/act.onnx.opt loaded in 4640 ms (4 threads, priority 10)
-policyd: model /data/lerobot/act.onnx.opt loaded in 4785 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: bus left: servo 6 rebooted (hardware error 0x20 overload)
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)
 results/qnx_ensemble_servo_50.json: reported 36/50, strict (reward 4 before tick 400) 34/50
 [01:31:40] 2/6 hot standby kill batch (UDP)
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/act.onnx.opt loaded in 3778 ms (4 threads, priority 10)
-policyd: model /data/lerobot/act.onnx.opt loaded in 3786 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: bus left: servo 6 rebooted (hardware error 0x20 overload)
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)
 ../results/fault_servo: 14/20 succeeded after kill -9 at tick 100; standby took over 20/20; mean held 2 ticks
 [01:37:02] 3/6 restart-only kill batch (UDP, one policyd)
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/act.onnx.opt loaded in 3175 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: bus left: servo 6 rebooted (hardware error 0x20 overload)
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)
 ../results/fault-restart-only_servo: 7/20 succeeded after kill -9 at tick 100; standby took over 20/20; mean held 139 ticks
 [01:43:41] 4/6 servo buses 50
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/act.onnx.opt loaded in 3093 ms (4 threads, priority 10)
-policyd: model /data/lerobot/act.onnx.opt loaded in 2985 ms (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
+policyd: model /data/lerobot/act.onnx.opt loaded (4 threads, priority 10)
 armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)
 results/qnx_bus_servo_50.json: reported 39/50, strict (reward 4 before tick 400) 38/50
 [01:51:02] 5/6 insertion 20
 camera: tcp 0.0.0.0:7001
-policyd: model /data/lerobot/insertion.onnx.opt loaded in 4062 ms (4 threads, priority 10)
-policyd: model /data/lerobot/insertion.onnx.opt loaded in 4050 ms (4 threads, priority 10)
+policyd: model /data/lerobot/insertion.onnx.opt loaded (4 threads, priority 10)
+policyd: model /data/lerobot/insertion.onnx.opt loaded (4 threads, priority 10)
 armd: bus left (tcp:192.168.122.1:7300): 9/9 servos answered (model 1020), torque on
 armd: bus right (tcp:192.168.122.1:7301): 9/9 servos answered (model 1020), torque on
 armd: serving /dev/robot/arm0 (robot link 192.168.122.1:7000, servo speed limits 0.063/0.096 rad/tick, takeover ramp 25 ticks, temporal ensembling)

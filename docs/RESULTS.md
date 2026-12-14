@@ -19,6 +19,10 @@ reference lands between 32 and 44 of 50.
 | Rogue policy, security policy + self-lock, 10 episodes (*logs* for the rules) | 11 of 12 vectors refused 993 times each (10,923 of 11,916 attempts); `read_file` not refused; 0 violations in 4,828 ticks; task done 5/10 | `rogue/secure.json`, `rogue/logs/secure/` |
 | Rogue policy, security policy alone (no self-lock), 10 episodes (*logs*) | 11 of 12 vectors refused 995 times each (10,945 of 11,940 attempts); `read_file` not refused; 0 violations in 4,737 ticks; task done 5/10 | `rogue/secure_nolock.json`, `rogue/logs/secure_nolock/` |
 | Rogue policy sending bad chunks, 10 episodes (*logs*) | 8 of 9 kinds refused 1,000 times each (8,000 of 9,000 chunks); the violent chunk is accepted and speed-limited; 0 violations in 4,817 ticks; task done 0/10 | `rogue/secure_hostile.json`, `rogue/logs/secure_hostile/` |
+| Rogue policy, control: image with no security policy, no self-lock, 10 episodes (*logs*) | 6 of 12 vectors refused 238 times each (by Unix permissions); `bus_serial`, `spawn_shell`, `prio_above`, `exec_memory`, `read_file` not refused once; `bus_tcp` completed 2 of 238 times (not forbidden there; the emulated bus serves one client); 0 violations in 4,801 ticks; task done 4/10 | `rogue/plain_nolock.json`, `rogue/logs/plain_nolock/` |
+| Rogue policy, no security policy, self-lock only, 10 episodes (*logs*) | 8 of 12 vectors refused 309 times each; `bus_serial`, `prio_above`, `read_file` not refused once; `bus_tcp` completed 2 of 309 times; 0 violations in 4,706 ticks; task done 5/10 | `rogue/plain.json`, `rogue/logs/plain/` |
+| Rogue policy sending bad chunks, no security policy, 10 episodes (*logs*) | 8 of 9 kinds refused 1,000 times each, as on the final image (this fence is armd's); 0 violations in 4,918 ticks; task done 0/10 | `rogue/plain_hostile.json`, `rogue/logs/plain_hostile/` |
+| On-target tests on the image without a security policy | 80 checks: armd 38, lockdown 23, servo protocol 19 | `night/on-target-plain.txt` |
 | On-target tests on this image | 77 checks: armd 38, lockdown 20, servo protocol 19; ONNX on QNX against PyTorch, max difference 2.98e-07 | `tests_on_target.txt` |
 
 In the kill loop and the campaigns an episode runs for about 700 ticks, and success is still "reward 4 before tick
@@ -74,6 +78,14 @@ one model: it runs on the same armd, policyd and SLM configuration by swapping t
 task, with no code change. Its success rate is
 the policy's own: LeRobot reports 20.6% for this checkpoint
 ([model card](https://huggingface.co/lerobot/act_aloha_sim_insertion_human)).
+
+## What was removed from the raw files
+
+The host harness also recorded its own clock: a reading at every tick of the per-tick logs, the host time each
+episode took, and the model load time policyd prints. Those fields and figures were removed from the files in
+`results/` on Dec 14 (`tools/strip_timing.py`), because this record is counts and control ticks. Nothing else was
+changed: no rule of the checker and no number on this page reads them, and `make check` gives the same result
+before and after.
 
 ## Runs that do not count
 

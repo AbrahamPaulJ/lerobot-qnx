@@ -14,7 +14,7 @@ invariants:
 	$(PYTHON) tools/check_invariants.py results/fault_campaign_prereg --verify
 	$(PYTHON) tools/check_invariants.py results/fault_campaign --verify
 	$(PYTHON) tools/check_invariants.py results/kill_loop --verify
-	for a in secure secure_nolock secure_hostile; do $(PYTHON) tools/check_invariants.py results/rogue/logs/$$a --verify || exit 1; done
+	for a in secure secure_nolock secure_hostile plain plain_nolock plain_hostile; do $(PYTHON) tools/check_invariants.py results/rogue/logs/$$a --verify || exit 1; done
 
 doctored:
 	$(PYTHON) tools/test_doctored.py results/fault_campaign

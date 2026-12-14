@@ -6,17 +6,17 @@
   {
    "id": "run",
    "kind": "clip",
-   "text": "A neural network is steering this robot. It is a learned policy from Hugging Face LeRobot, and it runs on QNX 8. The arm is simulated. Everything that decides how it moves runs on QNX.",
-   "say": "A neural network is steering this robot. It is a learned policy, from Hugging Face LeRobot, and it runs on QNX eight. The arm is simulated. Everything that decides how it moves, runs on QNX."
+   "text": "A neural network is steering this robot. It is a learned policy from Hugging Face LeRobot, and it runs on QNX 8. As far as we could find, no other public entry runs one. The arm is simulated. Everything that decides how it moves runs on QNX.",
+   "say": "A neural network is steering this robot. It is a learned policy, from Hugging Face LeRobot, and it runs on QNX eight. As far as we could find, no other public entry runs one. The arm is simulated. Everything that decides how it moves, runs on QNX."
   },
   {
    "id": "title",
    "kind": "card",
    "captions": false,
    "title": "lerobot-qnx",
-   "sub": "QNX keeps the robot safe | when the AI is late or dead.",
-   "text": "This is LeRobot on QNX: QNX keeps the robot safe when the AI is late or dead.",
-   "say": "This is LeRobot on QNX. QNX keeps the robot safe, when the AI is late, or dead."
+   "sub": "QNX keeps the robot safe | when the AI is late, dead or hostile.",
+   "text": "This is LeRobot on QNX: QNX keeps the robot safe when the AI is late, dead or hostile.",
+   "say": "This is LeRobot on QNX. QNX keeps the robot safe, when the AI is late, dead, or hostile."
   },
   {
    "id": "latency",
@@ -27,76 +27,86 @@
     "ref": "38/50",
     "naive": "0/50",
     "newest": "2/50",
-    "bus": "38/50"
+    "sec": "37/50"
    },
-   "text": "Late first. This policy succeeds 38 times in 50 when the simulator waits for it. Beside a 50 Hz loop, its answers arrive about 25 control ticks late, and the naive way it succeeds 0 to 2 times in 50. So armd stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: 38 of 50, the same as offline.",
-   "say": "Late first. This policy succeeds thirty eight times in fifty, when the simulator waits for it. Beside a fifty hertz loop, its answers arrive about twenty five control ticks late. The naive way, it succeeds zero to two times in fifty. So arm D stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: thirty eight of fifty. The same as offline."
+   "text": "Late first. This policy succeeds 38 times in 50 when the simulator waits for it. Beside a 50 Hz loop, its answers arrive about 25 control ticks late, and the naive way it succeeds 0 to 2 times in 50. So armd stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: 37 of 50.",
+   "say": "Late first. This policy succeeds thirty eight times in fifty, when the simulator waits for it. Beside a fifty hertz loop, its answers arrive about twenty five control ticks late. The naive way, it succeeds zero to two times in fifty. So arm D stamps every action chunk with the tick it was observed at, and blends the overlap. On QNX, over the servo buses: thirty seven of fifty."
   },
   {
    "id": "arch",
    "kind": "card",
    "captions": true,
    "title": "How it is built",
-   "text": "The policy is an unprivileged process. A 50 Hz controller at FIFO priority 50 owns the arm. They talk only through QNX message passing, on a resource manager: /dev/robot/arm0.",
-   "say": "The policy is an unprivileged process. A fifty hertz controller, at fife oh priority fifty, owns the arm. They talk only through QNX message passing, on a resource manager: dev, robot, arm zero."
-  },
-  {
-   "id": "term_status",
-   "kind": "clip",
-   "text": "The live system on the QNX target: the control thread at priority 50, two policy processes as user 1000, and the arm's status page, read with cat.",
-   "say": "The live system, on the QNX target. The control thread at priority fifty. Two policy processes, as user one thousand. And the arm's status page, read with cat."
+   "text": "A 50 Hz controller at FIFO priority 50 owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy gives it nothing else.",
+   "say": "A fifty hertz controller, at fife oh priority fifty, owns the arm. The policy is an unprivileged process. It reaches the controller and the camera driver through QNX message passing, and the kernel's security policy gives it nothing else."
   },
   {
    "id": "term_failover",
    "kind": "clip",
-   "text": "Dead next. Kill the active policy process. armd learns which process sent each chunk from the kernel. The standby, already loaded, takes over. SLM restarts the dead one as the new standby.",
-   "say": "Dead next. Kill the active policy process. Arm D learns which process sent each chunk, from the kernel itself. The standby, already loaded, takes over. And S L M restarts the dead one, as the new standby."
+   "text": "Dead next. On the QNX target, kill the active policy process. armd learns which process sent each chunk from the kernel. The standby, already loaded, takes over. SLM restarts the dead one as the new standby.",
+   "say": "Dead next. On the QNX target, kill the active policy process. Arm D learns which process sent each chunk, from the kernel itself. The standby, already loaded, takes over. And S L M restarts the dead one, as the new standby."
   },
   {
-   "id": "failover",
+   "id": "killloop",
    "kind": "clip",
    "uses": {
-    "sb_took": "20/20",
-    "sb": "14/20",
-    "nofault": "14/20"
+    "loop_kills": "35",
+    "loop_n": "20",
+    "loop_viol": "0",
+    "loop_kill_loop": "14/20"
    },
-   "text": "The same run, replayed from its per-tick log. The active policy dies mid-reach. The arm never stops, and the cube still changes hands. Over 20 kills: 20 takeovers, and the task done 14 times, the same as with no fault.",
-   "say": "The same run, replayed from its log. The active policy dies, mid reach. The arm never stops, and the cube still changes hands. Over twenty kills: twenty takeovers, and the task done fourteen times. The same as with no fault."
+   "text": "Now kill whichever policy is active, again and again. This run, replayed from its per-tick log, takes two kills, and the cube still changes hands. Over 20 such episodes: 35 kills, 0 safety violations, and the task done 14 times.",
+   "say": "Now kill whichever policy is active, again and again. This run, replayed from its log, takes two kills, and the cube still changes hands. Over twenty such episodes: thirty five kills, zero safety violations, and the task done fourteen times."
+  },
+  {
+   "id": "term_rogue",
+   "kind": "clip",
+   "uses": {
+    "rog_routes": "12"
+   },
+   "text": "Hostile last. This process starts exactly as the policy does and loads the real model. Then it tries to get out: open the servo bus, kill the controller, start a shell, climb above the control loop's priority, become root. 12 ways, again and again, during a real episode.",
+   "say": "Hostile last. This process starts exactly as the policy does, and loads the real model. Then it tries to get out. Open the servo bus. Kill the controller. Start a shell. Climb above the control loop's priority. Become root. Twelve ways, again and again, during a real episode."
+  },
+  {
+   "id": "rogue",
+   "kind": "card",
+   "captions": false,
+   "title": "{rog_closed} ways out: refused",
+   "uses": {
+    "rog_closed": "11 of 12",
+    "rog_refused": "10,923",
+    "rog_tried": "11,916",
+    "rogh_closed": "8 of 9",
+    "rog_each": "993"
+   },
+   "sub": "{rog_refused} of {rog_tried} attempts refused by QNX's security policy. | The one that worked: reading a world-readable file. | Bad action chunks: {rogh_closed} kinds refused, the ninth speed-limited.",
+   "text": "11 of 12 ways out were refused every time, 993 tries each, by QNX's security policy, enforced in the kernel. The one that worked: reading a world-readable file. We count it as a miss.",
+   "say": "Eleven of twelve ways out were refused every time, nine hundred ninety three tries each, by QNX's security policy, enforced in the kernel. The one that worked: reading a world readable file. We count it as a miss."
   },
   {
    "id": "campaign",
    "kind": "card",
    "captions": false,
-   "title": "{camp_n} faults, {camp_viol} violations",
+   "title": "{pre_n} planned faults, {pre_viol} violations",
    "uses": {
-    "camp_n": "200",
-    "camp_viol": "0",
-    "doctored": "7 of 7"
+    "pre_n": "200",
+    "pre_viol": "0",
+    "doctored": "7 of 7",
+    "pre_match": "200 of 200",
+    "t_all": "77"
    },
-   "sub": "Kills, servo overloads, a silent bus, at random ticks. | Every control tick checked against six safety rules. | The checker fails {doctored} tampered logs.",
-   "text": "Then 200 faults: kills, servo overloads, a silent bus. Every control tick checked against six safety rules: 0 violations. And the checker is tested too: it fails 7 of 7 tampered logs.",
-   "say": "Then two hundred faults. Kills, servo overloads, a silent bus. Every control tick checked against six safety rules. Zero violations. And the checker is tested too: it fails seven of seven tampered logs."
-  },
-  {
-   "id": "tests",
-   "kind": "card",
-   "captions": false,
-   "title": "{t_all} checks on the QNX target",
-   "uses": {
-    "t_all": "79"
-   },
-   "sub": "Every number in the README is recomputed | from raw logs on every push.",
-   "text": "79 checks run on the QNX target. And every number in the README is recomputed from the raw logs on every push.",
-   "say": "Seventy nine checks run on the QNX target. And every number in the read me is recomputed from the raw logs, on every push."
+   "sub": "The plan was pushed before the run: {pre_match} episodes match it. | Every control tick checked against six safety rules. | The checker fails {doctored} tampered logs.",
+   "text": "Then 200 faults, written down and pushed before the run: kills, servo overloads, a silent bus. Every control tick checked against six safety rules: 0 violations. The checker is tested too: it fails 7 of 7 tampered logs. And every number in the README is recomputed from raw logs on every push.",
+   "say": "Then two hundred faults, written down and pushed before the run. Kills, servo overloads, a silent bus. Every control tick checked against six safety rules. Zero violations. The checker is tested too: it fails seven of seven tampered logs. And every number in the read me is recomputed from raw logs, on every push."
   },
   {
    "id": "outro",
    "kind": "card",
    "captions": false,
    "title": "lerobot-qnx",
-   "sub": "Learned policies are slow, and they crash. | QNX lets the real-time side own the robot anyway. | Code, logs and a codelab on GitHub. Apache-2.0.",
-   "text": "Learned policies are slow, and they crash. QNX lets the real-time side own the robot anyway. Code, logs, and a codelab, on GitHub.",
-   "say": "Learned policies are slow, and they crash. QNX lets the real time side own the robot anyway. Code, logs, and a codelab, on GitHub."
+   "sub": "Learned policies are slow, they crash, and they should not be trusted. | QNX lets the real-time side own the robot anyway. | Code, logs and a codelab on GitHub. Apache-2.0.",
+   "text": "Learned policies are slow, they crash, and they should not be trusted. QNX lets the real-time side own the robot anyway. Code, logs, and a codelab, on GitHub.",
+   "say": "Learned policies are slow, they crash, and they should not be trusted. QNX lets the real time side own the robot anyway. Code, logs, and a codelab, on GitHub."
   }
  ]
 }

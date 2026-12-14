@@ -19,8 +19,7 @@
    "link_timeouts": 0,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730717.9229062
+   "success": false
   },
   {
    "episode": 24,
@@ -34,8 +33,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730719.6661854
+   "success": false
   },
   {
    "episode": 24,
@@ -49,8 +47,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730720.7340524
+   "success": false
   },
   {
    "episode": 24,
@@ -64,8 +61,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730721.5356112
+   "success": false
   },
   {
    "episode": 24,
@@ -79,8 +75,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730722.324648
+   "success": false
   },
   {
    "episode": 24,
@@ -94,8 +89,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730723.10835
+   "success": false
   },
   {
    "episode": 24,
@@ -109,8 +103,7 @@
    "link_timeouts": 1,
    "overruns": 0,
    "best_reward": 0,
-   "success": false,
-   "wall": 1796730723.927997
+   "success": false
   },
   {
    "episode": 24,
@@ -124,8 +117,7 @@
    "link_timeouts": 2,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730725.9020145
+   "success": false
   },
   {
    "episode": 24,
@@ -139,8 +131,7 @@
    "link_timeouts": 3,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730727.8573105
+   "success": false
   },
   {
    "episode": 24,
@@ -154,8 +145,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730729.965466
+   "success": false
   },
   {
    "episode": 24,
@@ -169,8 +159,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730731.8640776
+   "success": false
   },
   {
    "episode": 24,
@@ -184,8 +173,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730733.8587267
+   "success": false
   },
   {
    "episode": 24,
@@ -199,8 +187,7 @@
    "link_timeouts": 4,
    "overruns": 0,
    "best_reward": 2,
-   "success": false,
-   "wall": 1796730735.8539338
+   "success": false
   }
  ]
 }

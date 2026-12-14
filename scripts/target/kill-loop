@@ -1,0 +1,25 @@
+#!/bin/sh
+# kill-loop <last tick> [dwell ticks]: for one episode, kill -9 whichever policyd is producing the arm's chunks,
+# again and again: each new producer is killed once it has been the producer for <dwell> ticks (default 50), so
+# the loop runs as fast as the standby takes over and SLM brings the dead one back. Prints one line per kill and a
+# count at the end. Runs on the QNX target; counts and control ticks only.
+last=${1:?usage: kill-loop <last tick> [dwell ticks]}
+dwell=${2:-50}
+kills=0; cur=0; since=0
+while :; do
+  s=$(cat /dev/robot/arm0)
+  t=$(echo "$s" | sed -n 's/.* tick \([0-9]*\) .*/\1/p')
+  p=$(echo "$s" | sed -n 's/.*producer pid \([0-9]*\).*/\1/p')
+  t=${t:-0}; p=${p:-0}
+  [ "$t" -ge "$last" ] && break
+  case "$s" in *SUCCESS*) break ;; esac
+  if [ "$p" != 0 ] && [ "$p" != "$cur" ]; then cur=$p; since=$t; fi
+  if [ "$cur" != 0 ] && [ "$cur" != "${dead:-x}" ] && [ $((t - since)) -ge "$dwell" ]; then
+    if kill -9 "$cur" 2>/dev/null; then
+      kills=$((kills + 1)); dead=$cur
+      echo "tick $t: kill -9 $cur (active policy, kill $kills)"
+    fi
+  fi
+  sleep 0.1   # poll gently: a tight loop here steals CPU from the policy
+done
+echo "kill loop: $kills kills by tick $t"

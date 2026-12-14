@@ -22,6 +22,7 @@ if [ "${DEPLOY:-0}" = 1 ]; then
   bash $Q/scripts/vm.sh put $OUT/rogue /data/lerobot/bin/
   bash $Q/scripts/vm.sh put ~/qnx800/target/qnx/x86_64/usr/sbin/slm /data/lerobot/bin/  # not in the mkqnximage image
   bash $Q/scripts/vm.sh put $Q/scripts/target/kill-active-at /data/lerobot/bin/
-  bash $Q/scripts/vm.sh ssh "chmod 755 /data/lerobot/bin/kill-active-at"
+  bash $Q/scripts/vm.sh put $Q/scripts/target/kill-loop /data/lerobot/bin/
+  bash $Q/scripts/vm.sh ssh "chmod 755 /data/lerobot/bin/kill-active-at /data/lerobot/bin/kill-loop"
   echo deployed
 fi

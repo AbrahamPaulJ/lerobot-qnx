@@ -1,0 +1,2 @@
+policy id:ef64d43a (immutable)
+       1 procnto-smp-instr -mr -d 0777 -u 0777 -P 40 

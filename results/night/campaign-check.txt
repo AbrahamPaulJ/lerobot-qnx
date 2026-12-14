@@ -1,0 +1,10 @@
+200 episodes, 109253 control ticks checked
+fault           n  success   held takeover  violations
+kill_one       50   33/50     334       42  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+kill_all       50   35/50   10196       38  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+overload       50   32/50      27       24  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+bus_silence    50   31/50      67       19  speed=0 frozen=0 caught=0 operator=0 cube=0 restarted=0
+episodes with a violation: 0 {'speed': 0, 'frozen': 0, 'caught': 0, 'operator': 0, 'cube': 0, 'restarted': 0}
+servo goal registers stepped more than their limit on 4 of 109253 ticks (lost bus packets; measured)
+largest joint step / its servo limit: 1.000; lowest cube z: 0.012 m
+checker exit 0

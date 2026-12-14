@@ -22,7 +22,7 @@ cd $V/../sim
 log() { $PY -c "import json,sys;print('$V/../'+json.load(open('$V/../results/night/captures.json'))[sys.argv[1]]['replay_log'])" $1; }
 # the kill-loop replay is the 20-episode run's seed 1004 (two kills before the task is done), not the captured take
 KL=20261214-183311_seed1004
-$PY render_episode.py "$(log status)" $V/work/clips/run.mp4 --until 200
+$PY render_episode.py "$(log status)" $V/work/clips/run.mp4 --until 25
 $PY render_episode.py $V/../results/kill_loop/episodes/$KL.npz $V/work/clips/killloop.mp4 --until 60 --kills $V/../results/kill_loop/kills/$KL.json
 $PY $V/term_render.py $V/captures/failover.json $V/work/clips/term_failover.mp4
 $PY $V/term_render.py $V/captures/rogue.json $V/work/clips/term_rogue.mp4

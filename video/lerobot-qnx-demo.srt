@@ -1,123 +1,147 @@
 1
-00:00:19,992 --> 00:00:24,175
-A pretrained LeRobot ACT policy hands a cube from one arm to
+00:00:00,350 --> 00:00:03,167
+A neural network is steering this robot.
 
 2
-00:00:24,175 --> 00:00:24,872
-the other.
+00:00:03,167 --> 00:00:06,617
+It is a learned policy from Hugging Face LeRobot,
 
 3
-00:00:24,872 --> 00:00:26,336
-The arm is simulated.
+00:00:06,617 --> 00:00:08,096
+and it runs on QNX 8.
 
 4
-00:00:26,336 --> 00:00:29,891
-Everything that decides how it moves runs on QNX 8.
+00:00:08,096 --> 00:00:12,039
+As far as we could find, no other public entry runs one.
 
 5
-00:00:30,741 --> 00:00:34,975
-The policy runs in its own process, at normal priority,
+00:00:12,039 --> 00:00:13,518
+The arm is simulated.
 
 6
-00:00:34,975 --> 00:00:36,823
-as an unprivileged user.
+00:00:13,518 --> 00:00:16,969
+Everything that decides how it moves runs on QNX.
 
 7
-00:00:36,823 --> 00:00:40,826
-A 50 Hz controller at FIFO priority 50 owns the arm.
+00:00:25,410 --> 00:00:26,193
+Late first.
 
 8
-00:00:40,826 --> 00:00:44,136
-They talk only through QNX message passing,
+00:00:26,193 --> 00:00:30,465
+This policy succeeds 38 times in 50 when the simulator waits
 
 9
-00:00:44,136 --> 00:00:45,829
-on a resource manager:
+00:00:30,465 --> 00:00:30,964
+for it.
 
 10
-00:00:45,829 --> 00:00:47,061
-/dev/robot/arm0.
+00:00:30,964 --> 00:00:35,378
+Beside a 50 Hz loop, its answers arrive about 25 control ticks
 
 11
-00:00:47,911 --> 00:00:49,107
-The live system:
+00:00:35,378 --> 00:00:39,294
+late, and the naive way it succeeds 0 to 2 times in 50.
 
 12
-00:00:49,107 --> 00:00:51,649
-the control thread at priority 50,
-
-13
-00:00:51,649 --> 00:00:56,208
-two policy processes as user 1000, and the arm's status page,
-
-14
-00:00:56,208 --> 00:00:57,255
-read with cat.
-
-15
-00:00:58,105 --> 00:01:00,396
-Inference takes half a second:
-
-16
-00:01:00,396 --> 00:01:02,152
-about 25 control ticks.
-
-17
-00:01:02,152 --> 00:01:06,963
+00:00:39,294 --> 00:00:43,779
 So armd stamps every action chunk with the tick it was observed
 
+13
+00:00:43,779 --> 00:00:45,702
+at, and blends the overlap.
+
+14
+00:00:45,702 --> 00:00:47,767
+On QNX, over the servo buses:
+
+15
+00:00:47,767 --> 00:00:48,407
+37 of 50.
+
+16
+00:00:49,257 --> 00:00:52,807
+A 50 Hz controller at FIFO priority 50 owns the arm.
+
+17
+00:00:52,807 --> 00:00:55,401
+The policy is an unprivileged process.
+
 18
-00:01:06,963 --> 00:01:09,559
-at, and blends overlapping chunks.
+00:00:55,401 --> 00:00:59,429
+It reaches the controller and the camera driver through QNX
 
 19
-00:01:09,559 --> 00:01:10,017
-Naive:
+00:00:59,429 --> 00:01:03,388
+message passing, and the kernel's security policy gives it
 
 20
-00:01:10,017 --> 00:01:11,163
-0 to 4 percent.
+00:01:03,388 --> 00:01:04,276
+nothing else.
 
 21
-00:01:11,163 --> 00:01:13,606
-On QNX, driving the servo buses:
+00:01:05,126 --> 00:01:05,849
+Dead next.
 
 22
-00:01:13,606 --> 00:01:15,897
-38 of 50, the same as offline.
+00:01:05,849 --> 00:01:09,464
+On the QNX target, kill the active policy process.
 
 23
-00:01:16,747 --> 00:01:19,193
-Now kill the active policy process.
-
-24
-00:01:19,193 --> 00:01:23,246
+00:01:09,464 --> 00:01:13,658
 armd learns which process sent each chunk from the kernel.
 
+24
+00:01:13,658 --> 00:01:16,550
+The standby, already loaded, takes over.
+
 25
-00:01:23,246 --> 00:01:25,203
-The standby, already loaded,
-
-26
-00:01:25,203 --> 00:01:27,789
-takes over before the chunk runs out.
-
-27
-00:01:27,789 --> 00:01:30,934
+00:01:16,550 --> 00:01:19,803
 SLM restarts the dead one as the new standby.
 
+26
+00:01:20,653 --> 00:01:24,413
+Now kill whichever policy is active, again and again.
+
+27
+00:01:24,413 --> 00:01:28,529
+This run, replayed from its per-tick log, takes two kills,
+
 28
-00:01:31,784 --> 00:01:35,471
-The same run, replayed in real time from its per-tick log.
+00:01:28,529 --> 00:01:30,870
+and the cube still changes hands.
 
 29
-00:01:35,471 --> 00:01:37,568
-The active policy dies mid-reach.
+00:01:30,870 --> 00:01:32,431
+Over 20 such episodes:
 
 30
-00:01:37,568 --> 00:01:40,556
-The standby's next chunk is already on its way,
+00:01:32,431 --> 00:01:36,546
+35 kills, 0 safety violations, and the task done 14 times.
 
 31
-00:01:40,556 --> 00:01:44,179
-so the arm never stops, and the cube still changes hands.
+00:01:37,396 --> 00:01:38,269
+Hostile last.
+
+32
+00:01:38,269 --> 00:01:42,297
+This process starts exactly as the policy does and loads the
+
+33
+00:01:42,297 --> 00:01:43,036
+real model.
+
+34
+00:01:43,036 --> 00:01:44,714
+Then it tries to get out:
+
+35
+00:01:44,714 --> 00:01:48,407
+open the servo bus, kill the controller, start a shell,
+
+36
+00:01:48,407 --> 00:01:51,965
+climb above the control loop's priority, become root.
+
+37
+00:01:51,965 --> 00:01:55,188
+12 ways, again and again, during a real episode.

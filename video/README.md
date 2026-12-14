@@ -1,6 +1,6 @@
 # How the demo video is made
 
-`lerobot-qnx-demo.mp4` (2:29) is built scene by scene, so any part can be redone without the rest.
+`lerobot-qnx-demo.mp4` (2:42) is built scene by scene, so any part can be redone without the rest.
 Nothing in it is staged: the terminal scenes are real sessions on the QNX target, and the robot scenes are replays
 of the same runs, drawn from the per-tick log that the robot simulator wrote while QNX was driving it.
 
@@ -27,9 +27,13 @@ Notes
   status session (the `run` replay) is the fourth take: three on seed 1006 failed, and 1006 fails in 3 of the 4
   50-episode QNX runs, so the Dec 8 video's success on it was a lucky take. It now uses seed 1045, which succeeds
   in all four runs. How often the task survives a kill (14 of 20) is on the proof card, from `results/fault_servo/`.
-- Dec 14: the script was rewritten for the re-cut (the arm on screen from the first frame; late, then dead; no
-  wall-clock figures, only counts and control ticks). The clips listed above are still the Dec 10 takes until the
-  scenes are filmed again on the final image.
+- Dec 14, the re-cut on the final image (security policy enforced). The arm is on screen from the first frame; the
+  order is late, dead, hostile, planned; no wall-clock figures, only counts and control ticks. The sessions were
+  filmed by `scripts/night-captures.py` during the measurement block, one take each, all kept
+  (`results/night/captures.json` records every take). Scenes: `run` is the replay of the status session's episode
+  (seed 1045); `term_failover` and `term_rogue` are the captured terminal sessions; `killloop` is the replay of
+  seed 1004 of the 20-episode kill loop (`results/kill_loop/`, two kills before the task is done), not of the
+  captured kill-loop take, which had one kill. The Dec 10 notes below describe the earlier cut.
 - `term_capture.py` waits for the new episode after `reset` (it used to read the previous episode's tick and
   film a stale page) and polls the target every 0.5 s.
 - `scripts/target/kill-active-at` polls the status page every 250 ms. An earlier version polled every 20 ms and

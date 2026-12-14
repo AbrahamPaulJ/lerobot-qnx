@@ -12,7 +12,7 @@ Three checks, all on plain Linux with Python 3 and numpy (no QNX needed):
             claims_text.py (settings and outside sources, each with its reason). A new number with no raw file
             behind it fails the build.
 
-What this cannot do: run the 79 on-target checks. They need a QNX target, and the QNX licence does not allow QNX in
+What this cannot do: run the on-target checks. They need a QNX target, and the QNX licence does not allow QNX in
 public CI. Their committed output (results/tests_on_target.txt) is parsed and summed here; rerun them with
 tests/run-on-target.sh.
 
@@ -92,6 +92,30 @@ def kill_trials(folder):
     }
 
 
+def campaign(prefix, folder):
+    """A campaign folder (episodes.jsonl + episodes/*.npz), recounted from its per-tick logs by the safety checker."""
+    camp = RES / folder
+    recs = [json.loads(l) for l in (camp / "episodes.jsonl").read_text().splitlines() if l.strip()]
+    ticks, viol, per = 0, 0, {}
+    for r in recs:
+        v, m = ci.check(r, camp)
+        ticks += m["ticks"]
+        viol += sum(x > 0 for x in v.values())
+        p = per.setdefault(r["fault"], [0, 0])
+        p[0] += m["success"]
+        p[1] += 1
+    src = f"per-tick logs, results/{folder}/episodes/ (tools/check_invariants.py)"
+    put(prefix + "_n", str(len(recs)), src)
+    put(prefix + "_ticks", f"{ticks:,}", src)
+    put(prefix + "_ticks_raw", str(ticks), src)
+    put(prefix + "_viol", str(viol), src)
+    for kind, (ok, n) in per.items():
+        put(f"{prefix}_{kind}", f"{ok}/{n}", src)
+    put(prefix + "_kinds", str(len(per)), src)
+    put(prefix + "_each", str(min(n for _, n in per.values())), src)
+    return recs
+
+
 def compute():
     logs = "per-tick logs, results/logs/"
     ok, n = strict_from_logs("qnx_bus_servo_50.json")
@@ -130,27 +154,76 @@ def compute():
         put(name + "_held_avg", str(round(k["held"] / k["n"])), src)
         put(name + "_kill", f"{k['kill_lo']} to {k['kill_hi']}", src)
 
-    camp = RES / "fault_campaign"
-    recs = [json.loads(l) for l in (camp / "episodes.jsonl").read_text().splitlines() if l.strip()]
-    ticks, viol, per, done_max = 0, 0, {}, 0
-    for r in recs:
-        v, m = ci.check(r, camp)
-        ticks += m["ticks"]
-        viol += sum(x > 0 for x in v.values())
-        p = per.setdefault(r["fault"], [0, 0])
-        p[0] += m["success"]
-        p[1] += 1
-        done_max = max(done_max, m["done_tick"] or 0)
-    src = "per-tick logs, results/fault_campaign/episodes/ (tools/check_invariants.py)"
-    put("camp_n", str(len(recs)), src)
-    put("camp_ticks", f"{ticks:,}", src)
-    put("camp_ticks_raw", str(ticks), src)
-    put("camp_viol", str(viol), src)
-    for kind, (ok, n) in per.items():
-        put("camp_" + kind, f"{ok}/{n}", src)
-    put("camp_kinds", str(len(per)), src)
-    put("camp_each", str(min(n for _, n in per.values())), src)
+    campaign("camp", "fault_campaign")
 
+    # ---- Dec 14, final image (security policy enforced): reference, pre-registered campaign, kill loop ----
+    ok, n = strict_from_logs("qnx_bus_secure_50.json")
+    put("sec", f"{ok}/{n}", logs + "qnx_bus_secure_50/")
+    put("sec_pct", f"{round(100 * ok / n)}%", logs + "qnx_bus_secure_50/")
+    q = jload("qnx_bus_secure_50.json")
+    lat = [r["latency_avg"] for r in q["runs"]]
+    put("sec_lat", f"{sum(lat) / len(lat):.1f}", "results/qnx_bus_secure_50.json (armd's own count, per run)")
+    put("sec_lat_over", str(sum(x > 30 for x in lat)), "results/qnx_bus_secure_50.json")
+
+    recs = campaign("pre", "fault_campaign_prereg")
+    # the plan was committed before the run: the file is the one the run recorded, and every episode is the planned one
+    import hashlib
+    plan_bytes = (ROOT / "faults" / "plan.json").read_bytes()
+    plan = json.loads(plan_bytes)
+    reg = jload("fault_campaign_prereg/preregistration.json")[0]
+    assert hashlib.sha256(plan_bytes).hexdigest() == reg["plan_sha256"], "faults/plan.json is not the registered plan"
+    assert not reg["plan_differs_from_commit"]
+    match = sum(r["seed"] == f["seed"] and r["fault"] == f["fault"] and r["at_planned"] == f["at_tick"]
+                for r, f in zip(recs, plan["faults"]))
+    src = "faults/plan.json against results/fault_campaign_prereg/episodes.jsonl and preregistration.json"
+    put("pre_match", f"{match} of {len(plan['faults'])}", src)
+    put("pre_commit", reg["plan_commit"][:7], src)
+    assert reg["plan_commit"].split()[1] < reg["started"][:19], "the plan commit is not older than the run"
+
+    recs = campaign("loop", "kill_loop")
+    src = "results/kill_loop/episodes.jsonl (kills as printed on the target, producer changes from armd)"
+    put("loop_kills", str(sum(r["n_kills"] for r in recs)), src)
+    assert all(r["n_kills"] == len(r["kills"]) for r in recs)
+    put("loop_switches", str(sum(r["producer_switches"] for r in recs)), src)
+    put("loop_max", str(max(r["n_kills"] for r in recs)), src)
+
+    # ---- the rogue policy (tests/test_rogue.c in the second policy slot), per arm ----
+    for arm, pre in [("secure", "rog"), ("secure_nolock", "rogn"), ("secure_hostile", "rogh"),
+                     ("plain_nolock", "ctl"), ("plain", "pln"), ("plain_hostile", "plnh")]:
+        f = RES / "rogue" / f"{arm}.json"
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text())
+        vec = d["vectors"]
+        src = f"results/rogue/{arm}.json (counted by the rogue process itself, one line per episode)"
+        tried = sum(v["tried"] for v in vec.values())
+        refused = sum(v["refused"] for v in vec.values())
+        assert all(v["tried"] == v["refused"] + v["succeeded"] for v in vec.values())
+        assert d["totals"] == {"tried": tried, "refused": refused, "succeeded": tried - refused}
+        closed = [k for k, v in vec.items() if v["refused"] == v["tried"]]
+        opened = [k for k, v in vec.items() if v["refused"] < v["tried"]]   # got through at least once
+        each = {v["tried"] for v in vec.values()}
+        assert len(each) == 1
+        put(pre + "_routes", str(len(vec)), src)
+        for k, v in vec.items():
+            put(f"{pre}_v_{k}", f"{v['refused']}/{v['tried']}", src)
+        put(pre + "_closed", f"{len(closed)} of {len(vec)}", src)
+        put(pre + "_nclosed", str(len(closed)), src)
+        put(pre + "_nopen", str(len(opened)), src)
+        put(pre + "_open", ", ".join(f"`{k}`" for k in opened) or "none", src)
+        put(pre + "_each", f"{each.pop():,}", src)
+        put(pre + "_refused", f"{refused:,}", src)
+        put(pre + "_tried", f"{tried:,}", src)
+        put(pre + "_through", f"{tried - refused:,}", src)
+        put(pre + "_eps", str(d["episodes"]), src)
+        put(pre + "_type", d["rogue_type"], src)
+        if (RES / "rogue" / "logs" / arm / "episodes.jsonl").exists():
+            campaign(pre + "c", f"rogue/logs/{arm}")
+            V[pre + "_task"] = f"{sum(int(V[k].split('/')[0]) for k in V if k.startswith(pre + 'c_') and '/' in V[k])}/{V[pre + 'c_n']}"
+            SRC[pre + "_task"] = SRC[pre + "c_n"]
+
+    put("checked_runs", str(sum(int(V[k]) for k in ("camp_n", "pre_n", "loop_n", "rogc_n", "rognc_n", "roghc_n"))),
+        "episodes.jsonl of every campaign folder the checker reads")
     caught, total, _ = test_doctored.run(quiet=True)
     put("doctored", f"{caught} of {total}", "tools/test_doctored.py on real campaign logs")
 

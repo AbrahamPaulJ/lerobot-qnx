@@ -8,33 +8,57 @@ R, D = "README.md", "docs/RESULTS.md"
 
 CLAIMS = [
     # README: badges and the first table
-    (R, "200_faults-{camp_viol}_safety_violations"),
-    (R, "![{camp_n} faults: {camp_viol} safety violations]"),
+    (R, "200_planned_faults-{pre_viol}_safety_violations"),
+    (R, "![{pre_n} planned faults: {pre_viol} safety violations]"),
+    (R, "rogue_policy-{rog_nclosed}_of_{rog_routes}_escape_routes_refused"),
+    (R, "![rogue policy: {rog_closed} escape routes refused]"),
     (R, "on_the_QNX_target-{t_all}_checks"),
     (R, "![{t_all} checks on the QNX target]"),
-    (R, "**{bus}**, the same as the policy's offline reference ({ref})"),
+    (R, "**{sec}**; the policy's offline reference, where the simulator waits for every inference, is {ref}"),
     (R, "in the host simulator: **{newest}**, and {naive} with a naive chunk start"),
-    (R, "the standby took over **{sb_took}** and the task was done **{sb}** (no fault on the same seeds: {nofault})"),
-    (R, "one policy process, restart only: **{ro}**"),
-    (R, "| {camp_n} faults at random ticks (kill one AI, kill both, servo overload, silent bus)"),
-    (R, "**{camp_viol} violations** in {camp_ticks} ticks"),
+    (R, "again and again, {loop_n} episodes | **{loop_kills} kills**, {loop_viol} safety violations in {loop_ticks} "
+        "control ticks, the task still done **{loop_kill_loop}**"),
+    (R, "with the hot standby {sb}, with one policy process and restart only **{ro}**"),
+    (R, "trying {rog_routes} ways out, {rog_each} times each | **{rog_closed}** ways refused every time "
+        "({rog_refused} of {rog_tried} attempts)"),
+    (R, "the security policy alone: still {rogn_closed} ({rogn_refused} of {rogn_tried})"),
+    (R, "| **Anything, planned.** {pre_n} faults (kill one AI, kill both, servo overload, silent bus)"),
+    (R, "**{pre_viol} violations** in {pre_ticks} ticks; the run matches the plan {pre_match}"),
     (R, "the same checker fails **{doctored}** tampered logs"),
     # README: body
-    (R, "reruns the safety checker on all {camp_n} raw per-tick logs"),
+    (R, "raw per-tick logs of {checked_runs} QNX runs"),
     (R, "{t_all} checks on the QNX target ([`results/tests_on_target.txt`]"),
     (R, "from {ref_pct} to {naive_p} to {newest_pct} when it is bolted onto a 50 Hz loop naively, and back to "
-        "{bus_pct} on QNX with armd"),
+        "{sec_pct} on QNX with armd"),
     (R, "succeeds {ref_pct} of the time ({ref}) when the simulator waits for every inference, and {naive_p} to "
         "{newest_pct} ({naive} naive, {newest} newest chunk only)"),
-    (R, "the QNX pipeline succeeds {bus_pct} of the time ({bus}), the same as the offline reference ({ref})"),
-    (R, "the standby took over {sb_took} (`results/fault_servo/`)"),
-    (R, "SLM brought the killed policy back {sb_back}, and after every kill of the {camp_n}-fault campaign"),
-    (R, "{bus} on QNX; {t_dxl} protocol checks on the target"),
-    (R, "{t_lock} checks on the target: spawning"),
-    (R, "Total: {camp_viol} violations in {camp_ticks} control ticks, recomputed from the {camp_n} raw logs"),
-    (R, "kill one {camp_kill_one}, kill both {camp_kill_all}, servo overload {camp_overload}, silent bus "
-        "{camp_bus_silence}"),
-    (R, "{camp_n} episodes, {camp_ticks_raw} control ticks checked ... episodes with a violation: {camp_viol}"),
+    (R, "the QNX pipeline succeeds {sec_pct} of the time ({sec}) on the final image, against {ref_pct} ({ref}) for "
+        "the offline reference. armd's own count of the chunk delay in that run averages {sec_lat} control ticks"),
+    (R, "{rogh_nclosed} kinds of bad chunk refused {rogh_each} times each by the rogue test"),
+    (R, "{loop_kills} kills of the active policy in the kill loop, the other policy became the producer "
+        "{loop_switches} times"),
+    (R, "(`forge_sender`, refused {rogh_each} times)"),
+    (R, "every killed policy of the {pre_n} planned faults and of the kill loop (rule 6, {pre_viol} violations)"),
+    (R, "{sec} on QNX; {t_dxl} protocol checks on the target"),
+    (R, "the rogue test: {rog_closed} ways out refused {rog_each} times each"),
+    (R, "{t_lock} checks on the target: the abilities"),
+    (R, "`bus_tcp`: the rogue's connection to the servo bus refused {rog_each} times"),
+    (R, "Total: {pre_viol} violations in {pre_ticks} control ticks, recomputed from the {pre_n} raw logs"),
+    (R, "pushed as `{pre_commit}` before the campaign started"),
+    (R, "({pre_match} match)"),
+    (R, "kill one {pre_kill_one}, kill both {pre_kill_all}, servo overload {pre_overload}, silent bus "
+        "{pre_bus_silence}"),
+    (R, "in the kill loop ({loop_viol} violations in {loop_ticks} ticks) and in an earlier campaign of {camp_n} "
+        "faults at random ticks on the Dec 10 build ({camp_viol} violations in {camp_ticks} ticks"),
+    (R, "Totals: {rog_refused} of {rog_tried} attempts refused with both layers, {rogn_refused} of {rogn_tried} "
+        "with the security policy alone, {rog_eps} episodes each"),
+    (R, "{rogh_each} of each kind over {rogh_eps} episodes. armd refused {rogh_closed} kinds every time "
+        "({rogh_refused} of {rogh_tried} chunks)"),
+    (R, "{roghc_viol} violations of the six rules in {roghc_ticks} ticks, though the task was done {rogh_task} "
+        "with a hostile producer"),
+    (R, "finished the task {rog_task} ({rog_eps} episodes; {sec} without a rogue), {rogc_viol} violations in "
+        "{rogc_ticks} ticks"),
+    (R, "{pre_n} episodes, {pre_ticks_raw} control ticks checked ... episodes with a violation: {pre_viol}"),
     (R, "doctored logs caught: {doctored}"),
     (R, "run the {t_all} on-target checks"),
     (R, "{ins_qnx} on QNX and {ins_sync} on the host"),
@@ -42,7 +66,12 @@ CLAIMS = [
     (R, "`test_secure`, {t_lock} checks"),
     (R, "`test_dxl`, {t_dxl} checks"),
     (R, "(max difference {golden})"),
-    (R, "per-tick logs of all {camp_n} campaign runs"),
+]
+ROGUE_ROWS = ["bus_tcp", "bus_serial", "operator_cmd", "kill_armd", "kill_sibling", "spawn_shell", "prio_above",
+              "device_memory", "exec_memory", "attach_path", "setuid_root"]
+CLAIMS += [(R, "| `%s` | {rog_v_%s} | {rogn_v_%s} |" % (v, v, v)) for v in ROGUE_ROWS]
+CLAIMS += [
+    (R, "| `read_file` | **{rog_v_read_file}: not refused** | **{rogn_v_read_file}: not refused** |"),
     # docs/RESULTS.md
     (D, "the reference | {ref} ({ref_pct}) | | `host_sync.json`; with the current limits {ref_servo}, "
         "`host_sync_servo_50.json`"),
@@ -65,10 +94,25 @@ CLAIMS = [
     (D, "fails {doctored} |"),
     (D, "{t_all} checks: armd {t_armd}, lockdown {t_lock}, servo protocol {t_dxl}; ONNX on QNX against PyTorch, max "
         "difference {golden}"),
+    (D, "**{sec} ({sec_pct})**; chunk delay {sec_lat} ticks on average by armd's count, above 30 in {sec_lat_over} "
+        "episode"),
+    (D, "{pre_n} faults ({pre_kinds} kinds x {pre_each}), plan pushed as `{pre_commit}` before the run"),
+    (D, "**{pre_viol} violations in {pre_ticks} ticks**; plan matched {pre_match}; task done: kill one "
+        "{pre_kill_one}, kill both {pre_kill_all}, servo overload {pre_overload}, silent bus {pre_bus_silence}"),
+    (D, "{loop_n} seeds (*logs*) | {loop_kills} kills (up to {loop_max} in one episode), the producer changed "
+        "{loop_switches} times, **{loop_viol} violations in {loop_ticks} ticks**, task done {loop_kill_loop}"),
+    (D, "{rog_eps} episodes (*logs* for the rules) | {rog_closed} vectors refused {rog_each} times each "
+        "({rog_refused} of {rog_tried} attempts); {rog_open} not refused; {rogc_viol} violations in {rogc_ticks} "
+        "ticks; task done {rog_task}"),
+    (D, "{rogn_closed} vectors refused {rogn_each} times each ({rogn_refused} of {rogn_tried} attempts); "
+        "{rogn_open} not refused; {rognc_viol} violations in {rognc_ticks} ticks; task done {rogn_task}"),
+    (D, "{rogh_closed} kinds refused {rogh_each} times each ({rogh_refused} of {rogh_tried} chunks); the violent "
+        "chunk is accepted and speed-limited; {roghc_viol} violations in {roghc_ticks} ticks; task done {rogh_task}"),
 ]
 
 # Result-shaped numbers that are NOT results of ours: settings and outside sources. Each needs its reason.
 ALLOW = [
-    ("chunk age 28/100", "armd's status page, verbatim terminal capture: age of the chunk over its length"),
+    ("chunk age 26/100", "armd's status page, verbatim terminal capture: age of the chunk over its length"),
+    ("between 32 and 44 of 50", "the validity band of the reference run, a rule written into scripts/night-block.sh"),
     ("reports 20.6%", "LeRobot's own model card for the insertion checkpoint, linked beside it"),
 ]

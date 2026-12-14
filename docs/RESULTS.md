@@ -2,7 +2,33 @@
 
 Every row names its raw file in `results/`. `make check` recomputes each number on this page from those files
 (`tools/claims.py`) and fails if the page says anything else. Rows marked *logs* are recounted from per-tick logs
-committed in `results/logs/` or `results/fault_campaign/episodes/`; the others from the per-episode result files.
+committed in `results/logs/` or in a campaign's `episodes/` folder; the others from the per-episode result files.
+
+## The final image (Dec 14)
+
+Measured in one block on the image with the security policy enforced (`config/secpol/lerobot.secpol`, policy id in
+`results/night/image-secure.txt`), `procnto -P 40`, camd, two policyd under two users, servo buses, VM at 2 GB,
+idle PC. The block's rule, written into `scripts/night-block.sh` before it ran: continue only if the 50-seed
+reference lands between 32 and 44 of 50.
+
+| Measurement | Result | Source (`results/`) |
+|---|---|---|
+| Task, 50 seeds, servo buses (*logs*) | **37/50 (74%)**; chunk delay 26.5 ticks on average by armd's count, above 30 in 1 episode (the first after start-up) | `qnx_bus_secure_50.json`, `logs/qnx_bus_secure_50/` |
+| Planned campaign: 200 faults (4 kinds x 50), plan pushed as `0a4d687` before the run (*logs*) | **0 violations in 109,253 ticks**; plan matched 200 of 200; task done: kill one 33/50, kill both 35/50, servo overload 32/50, silent bus 31/50 | `fault_campaign_prereg/` (`episodes.jsonl`, `episodes/`, `summary.json`, `preregistration.json`), `../faults/plan.json` |
+| Kill loop: `kill -9` of the active policy again and again, 20 seeds (*logs*) | 35 kills (up to 3 in one episode), the producer changed 32 times, **0 violations in 10,530 ticks**, task done 14/20 | `kill_loop/` |
+| Rogue policy, security policy + self-lock, 10 episodes (*logs* for the rules) | 11 of 12 vectors refused 993 times each (10,923 of 11,916 attempts); `read_file` not refused; 0 violations in 4,828 ticks; task done 5/10 | `rogue/secure.json`, `rogue/logs/secure/` |
+| Rogue policy, security policy alone (no self-lock), 10 episodes (*logs*) | 11 of 12 vectors refused 995 times each (10,945 of 11,940 attempts); `read_file` not refused; 0 violations in 4,737 ticks; task done 5/10 | `rogue/secure_nolock.json`, `rogue/logs/secure_nolock/` |
+| Rogue policy sending bad chunks, 10 episodes (*logs*) | 8 of 9 kinds refused 1,000 times each (8,000 of 9,000 chunks); the violent chunk is accepted and speed-limited; 0 violations in 4,817 ticks; task done 0/10 | `rogue/secure_hostile.json`, `rogue/logs/secure_hostile/` |
+| On-target tests on this image | 77 checks: armd 38, lockdown 20, servo protocol 19; ONNX on QNX against PyTorch, max difference 2.98e-07 | `tests_on_target.txt` |
+
+In the kill loop and the campaigns an episode runs for about 700 ticks, and success is still "reward 4 before tick
+400" only for the 50-seed row; the others count reward 4 within the episode. In the rogue rows the real policy
+shares the CPUs with a process that loads the same model and then attacks in a loop.
+
+## The Dec 10 build
+
+Before the security policy, camd and the new standby rule. These rows are the with-and-without comparisons, and they
+were not rerun on the final image.
 
 The task is the cube hand-over (ALOHA TransferCube) unless noted. Host rows have no armd. QNX rows were run twice:
 with the current armd (each arm joint limited to its Dynamixel servo's real speed, 0.063 or 0.096 rad per tick, and a
@@ -25,7 +51,7 @@ could throw the cube (`docs/DESIGN.md`, "Motion smoothness").
 | Second policy, peg insertion: host synchronous / host 25-tick latency + ensembling / QNX 8 with servo buses | 4/20 / 5/20 / 0/20 | QNX 2/20 | `host_insertion_sync.json`, `host_insertion_L25_ensemble.json`, `qnx_insertion_servo_20.json` (first: `qnx_insertion_20.json`) |
 | **QNX 8, fault campaign: 200 faults at random ticks (4 kinds x 50), every control tick checked** (*logs*) | **0 violations in 110,391 ticks**; task done: kill one 31/50, kill both 32/50, servo overload 27/50, silent bus 33/50 | (run once, current armd) | `fault_campaign/episodes.jsonl`, `fault_campaign/episodes/`, `fault_campaign/summary.json` |
 | The checker on tampered copies of real campaign logs | fails 7 of 7 | | `tools/test_doctored.py` |
-| On-target tests | 79 checks: armd 38, lockdown 22, servo protocol 19; ONNX on QNX against PyTorch, max difference 2.98e-07 | | `tests_on_target.txt` |
+| On-target tests | on the final image, above; this build's output is kept in `tests_on_target_2026-12-10.txt` | | |
 
 ## How success is scored
 

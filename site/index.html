@@ -164,9 +164,9 @@ h2 { font-size: 22px; font-weight: 700; }
 .node.rt { border-top-color: var(--ink); background: #424c52; }
 .node ul, .arch-note, .bar-lbl, .blurb, .group .q, .fine { font-size: 14px; }
 .node h3, .group h3, .tele-head h3 { font-size: 16px; }
-.runs { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 14px; }
+.runs { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 14px; }
 .runs .card { display: contents; }
-.picker { grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 4px; }
+.picker { grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 4px; align-self: stretch; }
 .pick { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 8px 12px; background: var(--hair); border-left: 4px solid transparent; line-height: 1.4; }
 .pick:hover { background: #424c52; }
 .pick[aria-pressed="true"] { background: var(--ink); color: #14181a; }
@@ -176,13 +176,13 @@ h2 { font-size: 22px; font-weight: 700; }
 .stage { padding: 14px; }
 .story { padding: 16px 18px; border-left: 1px solid var(--rule); }
 .story h3 { font-size: 19px; }
-.events { grid-column: 2; background: var(--scope); padding: 12px 18px 14px; }
+.events { grid-column: 1 / -1; background: var(--scope); padding: 12px 18px 14px; }
 .tl-title { margin: 0 0 8px; font-size: 16px; }
 .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; margin: 0; }
 .timeline li { border-top-width: 2px; }
 .timeline button { grid-template-columns: 12px minmax(0, 1fr); gap: 2px 8px; font-size: 14px; }
 .timeline .lbl { grid-column: 2; }
-.telemetry { grid-column: 2; background: var(--scope); padding: 14px 18px 12px; }
+.telemetry { grid-column: 1 / -1; background: var(--scope); padding: 14px 18px 12px; }
 .group { background: var(--hair); padding: 16px 18px 10px; }
 .groups { gap: 14px; }
 @media (max-width: 1080px) { .player { grid-template-columns: minmax(0, 1fr); } .story { border-left: 0; border-top: 1px solid var(--rule); } }

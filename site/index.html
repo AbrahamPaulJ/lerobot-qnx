@@ -188,6 +188,22 @@ h2 { font-size: 22px; font-weight: 700; }
 @media (max-width: 1080px) { .player { grid-template-columns: minmax(0, 1fr); } .story { border-left: 0; border-top: 1px solid var(--rule); } }
 @media (max-width: 900px) { .player, .telemetry { min-width: 0; } .hero { grid-template-columns: minmax(0, 1fr); padding-top: 24px; } .stats { grid-column: 1; grid-row: auto; margin-top: 6px; }
   .runs { grid-template-columns: minmax(0, 1fr); } .picker { grid-row: auto; display: grid; grid-template-columns: 1fr 1fr; } .events, .telemetry { grid-column: 1; } .timeline { grid-template-columns: minmax(0, 1fr); } .timeline li { border-top-width: 1px; } .pick { padding: 9px 10px; } }
+/* Desktop: the run strip on top, then the video and armd's telemetry side by side, so both are on screen
+   together at 100% zoom (Abraham, Dec 15); the run's story and timeline sit under them. */
+@media (min-width: 1081px) {
+  .runs { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: "picker picker" "stage tele" "story events"; gap: 10px 14px; }
+  .player { display: contents; }
+  .picker { grid-area: picker; grid-row: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .pick { padding: 6px 12px; }
+  .pick .tag { display: none; }
+  .stage { grid-area: stage; background: var(--scope); }
+  .stage video { max-height: 56vh; }
+  .telemetry { grid-area: tele; grid-column: auto; }
+  .story { grid-area: story; border-left: 0; background: var(--scope); }
+  .events { grid-area: events; grid-column: auto; }
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) { .picker { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>

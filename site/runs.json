@@ -1,7 +1,6 @@
 {
  "repo": "https://github.com/AbrahamPaulJ/lerobot-qnx",
- "youtube": "",
- "_youtube_todo": "YOUTUBE_URL_PLACEHOLDER: paste the YouTube URL into youtube after upload (empty keeps the button hidden)",
+ "youtube": "https://youtu.be/-dlpm8-4jl8",
  "runs": [
   {
    "id": "normal",

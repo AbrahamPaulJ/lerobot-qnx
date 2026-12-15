@@ -435,10 +435,11 @@ function update() {
   requestAnimationFrame(update);
 }
 
-function show(id) {
+function show(id, play) {
   run = data.runs.find(r => r.id === id); lastI = -1;
   document.querySelectorAll("#picker .pick").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id));
-  video.src = run.video;
+  if (video.getAttribute("src") !== run.video) video.src = run.video;  // a resize redraws charts, it must not restart the video
+  if (play) video.play().catch(() => {});  // muted, so the browser allows it
   $("run-title").textContent = run.title;
   $("blurb").textContent = run.blurb;
   const ok = run.success, late = ok && run.done_tick >= 400;
@@ -492,7 +493,7 @@ fetch("data.json").then(r => r.json()).then(d => {
       `<span class="t">${esc(r.title)}</span><span class="tag">${esc(r.tag)}</span>` +
       `<span class="o"><span class="dot" style="background:${css(ok ? (late ? "--warning" : "--good") : "--critical")}"></span>${ok ? (late ? "done late, tick " : "done at tick ") + r.done_tick : "not completed"}</span></button>`;
   }).join("");
-  $("picker").querySelectorAll(".pick").forEach(b => b.onclick = () => show(b.dataset.id));
+  $("picker").querySelectorAll(".pick").forEach(b => b.onclick = () => show(b.dataset.id, true));
   $("mode-legend").innerHTML = Object.keys(MODES).map(m => `<span><span class="dot" style="background:${css(MODES[m])}"></span>${m}</span>`).join("");
   show(d.runs[0].id); drawResults(d.results); requestAnimationFrame(update);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => show(run.id), 120); });

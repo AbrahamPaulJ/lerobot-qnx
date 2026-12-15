@@ -10,5 +10,8 @@ This project uses, but does not redistribute:
 - ONNX Runtime (Microsoft), MIT, as packaged for QNX 8 by QNX (repo.oss.qnx.com)
 - QNX SDP 8.0 under the QNX non-commercial licence (not included; obtain it from QNX)
 
+The replay site (site/index.html) embeds subsets of the B612 and B612 Mono fonts, Copyright 2012 The B612 Project
+Authors (https://github.com/polarsys/b612), SIL Open Font License 1.1 (docs/licenses/B612-OFL.txt).
+
 ACT and temporal ensembling: T. Z. Zhao, V. Kumar, S. Levine, C. Finn, "Learning Fine-Grained Bimanual Manipulation
 with Low-Cost Hardware", RSS 2023.
